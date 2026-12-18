@@ -130,6 +130,8 @@ export interface HeroSlide {
   stats: { icon: string; value: string; label: string }[];
   bottomLeft: { line1: string; line2: string };
   bottomRight: { line1: string; line2: string; line3: string };
+  /** Optional review line under the buttons, e.g. Google rating. */
+  reviews?: string;
 }
 
 // Two slides (Dec 15 review). Copy is interim until Pankaj sends the shorter hero copy.
@@ -154,6 +156,7 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/slide3.jpg",
     label: "100% NATURAL, ZERO CHEMICALS",
     headline: "Fragrance of\nTradition.",
+    reviews: "16+ five-star reviews on Google",
     subheadline:
       "Temple flowers, cow dung and sacred herbs, made the way Devbhoomi always has. No charcoal, nothing synthetic.",
     cta: "SHOP NOW",
@@ -502,7 +505,7 @@ export const footerContent = {
       title: "Quick Links",
       links: [
         { label: "Home", href: "/" },
-        { label: "Shop", href: "/shop" },
+        { label: "Products", href: "/shop" },
         { label: "Our Story", href: "/story" },
         { label: "FAQ", href: "/#faq" },
         { label: "Track Order", href: "/track" },

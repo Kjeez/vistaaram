@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import { businessDetails, comingSoonContent } from "@/data/content";
+import { homeProducts } from "@/data/editorial";
 import PackPurchase from "./PackPurchase";
 import { Eyebrow, Title, containerClass } from "./ui";
 
 const FILTERS = [
   { key: "all", label: "All", soon: false },
-  { key: "cups", label: "Hawan Cups", soon: false },
+  { key: "cups", label: "Puja Essentials", soon: false },
   { key: "kits", label: "Puja Kits", soon: true },
   { key: "samagri", label: "Samagri", soon: true },
   { key: "gifts", label: "Gifting", soon: true },
@@ -26,9 +27,15 @@ const SOON_CATEGORIES: { cat: FilterKey; label: string }[] = [
 /** Filter chips, the hawan cup spotlight and the coming-soon grid on /shop. */
 export default function ShopCatalog() {
   const [filter, setFilter] = useState<FilterKey>("all");
-  const soon = comingSoonContent.items
-    .map((item, i) => ({ ...item, ...SOON_CATEGORIES[i] }))
-    .filter((item) => filter === "all" || filter === item.cat);
+  // Dhuni and Cotton wick (not in the store yet) lead the coming-soon grid.
+  const upcoming = homeProducts
+    .filter((p) => !p.href)
+    .map((p) => ({ name: p.name, description: p.description, image: p.image, cat: "cups" as FilterKey, label: "Puja Essentials" }));
+  const all = [
+    ...upcoming,
+    ...comingSoonContent.items.map((item, i) => ({ ...item, ...SOON_CATEGORIES[i] })),
+  ];
+  const soon = all.filter((item) => filter === "all" || filter === item.cat);
   const showSpotlight = filter === "all" || filter === "cups";
 
   return (
@@ -53,7 +60,7 @@ export default function ShopCatalog() {
             );
           })}
         </div>
-        <span className="text-[13px] text-[#66544D]">1 available · {comingSoonContent.items.length} coming soon</span>
+        <span className="text-[13px] text-[#66544D]">1 available · {all.length} coming soon</span>
       </div>
 
       {showSpotlight && (
@@ -78,7 +85,14 @@ export default function ShopCatalog() {
               {soon.map((item) => (
                 <article key={item.name} className="flex flex-col">
                   <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[#EFE5D3]">
-                    <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                    {item.image ? (
+                      <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_40%,#F6EEDD,#EADBC0)]">
+                        <Image src="/images/diya.png" alt="" width={64} height={64} className="opacity-80" />
+                        <span className="text-[12px] tracking-[0.18em] uppercase text-[#8A6526] font-semibold">Photo coming soon</span>
+                      </div>
+                    )}
                     <span className="absolute top-3.5 left-3.5 bg-[#FAF6EE]/95 text-[#7A1F2B] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
                       Coming soon
                     </span>

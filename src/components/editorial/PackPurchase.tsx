@@ -15,7 +15,7 @@ const fmt = (n: number) => n.toLocaleString("en-IN");
 // Per-cup lines from the design, keyed by pack.
 const PER_LINE: Record<string, string> = {
   "pack-1": "That's ₹23 per cup — less than a day's agarbatti",
-  "pack-2": "That's ₹20.9 per cup, with free shipping",
+  "pack-2": "That's ₹20.9 per cup — our most popular pack",
   "pack-4": "That's ₹19.7 per cup — our lowest price",
 };
 

@@ -27,7 +27,7 @@ export default function ShopPage() {
             <nav aria-label="Breadcrumb" className="text-[13px] text-[#66544D] flex gap-2">
               <Link href="/" className="hover:text-[#7A1F2B]">Home</Link>
               <span>/</span>
-              <span className="text-[#2A1B18]">Shop</span>
+              <span className="text-[#2A1B18]">Products</span>
             </nav>
             <div className="flex flex-wrap justify-between items-end gap-x-12 gap-y-5 mt-5 pb-8 border-b border-[#E6D9C2]">
               <div>

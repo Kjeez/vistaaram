@@ -3,6 +3,8 @@
  * Prices and pack details come from PACK_OPTIONS; shipping and returns from storePolicy.
  */
 import { storePolicy } from "@/data/content";
+import { PACK_OPTIONS } from "@/lib/medusa";
+import { PRODUCT_PATH } from "@/lib/site";
 
 const { freeShippingThreshold, shippingFee, deliveryTime } = storePolicy;
 
@@ -99,3 +101,33 @@ export const storyChapters = [
 
 export const HINDI_TAGLINE = "देवभूमि की पवित्र सुगंध, अब आपके घर में।";
 export const DHAMS = ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath"];
+
+// Homepage product cards (Dec 15 review). Dhuni and Cotton wick are not in the store yet:
+// TODO(content): add their photos, prices and product pages once packaging is final.
+export const homeProducts: {
+  name: string;
+  description: string;
+  badge: string;
+  image?: string;
+  price?: string;
+  href?: string;
+}[] = [
+  {
+    name: "Sambrani Hawan Cup",
+    description: "Charcoal-free cups of temple flowers, cow dung and sacred herbs. 12 cups per box.",
+    badge: "Bestseller",
+    image: "/images/product/1.jpg",
+    price: `From ₹${PACK_OPTIONS[0].price}`,
+    href: PRODUCT_PATH,
+  },
+  {
+    name: "Dhuni",
+    description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
+    badge: "Coming soon",
+  },
+  {
+    name: "Cotton Wick",
+    description: "Hand-rolled cotton wicks for your diya and aarti.",
+    badge: "Coming soon",
+  },
+];

@@ -611,6 +611,16 @@ export default function HeroSlider() {
               </a>
             </div>
 
+            {slide.reviews && (
+              <p
+                key={`reviews-${current}`}
+                className="hero-content-block flex items-center gap-2 text-[14px] font-medium text-[#514A45]"
+              >
+                <span className="text-[#C9A24B] tracking-[2px]" aria-hidden="true">★★★★★</span>
+                <span>{slide.reviews}</span>
+              </p>
+            )}
+
           </div>
 
           {/* =================================================
@@ -953,6 +963,13 @@ export default function HeroSlider() {
               "KNOW OUR STORY"}
           </a>
         </div>
+
+        {slide.reviews && (
+          <p className="mt-6 flex items-center gap-2 text-[13px] text-[#514A45]">
+            <span className="text-[#C9A24B] tracking-[2px]" aria-hidden="true">★★★★★</span>
+            <span>{slide.reviews}</span>
+          </p>
+        )}
 
       </div>
     </section>

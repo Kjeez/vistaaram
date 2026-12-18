@@ -63,7 +63,7 @@ export default function OrderConfirmation({ orderId }: { orderId: string }) {
         <p className="text-[#8E8783] text-[13px] mt-2">
           {isCod
             ? `Please keep ${formatINR(Number(order.total))} ready to pay on delivery (cash or UPI).`
-            : "Payment received. Your order ships within 24 hours."}
+            : "Payment received. Your order will be dispatched within 24 hours."}
         </p>
       </div>
 

@@ -188,7 +188,7 @@ export default function ProductDetail({
           <div className="flex items-center text-[13px] text-[#6B6259] mb-6">
             <Link href="/" className="hover:text-[#751E29] transition-colors">Home</Link>
             <span className="mx-2 text-[#C9A24B]">/</span>
-            <Link href="/shop" className="hover:text-[#751E29] transition-colors">Shop</Link>
+            <Link href="/shop" className="hover:text-[#751E29] transition-colors">Products</Link>
             <span className="mx-2 text-[#C9A24B]">/</span>
             <span className="text-[#4A423C] font-medium truncate">{productContent.name}</span>
           </div>

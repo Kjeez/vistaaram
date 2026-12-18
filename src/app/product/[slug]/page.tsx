@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <nav aria-label="Breadcrumb" className="text-[13px] text-[#66544D] flex flex-wrap gap-2">
               <Link href="/" className="hover:text-[#7A1F2B]">Home</Link>
               <span>/</span>
-              <Link href="/shop" className="hover:text-[#7A1F2B]">Shop</Link>
+              <Link href="/shop" className="hover:text-[#7A1F2B]">Products</Link>
               <span>/</span>
               <span className="text-[#2A1B18]">{productContent.name}</span>
             </nav>
