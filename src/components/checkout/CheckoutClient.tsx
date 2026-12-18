@@ -108,8 +108,9 @@ export default function CheckoutClient() {
 
   const phonepeEnabled = providers.includes(PHONEPE_PROVIDER_ID);
   const razorpayEnabled = providers.includes(RAZORPAY_PROVIDER_ID);
-  const anyPaymentEnabled = phonepeEnabled || razorpayEnabled || providers.includes(COD_PROVIDER_ID);
-  const codEnabled = providers.includes(COD_PROVIDER_ID);
+  // Orders are prepaid only. COD shows only if the backend has no online gateway at all.
+  const codEnabled = providers.includes(COD_PROVIDER_ID) && !phonepeEnabled && !razorpayEnabled;
+  const anyPaymentEnabled = phonepeEnabled || razorpayEnabled || codEnabled;
 
   // Load the cart and enabled payment providers once. CartContext persists the cart id to
   // localStorage, so reading it here avoids racing the context's own hydration.
@@ -410,7 +411,7 @@ export default function CheckoutClient() {
                   <p className="text-[14px] text-[#5A4F46] mb-6">
                     {selectedShipping.name}:{" "}
                     <span className="font-medium">{totals.shipping === 0 ? "FREE" : formatINR(totals.shipping)}</span>
-                    <span className="text-[#8E8783]"> · ships in 24 hrs, delivered in 3–5 days</span>
+                    <span className="text-[#8E8783]"> · dispatch in 24 hours, delivered in 3–5 days</span>
                   </p>
                 )}
 

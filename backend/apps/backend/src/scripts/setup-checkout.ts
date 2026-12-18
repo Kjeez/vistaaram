@@ -8,16 +8,17 @@ import {
   updateShippingOptionsWorkflow,
 } from "@medusajs/medusa/core-flows"
 
-const FREE_SHIPPING_THRESHOLD = 499
+const FREE_SHIPPING_THRESHOLD = 599
 const STANDARD_SHIPPING_FEE = 49
 
 /**
  * Prepares the India region for checkout. Safe to re-run.
  *
- * - Enables COD (pp_system_default) and, when configured, PhonePe / Razorpay on the India region.
+ * - Enables PhonePe / Razorpay on the India region when configured. Orders are prepaid only, so
+ *   COD (pp_system_default) is enabled only as a fallback when no online gateway is configured.
  * - Adds return reasons and a free "Return Pickup" option so customers can request returns.
  * - Collapses shipping into one "Standard Delivery" option priced at 49, free when the
- *   cart's item total is at least 499. The seed's separate free option had no total rule,
+ *   cart's item total is at least 599. The seed's separate free option had no total rule,
  *   so any cart could select it.
  */
 export default async function setupCheckout({ container }: ExecArgs) {
@@ -38,16 +39,17 @@ export default async function setupCheckout({ container }: ExecArgs) {
     fields: ["id", "is_enabled"],
   })
   // Provider rows outlive config changes, so online gateways also require their keys to be set now.
-  const configured: Record<string, boolean> = {
-    pp_system_default: true,
+  const online: Record<string, boolean> = {
     pp_phonepe_phonepe: Boolean(process.env.PHONEPE_CLIENT_ID && process.env.PHONEPE_CLIENT_SECRET),
     pp_razorpay_razorpay: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
   }
-  const providerIds = Object.keys(configured).filter(
-    (id) => configured[id] && providers.some((p) => p.id === id && p.is_enabled)
+  let providerIds = Object.keys(online).filter(
+    (id) => online[id] && providers.some((p) => p.id === id && p.is_enabled)
   )
-  if (!providerIds.some((id) => id !== "pp_system_default")) {
-    logger.warn("No online payment gateway configured (PhonePe or Razorpay); only Cash on Delivery is enabled.")
+  if (!providerIds.length) {
+    // Advance payment only, but never leave the region with no way to pay.
+    providerIds = ["pp_system_default"]
+    logger.warn("No online payment gateway configured (PhonePe or Razorpay); falling back to Cash on Delivery.")
   }
 
   await updateRegionsWorkflow(container).run({

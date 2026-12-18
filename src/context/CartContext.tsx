@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
-import { productContent } from "@/data/content";
+import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
+import { productContent, storePolicy } from "@/data/content";
 import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS } from "@/lib/medusa";
 
 export interface CartItem {
@@ -79,6 +79,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [lastAdded, setLastAdded] = useState<(CartItem & { addedAt: number }) | null>(null);
   const dismissLastAdded = useCallback(() => setLastAdded(null), []);
+  const qtyTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const qtySeq = useRef(0);
 
   // Save to local cache helper
   const saveLocalCache = useCallback((newItems: CartItem[], newCoupon = coupon, disc = discount) => {
@@ -91,7 +93,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Recalculate totals from items
   const recalcTotals = useCallback((currItems: CartItem[], disc = discount) => {
     const sTotal = currItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
-    const ship = sTotal >= 499 || sTotal === 0 ? 0 : 49;
+    const ship = sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
     const finalTotal = sTotal > 0 ? Math.max(0, sTotal + ship - disc) : 0;
     setSubtotal(sTotal);
     setShipping(ship);
@@ -108,7 +110,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
 
     if (Array.isArray(medusaCart.items)) {
-      const mappedItems: CartItem[] = medusaCart.items.map((lineItem: MedusaLineItem) => {
+      // Medusa can return items in update order; keep them in the order they were added so rows don't jump.
+      const ordered = [...medusaCart.items].sort(
+        (a, b) => new Date(a.created_at ?? 0).getTime() - new Date(b.created_at ?? 0).getTime()
+      );
+      const mappedItems: CartItem[] = ordered.map((lineItem: MedusaLineItem) => {
         const isBox4 =
           lineItem.variant_id === VISTAARAM_VARIANTS.BOX_4 ||
           lineItem.title?.includes("4 Boxes") ||
@@ -149,7 +155,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const sTotal = Number(medusaCart.item_subtotal ?? medusaCart.subtotal) || 0;
     setSubtotal(sTotal);
 
-    const shipCost = sTotal >= 499 || sTotal === 0 ? 0 : 49;
+    const shipCost = sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
     setShipping(shipCost);
 
     const disc = Number(medusaCart.discount_total) || 0;
@@ -336,26 +342,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return updated;
     });
 
-    // 2. Medusa sync
-    setIsLoading(true);
-    try {
-      const activeCartId = await getOrCreateCartId();
-      if (!activeCartId) return;
+    // 2. Medusa sync, debounced per line so rapid +/- taps send only the final quantity.
+    // Only the newest response is applied, so a slow earlier reply can't roll the number back.
+    const target = items.find((i) => i.id === id || i.lineItemId === id);
+    const lineItemId = target?.lineItemId || target?.id;
+    if (!lineItemId || !lineItemId.startsWith("cali_")) return;
 
-      const target = items.find((i) => i.id === id || i.lineItemId === id);
-      const lineItemId = target?.lineItemId || target?.id;
-
-      if (lineItemId && lineItemId.startsWith("cali_")) {
-        const { cart } = await medusa.store.cart.updateLineItem(activeCartId, lineItemId, {
-          quantity: qty,
-        });
-        syncWithMedusaCart(cart);
-      }
-    } catch (err) {
-      console.warn("Medusa update line item fallback to local:", err);
-    } finally {
-      setIsLoading(false);
-    }
+    const timers = qtyTimers.current;
+    const pending = timers.get(lineItemId);
+    if (pending) clearTimeout(pending);
+    timers.set(
+      lineItemId,
+      setTimeout(async () => {
+        timers.delete(lineItemId);
+        const seq = ++qtySeq.current;
+        setIsLoading(true);
+        try {
+          const activeCartId = await getOrCreateCartId();
+          if (!activeCartId) return;
+          const { cart } = await medusa.store.cart.updateLineItem(activeCartId, lineItemId, {
+            quantity: qty,
+          });
+          if (seq === qtySeq.current && timers.size === 0) syncWithMedusaCart(cart);
+        } catch (err) {
+          console.warn("Medusa update line item fallback to local:", err);
+        } finally {
+          if (seq === qtySeq.current) setIsLoading(false);
+        }
+      }, 350)
+    );
   };
 
   // Remove Item

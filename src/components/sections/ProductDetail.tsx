@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { pincodeCheckContent, productContent } from "@/data/content";
+import { pincodeCheckContent, productContent, storePolicy } from "@/data/content";
 import { useCart } from "@/context/CartContext";
 import { useRouter } from "next/navigation";
 import { PACK_OPTIONS, ProductPackOption } from "@/lib/medusa";
@@ -537,7 +537,7 @@ export default function ProductDetail({
             
             {/* Trust Badges */}
             <p className="text-[#8E8783] text-[11px] text-center mb-8">
-              Free shipping above ₹499 · Secure payments · 7-day easy returns
+              Free shipping above ₹{storePolicy.freeShippingThreshold} · Secure payments · Dispatch in 24 hours
             </p>
             
             {/* Upsell / Launch box */}

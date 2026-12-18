@@ -96,10 +96,8 @@ export interface TickerItem {
 /* ────────────── Ticker ────────────── */
 
 export const tickerContent: TickerItem[] = [
-  { text: "Free Shipping above ₹499", icon: "🚚" },
-  { text: "Crafted in Devbhoomi", icon: "🛕" },
-  { text: "100% Natural Origin", icon: "🌿" },
-  { text: "Knowledge of 500+ Pandits", icon: "📿" },
+  { text: "Free Shipping above ₹599", icon: "🚚" },
+  { text: "Shop Now & enjoy 20% off", icon: "🪔" },
 ];
 
 /* ────────────── Navbar ────────────── */
@@ -107,11 +105,11 @@ export const tickerContent: TickerItem[] = [
 export const navbarContent = {
   logo: "/images/new_logo.png",
   links: [
-    { label: "Shop", href: "/shop" },
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/shop" },
     { label: "Our Story", href: "/story" },
-    { label: "Process", href: "/#process" },
-    { label: "Rituals", href: "/#rituals" },
-    { label: "Reviews", href: "/#testimonials" },
+    { label: "Track Order", href: "/track" },
+    { label: "Contact", href: "/contact" },
   ],
   whatsappLink: "https://wa.me/917819058084",
   taglineSide: { line1: "A SMALL RITUAL", line2: "A BRIGHTER", line3: "TOMORROW" },
@@ -134,61 +132,35 @@ export interface HeroSlide {
   bottomRight: { line1: string; line2: string; line3: string };
 }
 
+// Two slides (Dec 15 review). Copy is interim until Pankaj sends the shorter hero copy.
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
     image: "/images/slide1.jpg",
-    label: "FROM DEVBHOOMI, UTTARAKHAND",
+    label: "DEVOTION FROM DEVBHOOMI",
     headline: "The Land of Gods,\nIn Your Home.",
     subheadline:
-      "Natural Sambrani Hawan Cups — temple flowers & cow dung, blessed by 500+ pandits. Charcoal-free. Chemical-free.",
-    cta: "ADD TO CART — ₹279",
-    ctaLink: "/product/natural-sambrani-hawan-cup",
-    ctaSecondary: "OUR PROCESS ↓",
-    ctaSecondaryLink: "/#process",
-    stats: [
-      { icon: "⭐", value: "4.8", label: "" },
-      { icon: "📦", value: "12", label: "Cups" },
-      { icon: "🏔️", value: "", label: "Made in Uttarakhand" },
-    ],
+      "Vistaaram brings Devbhoomi's sacred traditions into everyday life through devotional products.",
+    cta: "SHOP NOW",
+    ctaLink: "/shop",
+    ctaSecondary: "KNOW OUR STORY",
+    ctaSecondaryLink: "/story",
+    stats: [],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
     bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
   },
   {
     id: 2,
-    image: "/images/slide2.jpg",
-    label: "BLESSED BY DEVBHOOMI PANDITS",
-    headline: "500+ Pandits'\nSacred Wisdom.",
-    subheadline:
-      "Our formulations carry centuries of Vedic knowledge, passed down through generations of temple priests.",
-    cta: "ADD TO CART — ₹279",
-    ctaLink: "#product",
-    ctaSecondary: "OUR STORY ↓",
-    ctaSecondaryLink: "#story",
-    stats: [
-      { icon: "⭐", value: "4.8", label: "" },
-      { icon: "📦", value: "12", label: "Cups" },
-      { icon: "🏔️", value: "", label: "Made in Uttarakhand" },
-    ],
-    bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
-    bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
-  },
-  {
-    id: 3,
     image: "/images/slide3.jpg",
     label: "100% NATURAL, ZERO CHEMICALS",
-    headline: "Zero Charcoal.\nPure Devotion.",
+    headline: "Fragrance of\nTradition.",
     subheadline:
-      "Unlike conventional dhoop, our Sambrani Hawan Cup is 100% natural — just pure ingredients, nothing else.",
-    cta: "ADD TO CART — ₹279",
-    ctaLink: "#product",
-    ctaSecondary: "SEE THE DIFFERENCE ↓",
-    ctaSecondaryLink: "#comparison",
-    stats: [
-      { icon: "⭐", value: "4.8", label: "" },
-      { icon: "📦", value: "12", label: "Cups" },
-      { icon: "🏔️", value: "", label: "Made in Uttarakhand" },
-    ],
+      "Temple flowers, cow dung and sacred herbs, made the way Devbhoomi always has. No charcoal, nothing synthetic.",
+    cta: "SHOP NOW",
+    ctaLink: "/shop",
+    ctaSecondary: "KNOW OUR STORY",
+    ctaSecondaryLink: "/story",
+    stats: [],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
     bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
   },
@@ -460,7 +432,7 @@ export const faqContent = {
     },
     {
       question: "How long does shipping take?",
-      answer: "Dispatch in 24 hours; delivery in 3–5 days across India. Free above ₹499.",
+      answer: "Dispatch in 24 hours; delivery in 3–5 days across India. Free above ₹599.",
     },
     {
       question: "What is the shelf life?",
@@ -468,7 +440,7 @@ export const faqContent = {
     },
     {
       question: "Is Cash on Delivery available?",
-      answer: "Yes. Choose Cash on Delivery at checkout and pay the courier when your order arrives. There is no extra COD fee.",
+      answer: "No. All orders are paid online in advance by UPI, card or net banking, so we can dispatch within 24 hours.",
     },
     {
       question: "Do I need an account to order?",
@@ -481,14 +453,6 @@ export const faqContent = {
     {
       question: "I ordered as a guest. Can I see that order in my account?",
       answer: "Yes. Sign up with the same email you used at checkout and tap “Find my past orders” under My Orders. With Google sign-in it is added instantly; otherwise we email you a link to confirm.",
-    },
-    {
-      question: "What is your return policy?",
-      answer: "We offer 7-day easy returns on unused packs. Request a return from My Orders (or WhatsApp us) and we arrange a free pickup where available. Damaged or wrong items are replaced or refunded.",
-    },
-    {
-      question: "How do refunds work for Cash on Delivery orders?",
-      answer: "Once we receive the returned item, we refund COD orders by UPI or bank transfer within 5–7 business days.",
     },
     {
       question: "Do you take bulk orders for temples or events?",
@@ -649,7 +613,7 @@ export const contactContent = {
       {
         type: "address",
         label: "VISIT US",
-        lines: ["Sati Enterprises,", "Sahastradhara Road,", "Dehradun, Uttarakhand - 248013"],
+        lines: ["Sati Enterprises,", "B2, IT Park,", "Dehradun, Uttarakhand - 248013"],
       },
       {
         type: "email",
@@ -687,9 +651,9 @@ export const contactContent = {
     cta: "SEND MESSAGE",
   },
   map: {
-    src: "https://maps.google.com/maps?q=Sahastradhara+Road+Dehradun+Uttarakhand&output=embed",
+    src: "https://maps.google.com/maps?q=IT+Park+Dehradun+Uttarakhand&output=embed",
     overlayLine1: "Vistaaram - Sati Enterprises",
-    overlayLine2: "Sahastradhara Road, Dehradun",
+    overlayLine2: "B2, IT Park, Dehradun",
   },
   quickHelp: {
     headline: "Before You Reach Out",
@@ -704,8 +668,8 @@ export const contactContent = {
       },
       {
         type: "returns",
-        title: "Returns & Refunds",
-        desc: "7-day easy returns on unused packs.",
+        title: "Damaged or Wrong Item?",
+        desc: "Tell us with photos and we'll sort it out.",
         cta: "Learn more",
         href: "/returns",
       },
@@ -731,7 +695,8 @@ export const contactContent = {
 export const businessDetails = {
   brand: "Vistaaram",
   legalName: "Sati Enterprises",
-  addressLines: ["Sahastradhara Road", "Dehradun, Uttarakhand - 248013", "India"],
+  // TODO(owner): confirm the full address and pincode once Pankaj sends it in writing.
+  addressLines: ["B2, IT Park", "Dehradun, Uttarakhand - 248013", "India"],
   email: "contact@vistaaram.in",
   phone: "+91 7819058084",
   phoneHref: "tel:+917819058084",
@@ -746,12 +711,12 @@ export const businessDetails = {
 /* ────────────── Store Policies (shared facts) ────────────── */
 
 // Single source for the numbers the policy pages quote. Keep in sync with
-// CartContext (₹49 shipping, free from ₹499) and the PDP promises.
+// CartContext, the backend setup-checkout script and the PDP promises.
 export const storePolicy = {
   dispatchTime: "within 24 hours",
   deliveryTime: "3-5 business days",
   shippingFee: 49,
-  freeShippingThreshold: 499,
+  freeShippingThreshold: 599,
   returnWindowDays: 7,
   // TODO(owner): confirm refund timeline with Razorpay / your bank.
   refundTimeline: "5-7 business days",
@@ -1075,6 +1040,6 @@ export const pincodeCheckContent = {
   placeholder: "Enter delivery pincode",
   cta: "Check",
   invalid: "Please enter a valid 6-digit pincode.",
-  success: (pin: string) => `Delivers to ${pin} in ${storePolicy.deliveryTime} · COD available`,
-  promise: `COD available · Ships ${storePolicy.dispatchTime} · ${storePolicy.returnWindowDays}-day easy returns`,
+  success: (pin: string) => `Delivers to ${pin} in ${storePolicy.deliveryTime} · Dispatch in 24 hours`,
+  promise: `Dispatch in 24 hours · Free shipping above ₹${storePolicy.freeShippingThreshold}`,
 };

@@ -25,7 +25,7 @@ const jsonLd = {
   email: "contact@vistaaram.in",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Sahastradhara Road",
+    streetAddress: "B2, IT Park",
     addressLocality: "Dehradun",
     addressRegion: "Uttarakhand",
     postalCode: "248013",

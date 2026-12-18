@@ -10,6 +10,7 @@ import CartEmptyState from "@/components/cart/CartEmptyState";
 import CartBeforeYouGo from "@/components/cart/CartBeforeYouGo";
 import { useCart } from "@/context/CartContext";
 import { useSyncExternalStore } from "react";
+import { storePolicy } from "@/data/content";
 
 export default function CartPage() {
   const { items, subtotal, count } = useCart();
@@ -20,7 +21,7 @@ export default function CartPage() {
     () => false
   );
 
-  const FREE_SHIPPING_THRESHOLD = 499;
+  const FREE_SHIPPING_THRESHOLD = storePolicy.freeShippingThreshold;
   const amountAway = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const progressPercent = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
   const hasFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
@@ -54,25 +55,26 @@ export default function CartPage() {
             <div className="flex flex-col w-full">
               
               {/* FREE-SHIPPING BAR */}
-              <div className="w-full max-w-[800px] mx-auto mb-10 md:mb-14">
-                <div className="flex justify-center mb-3 text-[13px] md:text-[14px] font-medium">
+              <div className="w-full max-w-[860px] mx-auto mb-10 md:mb-14 rounded-2xl border border-[#E2CFA6] bg-[#FFFDF8] px-5 py-5 md:px-8 md:py-6">
+                <div className="flex items-center justify-center gap-2 mb-4 text-[16px] md:text-[19px] font-display text-center">
+                  <span aria-hidden>🚚</span>
                   {hasFreeShipping ? (
-                    <span className="text-[#C9A24B]">🎉 You&apos;ve unlocked FREE shipping!</span>
+                    <span className="text-[#2F7A4B] font-semibold">You&apos;ve unlocked FREE shipping!</span>
                   ) : (
                     <span className="text-[#751E29]">
-                      You&apos;re <span className="font-bold">₹{amountAway}</span> away from FREE shipping
+                      Add <span className="font-bold">₹{amountAway}</span> more for <span className="font-bold">FREE shipping</span>
                     </span>
                   )}
                 </div>
-                <div className="relative w-full h-[8px] bg-[#E6DED2] rounded-full overflow-hidden">
-                  <div 
+                <div className="relative w-full h-[12px] bg-[#E6DED2] rounded-full overflow-hidden">
+                  <div
                     className="absolute top-0 left-0 h-full bg-[#C9A24B] rounded-full transition-all duration-300 ease-out"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
-                <div className="flex justify-between mt-2 text-[11px] text-[#A79C91] font-medium">
+                <div className="flex justify-between mt-2 text-[12px] md:text-[13px] text-[#8E8783] font-medium">
                   <span>₹0</span>
-                  <span>₹499</span>
+                  <span>Free shipping at ₹{FREE_SHIPPING_THRESHOLD}</span>
                 </div>
               </div>
 

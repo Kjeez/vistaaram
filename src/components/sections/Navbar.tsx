@@ -139,38 +139,49 @@ export default function Navbar() {
           }`}
       >
         <div className="w-full h-full mx-auto flex items-center justify-between">
-          {/* ── Left: Logo ── */}
-          <Link href="/" className="shrink-0 relative flex items-center h-full pt-1 pb-1" aria-label="Vistaaram Home">
-            <Image
-              src={navbarContent.logo}
-              alt="Vistaaram"
-              width={252}
-              height={49}
-              className="h-7 sm:h-8 xl:h-9 w-auto object-contain"
-              priority
-            />
-          </Link>
+          {/* ── Left: Logo + tagline ── */}
+          <div className="flex items-center gap-3 xl:gap-4 shrink-0 h-full">
+            <Link href="/" className="relative flex items-center h-full" aria-label="Vistaaram Home">
+              <Image
+                src={navbarContent.logo}
+                alt="Vistaaram"
+                width={252}
+                height={49}
+                className="h-7 sm:h-8 xl:h-9 w-auto object-contain"
+                priority
+              />
+            </Link>
+            <div className="hidden xl:block w-px h-8 bg-[#E5DCC5]" />
+            <div className="hidden xl:block text-left leading-[1.2]">
+              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
+                {navbarContent.taglineSide.line1}
+              </div>
+              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
+                {navbarContent.taglineSide.line2} {navbarContent.taglineSide.line3}
+              </div>
+            </div>
+          </div>
 
           {/* ── Center: Nav Links (desktop only) ── */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
             {navbarContent.links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative text-[17px] font-display text-maroon-dark hover:text-maroon transition-colors duration-200"
+                className="relative whitespace-nowrap px-0.5 text-[17px] leading-none font-display text-maroon-dark hover:text-maroon transition-colors duration-200"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          {/* ── Right: Icons & Tagline ── */}
-          <div className="flex items-center gap-2 sm:gap-4 xl:gap-5">
+          {/* ── Right: Icons ── */}
+          <div className="flex items-center gap-1 sm:gap-2">
 
             {/* Account */}
             <Link
               href={accountHref}
-              className="p-2 hover:text-maroon transition-colors duration-200 cursor-pointer text-maroon-dark"
+              className="flex items-center justify-center w-10 h-10 rounded-full hover:text-maroon hover:bg-maroon/5 transition-colors duration-200 cursor-pointer text-maroon-dark"
               aria-label={customer ? "My account" : "Log in"}
             >
               <UserIcon />
@@ -179,43 +190,24 @@ export default function Navbar() {
             {/* Cart */}
             <Link
               href="/cart"
-              className="relative p-2 hover:text-maroon transition-colors duration-200 cursor-pointer text-maroon-dark"
+              className="relative flex items-center justify-center w-10 h-10 rounded-full hover:text-maroon hover:bg-maroon/5 transition-colors duration-200 cursor-pointer text-maroon-dark"
               aria-label={`Cart (${count} items)`}
             >
               <CartIcon />
               {/* Count badge */}
-              <span className="absolute top-0.5 -right-0.5 min-w-4 h-4 flex items-center justify-center rounded-full bg-maroon-dark text-white text-[10px] font-bold leading-none px-1 border border-cream">
+              <span className="absolute top-0.5 right-0 min-w-4 h-4 flex items-center justify-center rounded-full bg-maroon-dark text-white text-[10px] font-bold leading-none px-1 border border-cream">
                 {count}
               </span>
             </Link>
 
-            {/* First Divider */}
-            <div className="hidden xl:block w-px h-8 bg-[#E5DCC5] mx-1" />
-
-            {/* Tagline */}
-            <div className="hidden xl:block text-left leading-[1.2]">
-              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
-                {navbarContent.taglineSide.line1}
-              </div>
-              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
-                {navbarContent.taglineSide.line2}
-              </div>
-              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
-                {navbarContent.taglineSide.line3}
-              </div>
-            </div>
-
-            {/* Second Divider */}
-            <div className="hidden xl:block w-px h-8 bg-[#E5DCC5] mx-1" />
-
             {/* Om Icon */}
-            <div className="hidden xl:block">
+            <div className="hidden xl:flex items-center justify-center w-10 h-10">
               <OmIcon className="text-gold" />
             </div>
 
             {/* Hamburger (mobile/tablet) */}
             <button
-              className="lg:hidden p-2 -mr-2 rounded-full hover:bg-maroon/5 transition-colors duration-200 cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-full hover:bg-maroon/5 transition-colors duration-200 cursor-pointer"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}

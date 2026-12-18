@@ -13,7 +13,7 @@ import { PACK_OPTIONS } from "@/lib/medusa";
 
 export const metadata: Metadata = {
   title: "Shop Natural Sambrani Hawan Cups | Vistaaram",
-  description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups in packs of 1, 2 or 4 boxes. From ₹${PACK_OPTIONS[0].price}. Cash on Delivery, free shipping above ₹${storePolicy.freeShippingThreshold}.`,
+  description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups in packs of 1, 2 or 4 boxes. From ₹${PACK_OPTIONS[0].price}. Free shipping above ₹${storePolicy.freeShippingThreshold}.`,
   alternates: { canonical: "/shop" },
 };
 

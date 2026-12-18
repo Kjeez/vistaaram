@@ -5,31 +5,11 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
 import { heroSlides } from "@/data/content";
-import { useCart } from "@/context/CartContext";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 /* =========================================================
    ICONS
 ========================================================= */
-
-function CartIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="9" cy="21" r="1.5" />
-      <circle cx="20" cy="21" r="1.5" />
-      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-    </svg>
-  );
-}
 
 function PauseIcon({ paused }: { paused: boolean }) {
   if (paused) {
@@ -169,22 +149,6 @@ export default function HeroSlider() {
     },
     { scope: heroRef }
   );
-  const { addItem } = useCart();
-  const router = useRouter();
-
-  const handleAddToCart = async () => {
-    // Assuming productContent is imported or we hardcode the first item
-    await addItem({
-      id: "sambrani-cup",
-      name: "Natural Sambrani Hawan Cup",
-      price: 279,
-      originalPrice: 399,
-      quantity: 1,
-      image: "/images/slide1.jpg",
-      subtitle: "₹23 per cup · 12 cups per box",
-    });
-    router.push("/cart");
-  };
 
   const total = heroSlides.length;
   const slide = heroSlides[current];
@@ -585,11 +549,8 @@ export default function HeroSlider() {
 
               {/* PRIMARY */}
 
-              <button
-                type="button"
-                onClick={() =>
-                  handleAddToCart()
-                }
+              <Link
+                href={slide.ctaLink}
                 className="
                   inline-flex
                   items-center
@@ -612,20 +573,18 @@ export default function HeroSlider() {
                   cursor-pointer
                 "
               >
-                <CartIcon />
-
                 <span>
                   {slide.cta ||
-                    "ADD TO CART — ₹279"}
+                    "SHOP NOW"}
                 </span>
-              </button>
+              </Link>
 
               {/* SECONDARY */}
 
               <a
                 href={
                   slide.ctaSecondaryLink ||
-                  "#process"
+                  "/story"
                 }
                 className="
                   inline-flex
@@ -648,116 +607,10 @@ export default function HeroSlider() {
                 "
               >
                 {slide.ctaSecondary ||
-                  "OUR PROCESS ↓"}
+                  "KNOW OUR STORY"}
               </a>
             </div>
 
-            {/* =================================================
-                TRUST ROW
-            ================================================= */}
-
-            <div
-              key={`trust-${current}`}
-              className="
-                hero-content-block
-                flex
-                items-center
-                flex-wrap
-                gap-y-[10px]
-                text-[#514A45]
-                text-[14px]
-                font-medium
-              "
-            >
-
-              {/* Rating */}
-
-              <div className="flex items-center gap-[7px]">
-                <span
-                  className="
-                    text-[#C9A24B]
-                    text-[20px]
-                    leading-none
-                  "
-                >
-                  ★
-                </span>
-
-                <span>
-                  4.8
-                </span>
-              </div>
-
-              <span
-                className="
-                  w-px
-                  h-[19px]
-                  bg-[#A79C91]/50
-                  mx-[5px]
-                "
-              />
-
-              {/* Cups */}
-
-              <div className="flex items-center gap-[7px]">
-                <span className="text-[#C9A24B]">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                  >
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-
-                    <line
-                      x1="12"
-                      y1="22.08"
-                      x2="12"
-                      y2="12"
-                    />
-                  </svg>
-                </span>
-
-                <span>
-                  12 Cups
-                </span>
-              </div>
-
-              <span
-                className="
-                  w-px
-                  h-[19px]
-                  bg-[#A79C91]/50
-                  mx-[5px]
-                "
-              />
-
-              {/* Uttarakhand */}
-
-              <div className="flex items-center gap-[7px]">
-                <span className="text-[#C9A24B]">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                  >
-                    <path d="M2 19l7-9 4 5 3-4 6 8" />
-                    <path d="M5 19l4-4 2 2 3-4" />
-                  </svg>
-                </span>
-
-                <span>
-                  Made in Uttarakhand
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* =================================================
@@ -768,7 +621,7 @@ export default function HeroSlider() {
           <div
             className="
               absolute
-              right-[-12px]
+              right-[20px]
               bottom-[-5px]
               w-[72%]
               max-w-[610px]
@@ -1053,11 +906,8 @@ export default function HeroSlider() {
 
         <div className="flex flex-col gap-3">
 
-          <button
-            type="button"
-            onClick={() =>
-              handleAddToCart()
-            }
+          <Link
+            href={slide.ctaLink}
             className="
               w-full
               h-[54px]
@@ -1074,16 +924,14 @@ export default function HeroSlider() {
               gap-2
             "
           >
-            <CartIcon />
-
             {slide.cta ||
-              "ADD TO CART — ₹279"}
-          </button>
+              "SHOP NOW"}
+          </Link>
 
           <a
             href={
               slide.ctaSecondaryLink ||
-              "#process"
+              "/story"
             }
             className="
               w-full
@@ -1102,32 +950,10 @@ export default function HeroSlider() {
             "
           >
             {slide.ctaSecondary ||
-              "OUR PROCESS ↓"}
+              "KNOW OUR STORY"}
           </a>
         </div>
 
-        <div
-          className="
-            mt-7
-            flex
-            flex-wrap
-            gap-4
-            text-[13px]
-            text-[#514A45]
-          "
-        >
-          <span>
-            ★ 4.8
-          </span>
-
-          <span>
-            12 Cups
-          </span>
-
-          <span>
-            Made in Uttarakhand
-          </span>
-        </div>
       </div>
     </section>
   );

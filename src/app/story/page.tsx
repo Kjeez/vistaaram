@@ -210,7 +210,7 @@ export default function StoryPage() {
                   </Link>
                 </div>
                 <p className="text-[14px] text-[#EAD8C8] mt-[22px]">
-                  Cash on Delivery · Free shipping above ₹{storePolicy.freeShippingThreshold} · {storePolicy.returnWindowDays}-day returns
+                  Free shipping above ₹{storePolicy.freeShippingThreshold} · Dispatch in 24 hours
                 </p>
               </div>
               <ArchImage src="/images/product/1.jpg" alt="Vistaaram Sambrani Hawan Cup box" dark />

@@ -31,7 +31,7 @@ export default function ContactMap() {
           height="100%"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Vistaaram location — Sahastradhara Road, Dehradun"
+          title="Vistaaram location — B2, IT Park, Dehradun"
           style={{
             border: "none",
             width: "100%",

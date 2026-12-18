@@ -157,19 +157,19 @@ export default function OrderSummary() {
         CHECKOUT — ₹{total}
       </Link>
 
-      {/* Trust Chips (2x2 Grid) */}
+      {/* Trust Chips (2x2 Grid). Two are placeholders until the new trust pointers arrive. */}
       <div className="grid grid-cols-2 gap-y-4 gap-x-2 text-[12px] text-[#8E8783]">
         <div className="flex items-center gap-2">
-          <BoxIcon /> <span>COD Available</span>
+          <BoxIcon /> <span>Made in Uttarakhand</span>
         </div>
         <div className="flex items-center gap-2">
           <ShieldIcon /> <span>Secure Payments</span>
         </div>
         <div className="flex items-center gap-2">
-          <RefreshIcon /> <span>7-Day Returns</span>
+          <RefreshIcon /> <span>100% Natural</span>
         </div>
         <div className="flex items-center gap-2">
-          <TruckIcon /> <span>Ships in 24 hrs</span>
+          <TruckIcon /> <span>Dispatch in 24 hours</span>
         </div>
       </div>
 

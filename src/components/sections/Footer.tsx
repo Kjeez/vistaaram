@@ -151,7 +151,6 @@ export default function Footer() {
                   <div className="bg-white px-2 py-1 rounded-[4px] text-[#1D1D1D] font-bold text-[10px] italic">UPI</div>
                   <div className="bg-white px-2 py-1 rounded-[4px] text-[#1D1D1D] font-bold text-[10px] uppercase">Visa</div>
                   <div className="bg-white px-2 py-1 rounded-[4px] text-[#1D1D1D] font-bold text-[10px] relative overflow-hidden flex"><span className="w-3 h-3 bg-red-500 rounded-full opacity-90 inline-block -mr-1"></span><span className="w-3 h-3 bg-yellow-500 rounded-full opacity-90 inline-block"></span></div>
-                  <div className="bg-[#EBD5A9] px-2 py-1 rounded-[4px] text-[#1D1D1D] font-bold text-[10px]">COD</div>
                 </div>
               </div>
               {/* Hidden until the real GSTIN is set in businessDetails (content.ts). */}

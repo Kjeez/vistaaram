@@ -34,30 +34,24 @@ function PackOption({ pack, selected, onSelect }: { pack: ProductPackOption; sel
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`grid grid-cols-[20px_1fr_auto] items-center gap-3.5 text-left px-[18px] py-3.5 rounded-[10px] border transition-[border-color,box-shadow,background-color] ${
+      className={`relative flex flex-col items-center text-center gap-1 px-2 sm:px-3 pt-6 pb-3.5 rounded-[10px] border transition-[border-color,box-shadow,background-color] ${
         selected ? "border-[#7A1F2B] shadow-[inset_0_0_0_1px_#7A1F2B] bg-[#FFFDF8]" : "border-[#E0CFA9] hover:border-[#C6A15B]"
       }`}
     >
-      <span className={`w-[18px] h-[18px] rounded-full border-[1.5px] flex items-center justify-center ${selected ? "border-[#7A1F2B]" : "border-[#E0CFA9]"}`}>
-        {selected && <span className="w-2 h-2 rounded-full bg-[#7A1F2B]" />}
-      </span>
-      <span className="flex flex-col gap-0.5 min-w-0">
-        <span className="flex items-center flex-wrap gap-2 text-[16px] font-semibold text-[#2A1B18]">
-          {pack.name}
-          {pack.badge && (
-            <span className={`text-[10px] font-bold tracking-[0.1em] uppercase px-2 py-[3px] rounded-[10px] text-[#FAF1E4] ${BADGE_BG[pack.badgeType ?? "gold"]}`}>
-              {pack.badge.toLowerCase().replace(/^\w/, (c) => c.toUpperCase())}
-            </span>
-          )}
+      {pack.badge && (
+        <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[10px] font-bold tracking-[0.1em] uppercase px-2 py-[3px] rounded-[10px] text-[#FAF1E4] ${BADGE_BG[pack.badgeType ?? "gold"]}`}>
+          {pack.badge.toLowerCase().replace(/^\w/, (c) => c.toUpperCase())}
         </span>
-        <span className="text-[13px] text-[#66544D]">
-          {pack.boxes} {pack.boxes === 1 ? "box" : "boxes"} · {pack.cups} cups · {pack.ratePerCup}
-        </span>
+      )}
+      <span className={`absolute top-2.5 left-2.5 w-[16px] h-[16px] rounded-full border-[1.5px] flex items-center justify-center ${selected ? "border-[#7A1F2B]" : "border-[#E0CFA9]"}`}>
+        {selected && <span className="w-[7px] h-[7px] rounded-full bg-[#7A1F2B]" />}
       </span>
-      <span className="flex flex-col items-end gap-0.5">
-        <span className="text-[17px] font-semibold text-[#2A1B18]">₹{fmt(pack.price)}</span>
-        <span className="text-[12px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
+      <span className="text-[14px] sm:text-[16px] font-semibold text-[#2A1B18] leading-tight">{pack.name}</span>
+      <span className="text-[11px] sm:text-[12px] text-[#66544D] leading-snug">
+        {pack.cups} cups · {pack.ratePerCup}
       </span>
+      <span className="mt-1 text-[16px] sm:text-[17px] font-semibold text-[#2A1B18]">₹{fmt(pack.price)}</span>
+      <span className="text-[11px] sm:text-[12px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
     </button>
   );
 }
@@ -195,7 +189,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
             <>
               <p className="flex items-center gap-2 text-[13px] text-[#3F6B47] font-medium">
                 <span className="w-[7px] h-[7px] rounded-full bg-[#3F7A4A]" />
-                In stock · ships {storePolicy.dispatchTime}
+                In stock · Dispatch in 24 hours
               </p>
               <h2 className="font-display font-medium text-[clamp(34px,3.6vw,48px)] leading-[1.06] mt-3.5">
                 <Link href={PRODUCT_PATH} className="text-[#7A1F2B] hover:text-[#561520]">
@@ -234,7 +228,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
           )}
 
           <p className="text-[12px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-7">Choose your pack</p>
-          <div role="radiogroup" aria-label="Pack size" className="flex flex-col gap-2.5 mt-3">
+          <div role="radiogroup" aria-label="Pack size" className="grid grid-cols-3 gap-2 sm:gap-2.5 mt-4">
             {PACK_OPTIONS.map((p, i) => (
               <PackOption key={p.id} pack={p} selected={i === packIndex} onSelect={() => setPackIndex(i)} />
             ))}

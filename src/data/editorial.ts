@@ -4,7 +4,7 @@
  */
 import { storePolicy } from "@/data/content";
 
-const { freeShippingThreshold, shippingFee, dispatchTime, deliveryTime, returnWindowDays } = storePolicy;
+const { freeShippingThreshold, shippingFee, deliveryTime } = storePolicy;
 
 // TODO(owner): confirm these figures with the client. They mirror the homepage and are kept in one place.
 export const socialProof = {
@@ -61,10 +61,9 @@ export const madeSteps = [
 
 export const shortFaqs = [
   { q: "How long does one cup burn?", a: "About 12–15 minutes of gentle smoke." },
-  { q: "Is Cash on Delivery available?", a: "Yes. Pay when your order arrives." },
-  { q: "How long does shipping take?", a: `Orders ship ${dispatchTime} and are delivered in ${deliveryTime}.` },
+  { q: "How do I pay?", a: "All orders are paid online in advance by UPI, card or net banking." },
+  { q: "How long does shipping take?", a: `Dispatch in 24 hours; delivered in ${deliveryTime}.` },
   { q: "Is shipping free?", a: `Shipping is free on orders above ₹${freeShippingThreshold}, and ₹${shippingFee} below that.` },
-  { q: "What is your return policy?", a: `${returnWindowDays}-day easy returns on unused packs.` },
 ];
 
 export const shopPromises = [
@@ -75,10 +74,11 @@ export const shopPromises = [
 ];
 
 export const shopTrust = [
-  { title: "Cash on Delivery", text: "Pay when your order arrives" },
+  // TODO(content): two placeholders until Pankaj sends the replacement trust pointers.
+  { title: "Secure payments", text: "UPI, cards and net banking" },
   { title: `Free shipping above ₹${freeShippingThreshold}`, text: `₹${shippingFee} below that` },
-  { title: `Ships ${dispatchTime}`, text: `Delivered in ${deliveryTime}` },
-  { title: `${returnWindowDays}-day easy returns`, text: "On unused packs" },
+  { title: "Dispatch in 24 hours", text: `Delivered in ${deliveryTime}` },
+  { title: "Made in Uttarakhand", text: "Handcrafted in Devbhoomi" },
 ];
 
 export const storyTimeline = [

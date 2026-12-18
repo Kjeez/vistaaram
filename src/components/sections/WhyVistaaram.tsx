@@ -31,10 +31,40 @@ export default function WhyVistaaram() {
           trigger: ".temples-container",
           start: "top 75%",
         },
-        y: 100,
         opacity: 0,
         duration: 1.5,
         ease: "power2.out",
+      });
+
+      // Dham names and the Hindi line drift in one after another.
+      gsap.from(".dham-reveal", {
+        scrollTrigger: { trigger: ".why-heading", start: "top 85%" },
+        y: 16,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power2.out",
+        delay: 0.3,
+      });
+
+      // Slow parallax on the mountains while the section scrolls past (skipped for reduced motion).
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".temples-img",
+          { yPercent: 0, scale: 1.03, transformOrigin: "50% 100%" },
+          {
+            yPercent: -6,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".temples-container",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
       });
     },
     { scope: containerRef }
@@ -101,8 +131,8 @@ export default function WhyVistaaram() {
             absolute
             left-6
             lg:left-10
-            top-[150px]
-            lg:top-[150px]
+            top-[56px]
+            lg:top-[64px]
             hidden
             md:block
             w-[210px]
@@ -146,8 +176,8 @@ export default function WhyVistaaram() {
             absolute
             right-6
             lg:right-10
-            top-[130px]
-            lg:top-[130px]
+            top-[48px]
+            lg:top-[56px]
             hidden
             md:block
             w-[200px]
@@ -169,23 +199,6 @@ export default function WhyVistaaram() {
             <br />
             अब आपके घर में।
           </p>
-
-          <p
-            className="
-              mt-3
-              text-[#B48635]
-              font-body
-              text-[9px]
-              lg:text-[10px]
-              uppercase
-              tracking-[0.18em]
-              leading-[1.5]
-            "
-          >
-            A FRAGRANCE OF
-            <br />
-            DEVBHOOMI
-          </p>
         </div>
 
         {/* =================================================
@@ -197,56 +210,11 @@ export default function WhyVistaaram() {
             mx-auto
             max-w-[760px]
             text-center
-            mt-[60px]
-            md:mt-[80px]
-            lg:mt-[100px]
+            mt-[28px]
+            md:mt-[36px]
+            lg:mt-[44px]
           "
         >
-
-          {/* Brand label */}
-
-          <div
-            className="
-              flex
-              items-center
-              justify-center
-              gap-4
-              mb-5
-            "
-          >
-            <span
-              className="
-                hidden
-                sm:block
-                w-[75px]
-                h-px
-                bg-[#C9A24B]/45
-              "
-            />
-
-            <span
-              className="
-                text-[#B48635]
-                text-[10px]
-                md:text-[11px]
-                uppercase
-                tracking-[0.38em]
-                font-medium
-              "
-            >
-              FROM THE SACRED LAND
-            </span>
-
-            <span
-              className="
-                hidden
-                sm:block
-                w-[75px]
-                h-px
-                bg-[#C9A24B]/45
-              "
-            />
-          </div>
 
           {/* Main heading */}
 
@@ -334,25 +302,25 @@ export default function WhyVistaaram() {
               tracking-[0.16em]
             "
           >
-            <span>Yamunotri</span>
+            <span className="dham-reveal">Yamunotri</span>
 
             <span className="text-[#C9A24B]">
               ✦
             </span>
 
-            <span>Gangotri</span>
+            <span className="dham-reveal">Gangotri</span>
 
             <span className="text-[#C9A24B]">
               ✦
             </span>
 
-            <span>Kedarnath</span>
+            <span className="dham-reveal">Kedarnath</span>
 
             <span className="text-[#C9A24B]">
               ✦
             </span>
 
-            <span>Badrinath</span>
+            <span className="dham-reveal">Badrinath</span>
           </div>
         </div>
       </div>

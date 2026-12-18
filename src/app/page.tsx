@@ -5,7 +5,6 @@ import WhyVistaaram from "@/components/sections/WhyVistaaram";
 import PahadiDivider from "@/components/ui/PahadiDivider";
 import PackPurchase from "@/components/editorial/PackPurchase";
 import { containerClass } from "@/components/editorial/ui";
-import Process from "@/components/sections/Process";
 import PanditSection from "@/components/editorial/PanditSection";
 import Rituals from "@/components/sections/Rituals";
 import { VoicesSection } from "@/components/editorial/ProductSections";
@@ -42,7 +41,7 @@ export default function Home() {
         <section id="product" aria-label="Natural Sambrani Hawan Cup" className={`${containerClass} pt-[clamp(40px,6vw,80px)] pb-[clamp(56px,8vw,104px)] scroll-mt-20`}>
           <PackPurchase variant="shop" mobileBar={false} />
         </section>
-        <Process />
+        {/* "Our Process" now lives on the Sambrani product page. TODO(content): brand-level process goes here once Pankaj sends it. */}
         <PahadiDivider className="hidden md:block py-4 bg-cream" />
         <PanditSection id="story" eyebrow="500+ years of wisdom" />
         <Rituals />
