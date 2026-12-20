@@ -155,8 +155,8 @@ export const storyPage = {
         "Coming from a family of priests, Sanskrit scholars and traditional learners, we grew up surrounded by the spiritual culture of Uttarakhand — the land of the revered Char Dham.",
         "We aspire to bring this heritage and its traditions into homes everywhere through meaningful devotional products.",
       ],
-      photo: "Family aarti at a temple in Uttarakhand",
-      image: "/images/story-heritage-n.jpg",
+      photo: "A Garhwali pandit ji from Chamoli performing puja with a family behind him",
+      image: "/images/story-heritage-pandit.jpg",
     },
     {
       id: "opportunities",
