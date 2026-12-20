@@ -10,6 +10,7 @@ import { VoicesSection } from "@/components/editorial/ProductSections";
 import StoriesCarousel from "@/components/sections/StoriesCarousel";
 import FAQ from "@/components/sections/FAQ";
 import ComingSoon from "@/components/sections/ComingSoon";
+import WhatWeStandFor from "@/components/editorial/WhatWeStandFor";
 import Footer from "@/components/sections/Footer";
 import { faqContent } from "@/data/content";
 
@@ -44,6 +45,7 @@ export default function Home() {
         <StoriesCarousel />
         <FAQ />
         <ComingSoon />
+        <WhatWeStandFor />
       </main>
       <Footer />
     </>
