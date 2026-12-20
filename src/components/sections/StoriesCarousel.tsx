@@ -124,7 +124,7 @@ export default function StoriesCarousel() {
             href={INSTAGRAM_URL} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-[#7A1F2B] hover:bg-[#5A1520] text-white font-bold text-[12px] md:text-[14px] tracking-[0.1em] uppercase py-3.5 px-8 rounded-full transition-colors duration-300 shadow-lg"
+            className="inline-flex items-center justify-center gap-3 bg-[#7A1F2B] hover:bg-[#5A1520] text-white font-semibold text-[12px] md:text-[13px] tracking-[0.1em] uppercase py-3.5 px-8 rounded-full transition-colors duration-300 shadow-lg"
           >
             <InstagramIcon />
             <span>Follow @vistaaram.in on Instagram →</span>
