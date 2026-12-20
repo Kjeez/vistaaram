@@ -234,7 +234,7 @@ export default function StoryPage() {
               <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                 {founders.map((f) => (
                   <article key={f.name} className="bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] overflow-hidden flex flex-col">
-                    <PhotoPlaceholder label={`Portrait of ${f.name}`} className="aspect-[4/3]" />
+                    <PhotoPlaceholder label={`Portrait of ${f.name}`} src={f.image} className="aspect-square" />
                     <div className="p-[clamp(24px,3vw,36px)] flex flex-col flex-1">
                       <h3 className="font-display font-medium text-[30px] text-[#7A1F2B]">{f.name}</h3>
                       <p className="text-[16px] leading-[1.7] text-[#4A3A34] mt-4 flex-1 [text-wrap:pretty]">{f.bio}</p>

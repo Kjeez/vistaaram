@@ -183,6 +183,7 @@ export const storyPage = {
   founders: [
     {
       name: "Pankaj Sati",
+      image: "/images/founder-pankaj.jpg",
       bio: "A singer-songwriter and creative professional from Uttarakhand, Pankaj began his entrepreneurial journey by setting up a production house in Dehradun in 2013. He later spent nearly 14 years in the corporate world, working with leading consumer brands across video production, creative direction and brand storytelling. His journey brings together entrepreneurship, music and a deep understanding of creativity and business.",
       links: [
         { label: "LinkedIn", href: "https://www.linkedin.com/in/satipankaj/" },
@@ -191,6 +192,7 @@ export const storyPage = {
     },
     {
       name: "Poonam Badola",
+      image: "/images/founder-poonam.jpg",
       bio: "An engineer by education and a creative professional by passion, Poonam brings several years of corporate experience along with her interests in art, poetry and writing. Her journey brings together analytical thinking, creative expression and hands-on experience in team management and business operations.",
       // TODO(content): Poonam's LinkedIn link was not in the document.
       links: [{ label: "Instagram", href: "https://www.instagram.com/theindiankavi/" }],
