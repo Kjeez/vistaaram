@@ -525,6 +525,8 @@ export const footerContent = {
         { label: "FAQ", href: "/#faq" },
         { label: "Track Order", href: "/track" },
         { label: "Contact Us", href: "/contact" },
+        // Opens the contact form with "Careers" chosen.
+        { label: "Careers", href: "/contact?subject=careers#contact-form" },
       ],
     },
     {
@@ -663,6 +665,7 @@ export const contactContent = {
       "Product Question",
       "Bulk or Temple Order",
       "Collaboration",
+      "Careers",
       "Other",
     ],
     directEmail: "contact@vistaaram.in",

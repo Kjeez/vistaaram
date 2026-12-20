@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { contactContent } from "@/data/content";
 import {
   sendContactMessage,
@@ -65,6 +65,17 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [mailtoUrl, setMailtoUrl] = useState("");
 
+  // /contact?subject=careers (footer "Careers" link) preselects that subject and scrolls to the form.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("subject");
+    if (!wanted) return;
+    const match = subjectOptions.find((opt) => opt.toLowerCase() === wanted.toLowerCase());
+    if (!match) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after mount
+    setFields((prev) => ({ ...prev, subject: match }));
+    document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [subjectOptions]);
+
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) {
@@ -120,7 +131,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#E6DED2] p-8">
+    <div id="contact-form" className="bg-white rounded-xl border border-[#E6DED2] p-8 scroll-mt-28">
       <h2
         className="font-display font-medium text-[#7A1F2B] mb-6"
         style={{ fontSize: "22px" }}
@@ -224,7 +235,11 @@ export default function ContactForm() {
             name="message"
             value={fields.message}
             onChange={handleChange}
-            placeholder="Tell us how we can help..."
+            placeholder={
+              fields.subject === "Careers"
+                ? "Tell us about yourself, the role you're interested in, and a link to your CV or LinkedIn..."
+                : "Tell us how we can help..."
+            }
             rows={5}
             className={`${inputClass} resize-y`}
             style={{ minHeight: "120px" }}
