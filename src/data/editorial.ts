@@ -255,6 +255,7 @@ export const homeProducts: {
     badge: "New",
     image: "/images/product/cotton-wick-lifestyle.jpg",
     price: "₹200",
+    mrp: "₹250",
     href: "/product/natural-cotton-wick",
   },
 ];
@@ -332,6 +333,7 @@ export const simpleProducts: SimpleProduct[] = [
     name: "Natural Cotton Wick (No Black Smoke)",
     category: "Puja Essentials",
     price: 200,
+    mrp: 250,
     image: "/images/product/cotton-wick-lifestyle.jpg",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     // TODO(content): confirm pack size (number of wicks) with Pankaaj.
