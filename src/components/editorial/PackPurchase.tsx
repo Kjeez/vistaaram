@@ -165,7 +165,8 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
   return (
     <>
       <div className="grid grid-cols-1 min-[860px]:grid-cols-2 gap-[clamp(32px,5vw,72px)] items-start">
-        {gallery}
+        {/* Photos stay in view while the buying details scroll past (wide screens). */}
+        <div className="min-[860px]:sticky min-[860px]:top-[150px]">{gallery}</div>
 
         <div>
           {isProduct ? (

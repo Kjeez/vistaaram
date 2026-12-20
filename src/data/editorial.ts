@@ -219,6 +219,8 @@ export const homeProducts: {
   /** Struck-through MRP next to the price. */
   mrp?: string;
   href?: string;
+  /** Show the whole photo (object-contain) instead of filling the frame. */
+  fullImage?: boolean;
 }[] = [
   {
     name: "Sambrani Hawan Cup",
@@ -236,6 +238,7 @@ export const homeProducts: {
     badge: "New",
     image: "/images/product/dhuni.jpg",
     price: "₹99",
+    fullImage: true,
     href: "/product/dhuni-incense-holder",
   },
   {
@@ -244,6 +247,7 @@ export const homeProducts: {
     badge: "New",
     image: "/images/product/cotton-wick.jpg",
     price: "₹99",
+    fullImage: true,
     href: "/product/natural-cotton-wick",
   },
 ];

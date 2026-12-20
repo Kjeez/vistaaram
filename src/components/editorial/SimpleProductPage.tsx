@@ -44,8 +44,8 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
             </nav>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,5vw,72px)] items-start">
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE5D3]">
-                <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE5D3] md:sticky md:top-[150px]">
+                <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
                 <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
                   New
                 </span>

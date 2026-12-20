@@ -45,7 +45,6 @@ export default function Home() {
         <StoriesCarousel />
         <PahadiDivider className="hidden md:block py-4 bg-cream" />
         <FAQ />
-        <PahadiDivider className="hidden md:block py-4 bg-cream" />
         <ComingSoon />
       </main>
       <Footer />

@@ -50,7 +50,7 @@ export default function ComingSoon() {
   );
 
   return (
-    <section id="coming-soon" ref={sectionRef} className="relative w-full py-20 md:py-24 bg-[#FAF6EE] overflow-hidden">
+    <section id="coming-soon" ref={sectionRef} className="relative w-full pt-6 pb-20 md:pt-8 md:pb-24 bg-[#FAF6EE] overflow-hidden">
       
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-8">
         
