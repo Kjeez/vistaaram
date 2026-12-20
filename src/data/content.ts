@@ -482,7 +482,7 @@ export const comingSoonContent = {
     {
       name: "Dhoop Sticks & Agarbattis",
       description: "Natural brown dhoop sticks and agarbattis, free from charcoal and harsh chemicals.",
-      image: "/images/dhoop-agarbatti.jpg",
+      image: "/images/dhoop-agarbatti-thin.jpg",
       features: ["Natural Ingredients", "Brown Agarbatti", "Charcoal Free"]
     },
     {
