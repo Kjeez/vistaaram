@@ -146,6 +146,7 @@ export const storyPage = {
       ],
       quote: "Could devotion be more natural and thoughtful?",
       photo: "A puja corner at home",
+      image: "/images/story-beginning.jpg",
     },
     {
       id: "heritage",
@@ -154,7 +155,8 @@ export const storyPage = {
         "Coming from a family of priests, Sanskrit scholars and traditional learners, we grew up surrounded by the spiritual culture of Uttarakhand — the land of the revered Char Dham.",
         "We aspire to bring this heritage and its traditions into homes everywhere through meaningful devotional products.",
       ],
-      photo: "Family puja or a temple in Uttarakhand",
+      photo: "Family aarti at a temple in Uttarakhand",
+      image: "/images/story-heritage.jpg",
     },
     {
       id: "opportunities",
@@ -163,7 +165,8 @@ export const storyPage = {
         "Migration has affected Uttarakhand for generations. Many young people leave in search of opportunities, exposure and experience.",
         "Through Vistaaram, we want to bring local communities, artisans, women and young talent together — creating opportunities to learn, work and grow without leaving their roots behind.",
       ],
-      photo: "Local team or artisans at work",
+      photo: "Local women making Sambrani Hawan Cups",
+      image: "/images/story-opportunities.jpg",
     },
     {
       id: "world",

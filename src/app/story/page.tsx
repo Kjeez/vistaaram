@@ -23,7 +23,14 @@ const BODY = "text-[17px] sm:text-[18px] leading-[1.7] text-[#4A3A34] max-w-[520
  * Stand-in for a photo that hasn't arrived yet. The label says which photo goes here.
  * TODO(content): replace each one with Pankaj's photos.
  */
-function PhotoPlaceholder({ label, className = "", dark = false }: { label: string; className?: string; dark?: boolean }) {
+function PhotoPlaceholder({ label, className = "", dark = false, src }: { label: string; className?: string; dark?: boolean; src?: string }) {
+  if (src) {
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        <Image src={src} alt={label} fill sizes="(max-width: 900px) 92vw, 520px" className="object-cover" />
+      </div>
+    );
+  }
   return (
     <div
       role="img"
@@ -135,7 +142,7 @@ export default function StoryPage() {
             <div
               className={`${containerClass} pt-[clamp(80px,10vw,144px)] pb-[clamp(48px,6vw,80px)] grid grid-cols-1 min-[900px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}
             >
-              <PhotoPlaceholder label={beginning.photo} className="aspect-[5/4] rounded-md" />
+              <PhotoPlaceholder label={beginning.photo} src={beginning.image} className="aspect-[5/4] rounded-md" />
               <div>
                 <ChapterNumber n={1} />
                 <Title className="mt-5 !text-[clamp(36px,4.4vw,58px)]">{beginning.title}</Title>
@@ -168,7 +175,7 @@ export default function StoryPage() {
               </div>
               <div className="relative w-[calc(100%-22px)] min-[900px]:w-full max-w-[460px] mx-auto mr-[22px] min-[900px]:mr-auto">
                 <div className="absolute top-[22px] left-[22px] -right-[22px] -bottom-[22px] border border-[#C6A15B] rounded-md" aria-hidden="true" />
-                <PhotoPlaceholder label={heritage.photo} className="aspect-[4/5] rounded-md" />
+                <PhotoPlaceholder label={heritage.photo} src={heritage.image} className="aspect-[4/5] rounded-md" />
               </div>
             </div>
           </section>
@@ -178,7 +185,7 @@ export default function StoryPage() {
             <div
               className={`${containerClass} py-[clamp(80px,10vw,144px)] grid grid-cols-1 min-[900px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}
             >
-              <PhotoPlaceholder label={opportunities.photo} className="aspect-[5/4] rounded-md min-[900px]:order-none order-2" />
+              <PhotoPlaceholder label={opportunities.photo} src={opportunities.image} className="aspect-[5/4] rounded-md min-[900px]:order-none order-2" />
               <div>
                 <ChapterNumber n={3} />
                 <Title className="mt-5 !text-[clamp(36px,4.4vw,58px)]">{opportunities.title}</Title>
