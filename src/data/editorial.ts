@@ -6,7 +6,7 @@ import { storePolicy } from "@/data/content";
 import { PACK_OPTIONS } from "@/lib/medusa";
 import { PRODUCT_PATH } from "@/lib/site";
 
-const { freeShippingThreshold, shippingFee, deliveryTime } = storePolicy;
+const { freeShippingThreshold, deliveryTime } = storePolicy;
 
 // Figures from Pankaj's Dec 18 PDF. The "orders shipped" count was dropped (numbers didn't match).
 const GOOGLE_PLACE_ID = "ChIJF7RXTRnXCDkRsc1mdnYxm9Q";
@@ -108,7 +108,7 @@ export const shortFaqs = [
   },
   { q: "How do I pay?", a: "All orders are paid online in advance by UPI, card or net banking." },
   { q: "How long does shipping take?", a: `Dispatch in 24 hours; delivered in ${deliveryTime}.` },
-  { q: "Is shipping free?", a: `Pack of 2 ships free, and so does any order above ₹${freeShippingThreshold}. A single box has ₹${shippingFee} shipping.` },
+  { q: "Is shipping free?", a: `Pack of 2 ships free, and so does any order above ₹${freeShippingThreshold}. A single box has a shipping charge, shown in your cart.` },
 ];
 
 export const shopPromises = [
@@ -146,7 +146,7 @@ export const storyPage = {
       ],
       quote: "Could devotion be more natural and thoughtful?",
       photo: "A puja corner at home",
-      image: "/images/story-beginning.jpg",
+      image: "/images/story-beginning-n.jpg",
     },
     {
       id: "heritage",
@@ -156,7 +156,7 @@ export const storyPage = {
         "We aspire to bring this heritage and its traditions into homes everywhere through meaningful devotional products.",
       ],
       photo: "Family aarti at a temple in Uttarakhand",
-      image: "/images/story-heritage.jpg",
+      image: "/images/story-heritage-n.jpg",
     },
     {
       id: "opportunities",
@@ -166,7 +166,7 @@ export const storyPage = {
         "Through Vistaaram, we want to bring local communities, artisans, women and young talent together — creating opportunities to learn, work and grow without leaving their roots behind.",
       ],
       photo: "Local women making Sambrani Hawan Cups",
-      image: "/images/story-opportunities.jpg",
+      image: "/images/story-opportunities-n.jpg",
     },
     {
       id: "world",
@@ -177,7 +177,7 @@ export const storyPage = {
       ],
       closing: "Rooted in Devbhoomi. Reaching the World.",
       photo: "The Vistaaram stall at an event",
-      image: "/images/story-world.jpg",
+      image: "/images/story-world-v3.jpg",
     },
   ],
   founders: [
