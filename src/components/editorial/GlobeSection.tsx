@@ -30,12 +30,12 @@ export default function GlobeSection({ id = "globe" }: { id?: string }) {
             We are already reaching homes across India and beyond through online.
           </p>
           <p className="text-[17px] leading-[1.7] text-[#EAD8C8] mt-3 [text-wrap:pretty]">
-            We believe the whole world is coming to our Devbhoomi Uttarakhand for devotion, peace and spiritual
-            experiences.
+            As people from across the world come to Uttarakhand for its spirituality, peace and traditions, we are
+            taking a piece of this heritage to them.
           </p>
           <p className="font-display italic text-[20px] leading-[1.5] text-[#E2BE72] mt-5 [text-wrap:pretty]">
-            And we are also going to places on the globe where people can connect with Devbhoomi, so our expansion is
-            going on.
+            Through exhibitions and online platforms, we are reaching new cities, connecting with people and bringing
+            our devotional products closer to homes across India and beyond.
           </p>
         </div>
       </div>
