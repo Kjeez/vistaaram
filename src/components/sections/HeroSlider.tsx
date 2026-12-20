@@ -468,6 +468,7 @@ export default function HeroSlider() {
                 xl:text-[62px]
                 leading-[0.98]
                 tracking-[-0.025em]
+                [word-spacing:0.12em]
                 max-w-[610px]
                 whitespace-pre-line
                 mb-[19px]
@@ -870,6 +871,7 @@ export default function HeroSlider() {
             text-[42px]
             leading-[0.98]
             tracking-[-0.02em]
+            [word-spacing:0.12em]
             whitespace-pre-line
             mb-5
           "
