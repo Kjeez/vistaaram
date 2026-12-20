@@ -475,7 +475,7 @@ export const faqContent = {
 
 export const comingSoonContent = {
   sectionTitle: "Coming Soon",
-  sectionSubtitle: "More sacred offerings from Devbhoomi",
+  sectionSubtitle: "More sacred offerings",
   notifyCta: "Notify me on WhatsApp",
   notifyMessage: (product: string) => `Hi Vistaaram, please notify me when the ${product} launches.`,
   items: [

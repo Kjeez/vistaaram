@@ -57,7 +57,7 @@ export default function ComingSoon() {
         {/* Header */}
         <div className="animate-in flex flex-col items-center text-center mb-16">
           <h2 className="font-display font-medium text-[#7A1F2B] text-[36px] md:text-[48px] lg:text-[56px] leading-tight">
-            Coming Soon Roadmap
+            Coming Soon
           </h2>
           <p className="mt-4 text-[#625A54] text-[16px] md:text-[18px]">
             {sectionSubtitle}
