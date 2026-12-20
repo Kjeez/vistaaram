@@ -107,10 +107,7 @@ export default function StoryPage() {
                 <br />
                 <span className="italic">{hero.titleAccent}</span>
               </h1>
-              <p lang="hi" className="font-hindi text-[clamp(20px,2vw,26px)] text-[#8A6526] mt-7">
-                {HINDI_TAGLINE}
-              </p>
-              <p className="text-[18px] leading-[1.65] text-[#66544D] max-w-[460px] mt-5 [text-wrap:pretty]">{hero.intro}</p>
+              <p className="text-[18px] leading-[1.65] text-[#66544D] max-w-[460px] mt-7 [text-wrap:pretty]">{hero.intro}</p>
               <nav aria-label="Chapters" className="mt-11 max-w-[440px] flex flex-col border-t border-[#E6D9C2]">
                 {[...chapters.map((c) => ({ id: c.id, title: c.title })), { id: "founders", title: "The Founders" }, { id: "inspiration", title: "Our Inspiration" }].map(
                   (c, i) => (
