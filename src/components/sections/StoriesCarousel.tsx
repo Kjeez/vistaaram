@@ -67,7 +67,7 @@ export default function StoriesCarousel() {
   };
 
   return (
-    <section id="stories" ref={sectionRef} className="relative w-full py-16 md:py-24 bg-[#FAF6EE] overflow-hidden">
+    <section id="stories" ref={sectionRef} className="relative w-full pt-16 pb-6 md:pt-24 md:pb-8 bg-[#FAF6EE] overflow-hidden">
       
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-8 flex flex-col items-center">
         

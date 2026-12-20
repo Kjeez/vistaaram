@@ -1,7 +1,6 @@
 import Navbar from "@/components/sections/Navbar";
 import HeroSlider from "@/components/sections/HeroSlider";
 import WhyVistaaram from "@/components/sections/WhyVistaaram";
-import PahadiDivider from "@/components/ui/PahadiDivider";
 import ProductCards from "@/components/editorial/ProductCards";
 import GlobeSection from "@/components/editorial/GlobeSection";
 import Process from "@/components/sections/Process";
@@ -43,7 +42,6 @@ export default function Home() {
         <Rituals />
         <VoicesSection id="testimonials" />
         <StoriesCarousel />
-        <PahadiDivider className="hidden md:block py-4 bg-cream" />
         <FAQ />
         <ComingSoon />
       </main>

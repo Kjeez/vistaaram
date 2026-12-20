@@ -78,7 +78,7 @@ export default function FAQ() {
       className="relative w-full bg-[#FAF6EE] overflow-hidden scroll-mt-20"
     >
       {/* ── FAQ Accordion Section ───────────────────────────── */}
-      <div className="relative pt-20 pb-20 md:pt-28 md:pb-24">
+      <div className="relative pt-16 pb-20 md:pt-24 md:pb-24">
 
         {/* Decorative Mountain — left bottom */}
         <div className="faq-decor-left absolute left-0 bottom-0 w-[220px] md:w-[320px] pointer-events-none select-none opacity-40">
