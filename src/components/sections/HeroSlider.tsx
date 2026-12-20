@@ -384,40 +384,18 @@ export default function HeroSlider() {
           "
         >
 
-          {/* =================================================
-              SIDE FLOWER — ONLY ADDITION
-              
-              File:
-              /public/images/side_flower.png
-
-              This sits behind the content and stays subtle.
-          ================================================= */}
-
-          <div
-            className="
-              absolute
-              top-0
-              right-[-12px]
-              h-full
-              w-[190px]
-              pointer-events-none
-              select-none
-              z-[3]
-              overflow-hidden
-            "
-          >
-            <Image
-              src="/images/side_flower.png"
-              alt=""
-              fill
-              priority
-              sizes="190px"
-              className="
-                object-contain
-                object-right
-                opacity-[0.28]
-              "
-            />
+          {/* Side mandala: the full mandala, centred just past the right edge so a slice shows, turning slowly. */}
+          <div className="absolute inset-y-0 right-0 w-[200px] pointer-events-none select-none z-[3] overflow-hidden" aria-hidden="true">
+            <div className="absolute top-1/2 right-0 w-[480px] h-[480px] translate-x-[60%] -translate-y-1/2 opacity-[0.32]">
+              <Image
+                src="/images/circle_design.png"
+                alt=""
+                fill
+                priority
+                sizes="600px"
+                className="object-contain motion-safe:animate-[spin_90s_linear_infinite]"
+              />
+            </div>
           </div>
 
           {/* =================================================
