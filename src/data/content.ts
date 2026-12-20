@@ -364,7 +364,7 @@ export const ritualsContent = {
       id: 4,
       name: "Meditation & Yoga",
       description: "Create a serene atmosphere for deeper meditation and spiritual practice.",
-      image: "/images/ritual-4-real.jpg",
+      image: "/images/ritual-4-box2.jpg",
     },
   ] as Ritual[],
 };

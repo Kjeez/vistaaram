@@ -89,7 +89,7 @@ const rituals = [
     id: 4,
     title: "Home Cleansing",
     desc: "Purify your home and remove\nnegativity naturally.",
-    image: "/images/ritual-4-real.jpg",
+    image: "/images/ritual-4-box2.jpg",
     icon: <HouseIcon />,
   }
 ];
