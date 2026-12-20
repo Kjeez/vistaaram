@@ -4,9 +4,8 @@ import { Eyebrow, containerClass } from "./ui";
 
 /**
  * "What We Stand For": a slow, endless row of values near the bottom of the home page.
- * Each item shows a simple drawn badge. To use an official logo instead, put the file in
- * /public/images/values/ and set `logo` (only with permission: Make in India and the
- * Uttarakhand state emblem have their own usage rules).
+ * Logos are the ones the client shared (Dec 20), in /public/images/values/. Remove `logo` to fall
+ * back to the drawn icon. Note: Make in India and the Uttarakhand emblem have official usage rules.
  */
 type Value = { label: string; logo?: string; icon: ReactNode };
 
@@ -15,6 +14,7 @@ const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeL
 const VALUES: Value[] = [
   {
     label: "Vocal for Local",
+    logo: "/images/values/vocal-for-local.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <path d="M10 20h6l12-8v24l-12-8h-6z" />
@@ -24,6 +24,7 @@ const VALUES: Value[] = [
   },
   {
     label: "Made in India",
+    logo: "/images/values/make-in-india.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <circle cx="24" cy="24" r="9" />
@@ -38,6 +39,7 @@ const VALUES: Value[] = [
   },
   {
     label: "Women Empowerment",
+    logo: "/images/values/women-empowerment.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <circle cx="16" cy="15" r="4.5" />
@@ -48,6 +50,7 @@ const VALUES: Value[] = [
   },
   {
     label: "Atmanirbhar Bharat",
+    logo: "/images/values/atmanirbhar-bharat.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <path d="M24 40V22" />
@@ -58,6 +61,7 @@ const VALUES: Value[] = [
   },
   {
     label: "Proudly from Uttarakhand",
+    logo: "/images/values/uttarakhand.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <path d="M4 38l13-20 7 10 6-8 14 18z" />
@@ -68,6 +72,7 @@ const VALUES: Value[] = [
   },
   {
     label: "Traditional Craft & Heritage",
+    logo: "/images/values/handmade.jpg",
     icon: (
       <svg viewBox="0 0 48 48" {...stroke}>
         <path d="M12 22h24l-3 16H15z" />
@@ -80,15 +85,17 @@ const VALUES: Value[] = [
 
 function Badge({ value }: { value: Value }) {
   return (
-    <li className="shrink-0 w-[200px] sm:w-[220px] mx-2.5 rounded-xl border border-[#E6D9C2] bg-[#FFFDF8] px-5 py-6 flex flex-col items-center text-center">
-      <div className="relative w-16 h-16 rounded-full bg-[#F6EEDD] text-[#7A1F2B] flex items-center justify-center">
-        {value.logo ? (
-          <Image src={value.logo} alt="" fill sizes="64px" className="object-contain p-2" />
-        ) : (
-          <span className="w-9 h-9 block" aria-hidden="true">{value.icon}</span>
-        )}
-      </div>
-      <p className="mt-4 text-[15px] font-semibold text-[#2A1B18] leading-snug">{value.label}</p>
+    <li className="shrink-0 w-[230px] sm:w-[260px] mx-2.5 rounded-xl border border-[#E6D9C2] bg-[#FFFDF8] p-3 flex flex-col">
+      {value.logo ? (
+        <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-white">
+          <Image src={value.logo} alt="" fill sizes="260px" className="object-contain" />
+        </div>
+      ) : (
+        <div className="aspect-[4/3] rounded-lg bg-[#F6EEDD] text-[#7A1F2B] flex items-center justify-center">
+          <span className="w-14 h-14 block" aria-hidden="true">{value.icon}</span>
+        </div>
+      )}
+      <p className="mt-3 mb-1 px-1 text-[15px] font-semibold text-[#2A1B18] leading-snug">{value.label}</p>
     </li>
   );
 }
