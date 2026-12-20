@@ -218,7 +218,7 @@ export default function StoryPage() {
                   {world.closing}
                 </p>
               </div>
-              <PhotoPlaceholder label={world.photo} dark className="aspect-[4/5] max-w-[460px] w-full mx-auto rounded-md border border-[#E2BE72]/30" />
+              <PhotoPlaceholder label={world.photo} src={world.image} dark className="aspect-[4/5] max-w-[460px] w-full mx-auto rounded-md border border-[#E2BE72]/30" />
             </div>
           </section>
 

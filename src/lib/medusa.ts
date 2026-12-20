@@ -64,14 +64,14 @@ export const PACK_OPTIONS: ProductPackOption[] = [
     shortTitle: "1 Box",
     boxes: 1,
     cups: 12,
-    // Dec 20: ₹300 (MRP ₹400), free shipping. Checkout charges the Medusa admin price, so change it there too.
+    // Dec 20: ₹300 (MRP ₹400) plus shipping; Pack of 2 ships free. Checkout charges the Medusa admin price, so change it there too.
     price: 300,
     mrp: 400,
     savings: 100,
     savingsPercent: 25,
     tagline: "12 natural cups in one box",
     variantId: VISTAARAM_VARIANTS.BOX_1,
-    freeShipping: true,
+    freeShipping: false,
   },
   {
     id: "pack-2",

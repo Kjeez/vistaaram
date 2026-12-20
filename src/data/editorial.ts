@@ -108,7 +108,7 @@ export const shortFaqs = [
   },
   { q: "How do I pay?", a: "All orders are paid online in advance by UPI, card or net banking." },
   { q: "How long does shipping take?", a: `Dispatch in 24 hours; delivered in ${deliveryTime}.` },
-  { q: "Is shipping free?", a: `Shipping is free on orders above ₹${freeShippingThreshold}, and ₹${shippingFee} below that.` },
+  { q: "Is shipping free?", a: `Pack of 2 ships free, and so does any order above ₹${freeShippingThreshold}. A single box has ₹${shippingFee} shipping.` },
 ];
 
 export const shopPromises = [
@@ -121,7 +121,7 @@ export const shopPromises = [
 export const shopTrust = [
   // TODO(content): two placeholders until Pankaj sends the replacement trust pointers.
   { title: "Secure payments", text: "UPI, cards and net banking" },
-  { title: `Free shipping above ₹${freeShippingThreshold}`, text: `₹${shippingFee} below that` },
+  { title: "Free shipping on Pack of 2", text: `and on orders above ₹${freeShippingThreshold}` },
   { title: "Dispatch in 24 hours", text: `Delivered in ${deliveryTime}` },
   { title: "Made in Uttarakhand", text: "Handcrafted in Devbhoomi" },
 ];
@@ -176,7 +176,8 @@ export const storyPage = {
         "From traditional puja essentials to spiritual creations, our vision is to build a devotional lifestyle brand that takes the culture, values and spiritual heritage of Devbhoomi to homes across India and the world.",
       ],
       closing: "Rooted in Devbhoomi. Reaching the World.",
-      photo: "Vistaaram at an event or stall",
+      photo: "The Vistaaram stall at an event",
+      image: "/images/story-world.jpg",
     },
   ],
   founders: [

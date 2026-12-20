@@ -45,6 +45,9 @@ function PackOption({ pack, selected, onSelect }: { pack: ProductPackOption; sel
       </span>
       <span className="mt-1 text-[16px] sm:text-[17px] font-semibold text-[#2A1B18]">₹{fmt(pack.price)}</span>
       <span className="text-[11px] sm:text-[12px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
+      <span className={`mt-1.5 text-[11px] sm:text-[12px] font-medium ${pack.freeShipping ? "text-[#3F6B47]" : "text-[#66544D]"}`}>
+        {pack.freeShipping ? "✓ Free shipping" : `+ ₹${storePolicy.shippingFee} shipping`}
+      </span>
     </button>
   );
 }
@@ -250,7 +253,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
             {isProduct && <WishlistButton className="!h-[56px] !w-[56px] !border-[#D9C49A] !bg-transparent" />}
           </div>
           <p className={`text-[14px] mt-3 text-center ${freeShip ? "text-[#3F6B47]" : "text-[#66544D]"}`}>
-            {freeShip ? "✓ Free shipping on this order" : `Add ₹${fmt(storePolicy.freeShippingThreshold - total)} more for free shipping`}
+            {freeShip ? "✓ Free shipping on this order" : `+ ₹${storePolicy.shippingFee} shipping · Free shipping with Pack of 2`}
           </p>
 
           {isProduct ? (

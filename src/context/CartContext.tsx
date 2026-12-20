@@ -6,7 +6,8 @@ import { simpleProducts } from "@/data/editorial";
 import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS, PACK_OPTIONS } from "@/lib/medusa";
 
 /** Sambrani packs always ship free (Dec 20); other orders ship free above the threshold. */
-const SAMBRANI_VARIANTS: string[] = [VISTAARAM_VARIANTS.BOX_1, VISTAARAM_VARIANTS.BOX_2, VISTAARAM_VARIANTS.BOX_4];
+// Packs that always ship free (Pack of 1 pays shipping unless the order reaches the free-shipping threshold).
+const SAMBRANI_VARIANTS: string[] = [VISTAARAM_VARIANTS.BOX_2, VISTAARAM_VARIANTS.BOX_4];
 
 export interface CartItem {
   id: string;
