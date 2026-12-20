@@ -308,6 +308,9 @@ export const simpleProducts: SimpleProduct[] = [
       "Let it cool fully before emptying the ash.",
     ],
     gallery: [
+      { src: "/images/product/dhuni-table.jpg", alt: "Vistaaram Dhuni with sambrani smoke on a wooden table" },
+      { src: "/images/product/dhuni-angle.jpg", alt: "Dhuni with lattice lid and wooden handle, side angle" },
+      { src: "/images/product/dhuni-flat.jpg", alt: "Dhuni seen from above with its turned wooden handle" },
       { src: "/images/product/dhuni-lifestyle-v2.jpg", alt: "Dhuni with sambrani smoke on a wooden stand" },
       { src: "/images/product/dhuni-studio.jpg", alt: "Dhuni incense holder, side view" },
       { src: "/images/product/dhuni-real-open.jpg", alt: "Dhuni with its lattice lid open" },
@@ -348,6 +351,8 @@ export const simpleProducts: SimpleProduct[] = [
       "Light the tip and enjoy a calm, clean flame.",
     ],
     gallery: [
+      { src: "/images/product/wick-diya.jpg", alt: "Vistaaram Natural Cotton Wick pack beside a lit brass diya with a wick standing upright" },
+      { src: "/images/product/wick-pack-front.jpg", alt: "Vistaaram Natural Cotton Wick pack, front view" },
       { src: "/images/product/cotton-wick-lifestyle.jpg", alt: "Vistaaram Cotton Wick pack beside a lit brass diya" },
       { src: "/images/product/cotton-wick-pack.jpg", alt: "Vistaaram Natural Cotton Wick pack" },
       { src: "/images/product/wick-real-hand.jpg", alt: "A pack of round cotton wicks held in hand" },
