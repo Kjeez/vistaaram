@@ -24,8 +24,8 @@ const ORDER_FIELDS =
   "*payment_collections,*payment_collections.payment_sessions," +
   "+item_subtotal,+shipping_total,+discount_total,+total";
 
-/** Returns can be requested this long after ordering (7-day policy after delivery, plus transit). */
-const RETURN_WINDOW_DAYS = 15;
+/** Damage reports are taken this long after ordering (48 hours after delivery, plus transit). */
+const RETURN_WINDOW_DAYS = 10;
 const RETURNABLE_FULFILLMENT = ["fulfilled", "partially_shipped", "shipped", "partially_delivered", "delivered"];
 
 function returnableQuantity(item: OrderItem) {
@@ -108,13 +108,13 @@ function ReturnRequest({ order, onDone }: { order: Order; onDone: () => void }) 
         <textarea className={`${inputClass} min-h-[90px]`} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
       </Field>
       <p className="text-[12px] text-[#8E8783]">
-        {options[0]?.amount === 0 ? "Return pickup is free. " : ""}Our team will confirm a pickup within 48 hours. Refunds are issued once the
-        item reaches us — to your original payment method, or by bank/UPI transfer for Cash on Delivery orders.
+        {options[0]?.amount === 0 ? "Return pickup is free. " : ""}Please also WhatsApp us photos of the problem. Our team will reply within 24 hours and
+        send a replacement or refund it to your original payment method.
       </p>
       {error && <Notice tone="error">{error}</Notice>}
       <div className="flex gap-3">
         <button type="submit" disabled={busy} className={primaryButtonClass}>
-          {busy ? "Submitting…" : "Request return"}
+          {busy ? "Submitting…" : "Send report"}
         </button>
       </div>
     </form>
@@ -191,7 +191,7 @@ function OrderDetail({ orderId }: { orderId: string }) {
 
       {(returnRequested || hasRequestedReturn) && (
         <div className="mb-4">
-          <Notice tone="success">Return requested. We&apos;ll contact you within 48 hours to arrange the pickup.</Notice>
+          <Notice tone="success">Report received. We&apos;ll contact you within 24 hours.</Notice>
         </div>
       )}
 
@@ -269,7 +269,7 @@ function OrderDetail({ orderId }: { orderId: string }) {
         <div className="flex flex-wrap gap-3">
           {canReturn && (
             <button onClick={() => setShowReturn(true)} className={secondaryButtonClass}>
-              Return items
+              Report damaged or wrong item
             </button>
           )}
           <a href={helpUrl} target="_blank" rel="noopener noreferrer" className={secondaryButtonClass}>

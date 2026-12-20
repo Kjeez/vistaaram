@@ -738,7 +738,9 @@ export const storePolicy = {
   deliveryTime: "3-5 business days",
   shippingFee: 49,
   freeShippingThreshold: 599,
-  returnWindowDays: 7,
+  // Prepaid only, no change-of-mind returns (Dec 15 decision). Damaged, defective or wrong items
+  // must be reported within this many hours of delivery, with photos.
+  damageReportHours: 48,
   // TODO(owner): confirm refund timeline with Razorpay / your bank.
   refundTimeline: "5-7 business days",
 };
@@ -762,8 +764,8 @@ export interface PolicyPageContent {
 }
 
 const { email, phone, legalName, brand } = businessDetails;
-const { dispatchTime, deliveryTime, shippingFee, freeShippingThreshold, returnWindowDays, refundTimeline } = storePolicy;
-const POLICY_UPDATED = "18 October 2026";
+const { dispatchTime, deliveryTime, shippingFee, freeShippingThreshold, damageReportHours, refundTimeline } = storePolicy;
+const POLICY_UPDATED = "20 December 2026";
 
 export const privacyContent: PolicyPageContent = {
   metaTitle: "Privacy Policy — Vistaaram",
@@ -793,13 +795,12 @@ export const privacyContent: PolicyPageContent = {
       heading: "Payment information",
       body: [
         "Online payments (UPI, cards, net banking, wallets) are processed securely by Razorpay. Your card, UPI or bank details are entered on Razorpay's secure checkout and are never stored on our servers. We only receive a payment reference and status to confirm your order.",
-        "For Cash on Delivery orders, no payment details are collected online.",
       ],
     },
     {
       heading: "How we use your information",
       bullets: [
-        "To process, ship and deliver your order, and to handle returns and refunds.",
+        "To process, ship and deliver your order, and to handle replacements and refunds.",
         "To send order updates by SMS, WhatsApp or email.",
         "To reply to your questions and provide customer support.",
         "To prevent fraud and comply with tax and legal requirements.",
@@ -849,7 +850,7 @@ export const privacyContent: PolicyPageContent = {
 export const termsContent: PolicyPageContent = {
   metaTitle: "Terms & Conditions — Vistaaram",
   metaDescription:
-    "Terms and conditions for buying Vistaaram natural sambrani hawan cups — orders, pricing, payment, COD, shipping and returns.",
+    "Terms and conditions for buying Vistaaram devotional products — orders, pricing, prepaid payment, shipping, replacements and refunds.",
   eyebrow: "THE FINE PRINT",
   headline: "Terms & Conditions",
   subline: "Simple terms for shopping with Vistaaram.",
@@ -880,15 +881,14 @@ export const termsContent: PolicyPageContent = {
     {
       heading: "Payment",
       bullets: [
-        "Online payments (UPI, cards, net banking and wallets) are processed securely by Razorpay.",
-        "Cash on Delivery (COD) is available. Please keep the exact amount ready at delivery. We may restrict COD for some pincodes or orders.",
-        "Refusing a COD order at the doorstep without a valid reason may lead to COD being disabled for future orders.",
+        "All orders are prepaid. Payments by UPI, cards, net banking and wallets are processed securely by Razorpay.",
+        "We do not offer Cash on Delivery (COD).",
       ],
     },
     {
-      heading: "Shipping, returns and refunds",
+      heading: "Shipping, cancellations and refunds",
       body: [
-        "Delivery timelines are explained in our Shipping Policy, and returns, cancellations and refunds in our Returns & Refund Policy. Both form part of these terms.",
+        "Delivery timelines are explained in our Shipping Policy, and cancellations, replacements and refunds in our Returns & Refund Policy. Both form part of these terms.",
       ],
     },
     {
@@ -920,7 +920,7 @@ export const termsContent: PolicyPageContent = {
 
 export const shippingContent: PolicyPageContent = {
   metaTitle: "Shipping Policy — Vistaaram",
-  metaDescription: `Vistaaram ships ${dispatchTime} with delivery in ${deliveryTime} across India. ₹${shippingFee} shipping, free on orders of ₹${freeShippingThreshold}+. COD available.`,
+  metaDescription: `Vistaaram ships ${dispatchTime} with delivery in ${deliveryTime} across India. ₹${shippingFee} shipping, free on orders of ₹${freeShippingThreshold}+. Prepaid orders only.`,
   eyebrow: "FROM DEVBHOOMI TO YOUR DOORSTEP",
   headline: "Shipping Policy",
   subline: "How and when your sambrani reaches you.",
@@ -949,9 +949,9 @@ export const shippingContent: PolicyPageContent = {
       ],
     },
     {
-      heading: "Cash on Delivery",
+      heading: "Payment",
       body: [
-        "COD is available on most pincodes. Please pay the courier the order amount in cash at delivery.",
+        "All orders are prepaid online (UPI, cards, net banking or wallets). We do not offer Cash on Delivery.",
       ],
     },
     {
@@ -963,13 +963,13 @@ export const shippingContent: PolicyPageContent = {
     {
       heading: "Damaged or missing parcels",
       body: [
-        `If your parcel arrives damaged, opened or with items missing, please share photos or an unboxing video with us within 48 hours of delivery on WhatsApp or at ${email}. We will send a replacement or a full refund.`,
+        `If your parcel arrives damaged, opened or with items missing, please share photos or an unboxing video with us within ${damageReportHours} hours of delivery on WhatsApp or at ${email}. We will send a replacement or a full refund.`,
       ],
     },
     {
       heading: "Wrong address or failed delivery",
       body: [
-        "Please double-check your address and phone number at checkout. If a parcel comes back to us because of an incorrect address or because the recipient was unavailable after repeated attempts, we can re-ship it once you pay the shipping charge again, or refund a prepaid order minus shipping charges.",
+        "Please double-check your address and phone number at checkout. If a parcel comes back to us because of an incorrect address or because the recipient was unavailable after repeated attempts, we can re-ship it once you pay the shipping charge again, or refund the order minus shipping charges.",
       ],
     },
   ],
@@ -977,46 +977,45 @@ export const shippingContent: PolicyPageContent = {
 
 export const returnsContent: PolicyPageContent = {
   metaTitle: "Returns & Refund Policy — Vistaaram",
-  metaDescription: `${returnWindowDays}-day easy returns on Vistaaram sambrani hawan cups. Cancellations, replacements and refunds for online and COD orders.`,
+  metaDescription: `Vistaaram replaces or refunds damaged, defective or wrong items reported within ${damageReportHours} hours of delivery. Free cancellation before dispatch.`,
   eyebrow: "SHOP WITH PEACE OF MIND",
   headline: "Returns & Refund Policy",
-  subline: `${returnWindowDays}-day easy returns, cancellations and refunds — explained simply.`,
+  subline: "Replacements, cancellations and refunds — explained simply.",
   lastUpdated: POLICY_UPDATED,
   sections: [
     {
-      heading: `${returnWindowDays}-day returns`,
+      heading: "Our policy",
       body: [
-        `You can request a return within ${returnWindowDays} days of delivery. Because our sambrani cups are burnt during use, we accept returns of packs that are unused and in their original packaging.`,
+        "Our products are used in puja and hawan, so for hygiene and sanctity we do not accept returns or exchanges once an order is delivered, except for damaged, defective or wrong items as explained below.",
       ],
     },
     {
       heading: "Damaged, defective or wrong items",
       body: [
-        `If you receive a damaged, defective or wrong product, tell us within ${returnWindowDays} days of delivery with photos (an unboxing video helps). We will send a free replacement or give you a full refund, including shipping — your choice.`,
+        `If you receive a damaged, defective or wrong product, tell us within ${damageReportHours} hours of delivery with photos (an unboxing video helps). We will send a free replacement or give you a full refund, including shipping — your choice.`,
       ],
     },
     {
-      heading: "How to request a return",
+      heading: "How to report a problem",
       bullets: [
-        `WhatsApp us or email ${email} with your order number and the reason for return.`,
-        "We will confirm within 24 hours and arrange a free reverse pickup where available. If pickup is not available at your pincode, we will share the address to send the item back to us.",
-        "Once we receive and check the item, we will process your refund or replacement.",
+        `WhatsApp us or email ${email} with your order number, photos and a short description.`,
+        "We will reply within 24 hours. If we need the item back, we will arrange a free pickup where available.",
+        "Once confirmed, we will send your replacement or process your refund.",
       ],
     },
     {
       heading: "Refunds",
       bullets: [
-        `Prepaid (Razorpay) orders: refunded to your original payment method within ${refundTimeline} after we receive the returned item.`,
-        `COD orders: refunded by UPI or bank transfer to the details you share with us, within ${refundTimeline} after we receive the returned item.`,
-        "Original shipping charges are refunded only if the item was damaged, defective or wrong.",
+        `Approved refunds are made to your original payment method within ${refundTimeline}.`,
+        "Shipping charges are refunded when the item was damaged, defective or wrong.",
       ],
     },
     {
       heading: "Cancellations",
       bullets: [
         "You can cancel your order free of charge before it is dispatched. WhatsApp or call us with your order number.",
-        "Once dispatched, the order cannot be cancelled, but you can return it under this policy.",
-        `Cancelled prepaid orders are refunded in full to the original payment method within ${refundTimeline}.`,
+        "Once dispatched, an order cannot be cancelled.",
+        `Cancelled orders are refunded in full to the original payment method within ${refundTimeline}.`,
       ],
     },
     {

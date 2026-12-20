@@ -73,7 +73,7 @@ function ProfileForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { href: "/account/orders", title: "My Orders", text: "Track orders and request returns" },
+          { href: "/account/orders", title: "My Orders", text: "Track orders and report a problem" },
           { href: "/account/addresses", title: "Addresses", text: "Manage delivery addresses" },
           { href: "/account/wishlist", title: "Wishlist", text: "Products you've saved" },
         ].map((card) => (
