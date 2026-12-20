@@ -625,7 +625,7 @@ export default function HeroSlider() {
             "
           >
             <Image
-              src="/images/mountainelement.png"
+              src="/images/mountainelement-hgv.png"
               alt=""
               width={1000}
               height={260}

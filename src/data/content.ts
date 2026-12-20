@@ -152,7 +152,7 @@ export const heroSlides: HeroSlide[] = [
     stats: [],
     trust: ["5★ Rating", "Authentic Fragrance", "Made in Uttarakhand"],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
-    bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
+    bottomRight: { line1: "Har Ghar", line2: "Vistaaram", line3: "" },
   },
   {
     id: 2,
@@ -168,7 +168,7 @@ export const heroSlides: HeroSlide[] = [
     stats: [],
     trust: ["5★ Rating", "Authentic Fragrance", "Made in Uttarakhand"],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
-    bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
+    bottomRight: { line1: "Har Ghar", line2: "Vistaaram", line3: "" },
   },
 ];
 
