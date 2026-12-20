@@ -3,7 +3,10 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
 import { productContent, storePolicy } from "@/data/content";
 import { simpleProducts } from "@/data/editorial";
-import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS } from "@/lib/medusa";
+import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS, PACK_OPTIONS } from "@/lib/medusa";
+
+/** Sambrani packs always ship free (Dec 20); other orders ship free above the threshold. */
+const SAMBRANI_VARIANTS: string[] = [VISTAARAM_VARIANTS.BOX_1, VISTAARAM_VARIANTS.BOX_2, VISTAARAM_VARIANTS.BOX_4];
 
 export interface CartItem {
   id: string;
@@ -94,7 +97,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Recalculate totals from items
   const recalcTotals = useCallback((currItems: CartItem[], disc = discount) => {
     const sTotal = currItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
-    const ship = sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
+    const hasPack = currItems.some((i) => i.variantId && SAMBRANI_VARIANTS.includes(i.variantId));
+    const ship = hasPack || sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
     const finalTotal = sTotal > 0 ? Math.max(0, sTotal + ship - disc) : 0;
     setSubtotal(sTotal);
     setShipping(ship);
@@ -127,7 +131,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
         // Other products (Dhuni, Cotton Wick) keep their own price and subtitle.
         const other = simpleProducts.find((p) => p.variantId && p.variantId === lineItem.variant_id);
-        const originalPrice = other ? other.price : isBox4 ? 1596 : isBox2 ? 798 : 399;
+        const originalPrice = other ? other.mrp ?? other.price : isBox4 ? 1600 : isBox2 ? PACK_OPTIONS[1].mrp : PACK_OPTIONS[0].mrp;
         const defaultSubtitle = other
           ? other.category
           : isBox4
@@ -160,7 +164,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const sTotal = Number(medusaCart.item_subtotal ?? medusaCart.subtotal) || 0;
     setSubtotal(sTotal);
 
-    const shipCost = sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
+    const hasPack = (medusaCart.items ?? []).some((li: { variant_id?: string | null }) => !!li.variant_id && SAMBRANI_VARIANTS.includes(li.variant_id));
+    const shipCost = hasPack || sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
     setShipping(shipCost);
 
     const disc = Number(medusaCart.discount_total) || 0;
@@ -414,7 +419,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Add Bundle
   const addBundle = async () => {
     const singleBoxItem = items.find(
-      (i) => i.variantId === VISTAARAM_VARIANTS.BOX_1 || i.id === "sambrani-cup" || i.price === 279
+      (i) => i.variantId === VISTAARAM_VARIANTS.BOX_1 || i.id === "sambrani-cup"
     );
     if (singleBoxItem) {
       await removeItem(singleBoxItem.id);
@@ -423,8 +428,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       id: "sambrani-cup-pack-2",
       name: `${productContent.name} — Pack of 2 (24 Cups)`,
       variantId: VISTAARAM_VARIANTS.BOX_2,
-      price: 502,
-      originalPrice: 798,
+      price: PACK_OPTIONS[1].price,
+      originalPrice: PACK_OPTIONS[1].mrp,
       quantity: 1,
       image: productContent.images[0].src,
       subtitle: "Pack of 2 · 24 Cups",

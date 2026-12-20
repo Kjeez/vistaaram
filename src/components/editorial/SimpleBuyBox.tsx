@@ -28,7 +28,7 @@ export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
         name: product.name,
         variantId: product.variantId,
         price: product.price,
-        originalPrice: product.price,
+        originalPrice: product.mrp ?? product.price,
         quantity: qty,
         image: product.image,
         subtitle: product.category,

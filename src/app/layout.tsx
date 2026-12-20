@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Vistaaram — Natural Sambrani Hawan Cup from Devbhoomi, Uttarakhand",
   description:
-    "Experience divine fragrance with Vistaaram's 100% natural Sambrani Hawan Cup. Handcrafted in Uttarakhand with temple flowers, cow dung, and sacred herbs. Charcoal-free, chemical-free. ₹279.",
+    "Experience divine fragrance with Vistaaram's 100% natural Sambrani Hawan Cup. Handcrafted in Uttarakhand with temple flowers, cow dung, and sacred herbs. Charcoal-free, chemical-free. ₹300 with free shipping.",
   keywords: [
     "sambrani",
     "hawan cup",

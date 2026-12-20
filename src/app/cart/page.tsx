@@ -13,7 +13,7 @@ import { useSyncExternalStore } from "react";
 import { storePolicy } from "@/data/content";
 
 export default function CartPage() {
-  const { items, subtotal, count } = useCart();
+  const { items, subtotal, count, shipping } = useCart();
   // The cart lives in localStorage, so render only on the client to avoid a hydration mismatch.
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -22,9 +22,10 @@ export default function CartPage() {
   );
 
   const FREE_SHIPPING_THRESHOLD = storePolicy.freeShippingThreshold;
-  const amountAway = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progressPercent = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
-  const hasFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+  // Sambrani packs always ship free, so trust the cart's own shipping charge.
+  const hasFreeShipping = subtotal > 0 && shipping === 0;
+  const amountAway = hasFreeShipping ? 0 : Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const progressPercent = hasFreeShipping ? 100 : Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   if (!mounted) return null; // prevent hydration mismatch
 

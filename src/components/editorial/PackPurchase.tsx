@@ -70,7 +70,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
 
   const pack = PACK_OPTIONS[packIndex];
   const total = pack.price * qty;
-  const freeShip = total >= storePolicy.freeShippingThreshold;
+  const freeShip = pack.freeShipping || total >= storePolicy.freeShippingThreshold;
 
   const showToast = (ok: boolean, text: string) => {
     setToast({ ok, text });

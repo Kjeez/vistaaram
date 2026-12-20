@@ -1,5 +1,6 @@
 "use client";
 
+import { PACK_OPTIONS, VISTAARAM_VARIANTS } from "@/lib/medusa";
 import Image from "next/image";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useState } from "react";
@@ -80,7 +81,7 @@ export default function CartLineItem({ item }: { item: CartItem }) {
       </div>
 
       {/* Upsell Row (only show if 1-box item) */}
-      {item.quantity === 1 && (item.price === 279 || item.name?.includes("Pack of 1") || item.name?.includes("1 Box") || item.id === 'sambrani-cup' || item.id === 'sambrani-cup-pack-1') && (
+      {item.quantity === 1 && (item.variantId === VISTAARAM_VARIANTS.BOX_1 || item.name?.includes("Pack of 1") || item.name?.includes("1 Box") || item.id === 'sambrani-cup' || item.id === 'sambrani-cup-pack-1') && (
         <div className="flex items-center justify-between bg-[#FAF6EE] border border-[#C9A24B]/40 rounded-lg p-3 sm:px-4 sm:py-3 mt-2 mb-4">
           <div className="flex items-center gap-3">
             {/* Simple diya icon */}
@@ -90,14 +91,14 @@ export default function CartLineItem({ item }: { item: CartItem }) {
               <path d="M12 20s-6-3-6-8c0-3.3 2.7-6 6-9 3.3 3 6 5.7 6 9 0 5-6 8-6 8z" fill="none" />
             </svg>
             <p className="text-[#5A4F46] text-[13px] md:text-[14px]">
-              <span className="font-medium">Complete your ritual</span> — upgrade to 2 boxes & save 10%
+              <span className="font-medium">Complete your ritual</span> — make it 2 boxes, 24 cups
             </p>
           </div>
           <button 
             onClick={addBundle}
             className="shrink-0 ml-4 h-8 px-4 border border-[#C9A24B] rounded-full text-[#78591A] text-[12px] font-semibold tracking-wide bg-white hover:bg-[#EADAB8] transition-colors whitespace-nowrap"
           >
-            Upgrade — ₹502 total
+            Upgrade — ₹{PACK_OPTIONS[1].price} total
           </button>
         </div>
       )}

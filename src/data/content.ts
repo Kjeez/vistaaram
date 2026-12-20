@@ -212,9 +212,9 @@ export const productContent: Product = {
   tagline: "Sacred Fragrance for Your Daily Rituals",
   description:
     "Handcrafted in Devbhoomi Uttarakhand using temple flowers, cow dung, and natural herbs. Each cup burns for 20-25 minutes, releasing a divine fragrance that purifies your home and elevates your spiritual practice. Completely free from charcoal, chemicals, and synthetic additives.",
-  price: 279,
-  mrp: 399,
-  discount: "30% OFF",
+  price: 300,
+  mrp: 400,
+  discount: "25% OFF",
   images: [
     { src: "/images/product/1.jpg", alt: "Sambrani Hawan Cup - Front View" },
     { src: "/images/product/2.jpg", alt: "Sambrani Hawan Cup - Burning" },
@@ -230,7 +230,7 @@ export const productContent: Product = {
     "Temple flowers & cow dung",
     "Handcrafted in Uttarakhand",
   ],
-  cta: "Add to Cart — ₹279",
+  cta: "Add to Cart — ₹300",
   ctaLink: "#",
   badge: "Best Seller",
 };
@@ -615,7 +615,7 @@ export const ourStoryContent = {
   ],
   cta: {
     headline: "Bring Devbhoomi Into Your Home",
-    buttonText: "ADD TO CART — ₹279",
+    buttonText: "ADD TO CART — ₹300",
     buttonLink: "/product/natural-sambrani-hawan-cup",
   }
 };

@@ -54,7 +54,10 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
               <div className="md:pt-4">
                 <Eyebrow>{product.category}</Eyebrow>
                 <h1 className="font-display font-medium text-[clamp(34px,4.4vw,52px)] leading-[1.08] text-[#2A1B18] mt-3">{product.name}</h1>
-                <p className="text-[30px] font-semibold text-[#2A1B18] mt-4">₹{product.price}</p>
+                <p className="mt-4 flex items-baseline gap-3">
+                  <span className="text-[30px] font-semibold text-[#2A1B18]">₹{product.price}</span>
+                  {product.mrp && <span className="text-[18px] text-[#8E8783] line-through">₹{product.mrp}</span>}
+                </p>
                 <p className="text-[13px] text-[#66544D]">Inclusive of all taxes</p>
                 <p className="text-[17px] leading-relaxed text-[#4A3A34] mt-5">{product.description}</p>
 

@@ -14,7 +14,7 @@ const AUTO_HIDE_MS = 8000;
  * what was added, the cart total, progress to free shipping, and View cart / Checkout.
  */
 export default function CartAddedBar() {
-  const { lastAdded, dismissLastAdded, count, subtotal } = useCart();
+  const { lastAdded, dismissLastAdded, count, subtotal, shipping } = useCart();
   const pathname = usePathname();
   const [hovered, setHovered] = useState(false);
   const onCartPages = pathname === "/cart" || pathname.startsWith("/checkout");
@@ -34,7 +34,7 @@ export default function CartAddedBar() {
   if (!lastAdded || onCartPages) return null;
 
   const { freeShippingThreshold } = storePolicy;
-  const toFree = Math.max(0, freeShippingThreshold - subtotal);
+  const toFree = shipping === 0 ? 0 : Math.max(0, freeShippingThreshold - subtotal);
 
   return (
     <div

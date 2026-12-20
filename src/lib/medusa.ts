@@ -31,9 +31,9 @@ export const INDIA_REGION_ID =
   process.env.NEXT_PUBLIC_MEDUSA_REGION_ID || "reg_01M4T777DJJSBC5PNVXPDK98WN"
 
 export const VISTAARAM_VARIANTS = {
-  // 1 Box (12 Cups) - ₹279
+  // 1 Box (12 Cups) - ₹300
   BOX_1: process.env.NEXT_PUBLIC_VARIANT_BOX_1 || "variant_01M4T777QKQ3M2B6CBFYQR1MZK",
-  // 2 Boxes (24 Cups) - ₹502
+  // 2 Boxes (24 Cups) - ₹600
   BOX_2: process.env.NEXT_PUBLIC_VARIANT_BOX_2 || "variant_01M4T777QK8YW12QB6JAGDBBF0",
   // 4 Boxes (48 Cups) - ₹948
   BOX_4: process.env.NEXT_PUBLIC_VARIANT_BOX_4 || "variant_01M4T777QK0ECHA4RV5YJ2B1GQ",
@@ -64,13 +64,14 @@ export const PACK_OPTIONS: ProductPackOption[] = [
     shortTitle: "1 Box",
     boxes: 1,
     cups: 12,
-    price: 279,
-    mrp: 399,
-    savings: 120,
-    savingsPercent: 30,
+    // Dec 20: ₹300 (MRP ₹400), free shipping. Checkout charges the Medusa admin price, so change it there too.
+    price: 300,
+    mrp: 400,
+    savings: 100,
+    savingsPercent: 25,
     tagline: "12 natural cups in one box",
     variantId: VISTAARAM_VARIANTS.BOX_1,
-    freeShipping: false,
+    freeShipping: true,
   },
   {
     id: "pack-2",
@@ -78,10 +79,10 @@ export const PACK_OPTIONS: ProductPackOption[] = [
     shortTitle: "2 Boxes",
     boxes: 2,
     cups: 24,
-    price: 502,
-    mrp: 798,
-    savings: 296,
-    savingsPercent: 37,
+    price: 600,
+    mrp: 800,
+    savings: 200,
+    savingsPercent: 25,
     tagline: "24 cups — our most popular pack",
     badge: "MOST POPULAR",
     badgeType: "gold",
