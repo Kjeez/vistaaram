@@ -21,7 +21,7 @@ const BODY = "text-[17px] sm:text-[18px] leading-[1.7] text-[#4A3A34] max-w-[520
 
 /**
  * Stand-in for a photo that hasn't arrived yet. The label says which photo goes here.
- * TODO(content): replace each one with Pankaj's photos.
+ * TODO(content): replace each one with Pankaaj's photos.
  */
 function PhotoPlaceholder({ label, className = "", dark = false, src }: { label: string; className?: string; dark?: boolean; src?: string }) {
   if (src) {

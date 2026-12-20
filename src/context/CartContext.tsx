@@ -307,6 +307,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (!activeCartId) throw new Error("No cart ID available");
 
       let variantId = item.variantId;
+      // Only Sambrani items may fall back to a box variant; any other product without its own
+      // Medusa variant stays in the local cart rather than being charged as a Sambrani box.
+      if (!variantId && !item.id.startsWith("sambrani")) throw new Error(`No Medusa variant for ${item.id}`);
       if (!variantId) {
         if (item.quantity >= 4) {
           variantId = VISTAARAM_VARIANTS.BOX_4;

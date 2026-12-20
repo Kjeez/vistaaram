@@ -56,7 +56,7 @@ export interface ProductPackOption {
   freeShipping: boolean;
 }
 
-// Pack of 4 removed and no per-cup prices anywhere (Pankaj, "Our Story - 1" notes).
+// Pack of 4 removed and no per-cup prices anywhere (Pankaaj, "Our Story - 1" notes).
 export const PACK_OPTIONS: ProductPackOption[] = [
   {
     id: "pack-1",

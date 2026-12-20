@@ -32,8 +32,8 @@ function SmallLotus() {
   );
 }
 
-// Sequence and captions from Pankaj's Dec 18 PDF. Images are stand-ins from that PDF;
-// TODO(content): step 6 needs the "Packed in Doon" bulk-packaging photo from Pankaj.
+// Sequence and captions from Pankaaj's Dec 18 PDF. Images are stand-ins from that PDF;
+// TODO(content): step 6 needs the "Packed in Doon" bulk-packaging photo from Pankaaj.
 const processSteps = [
   { step: 1, title: "Devbhoomi Temple\nFlowers Collection", desc: "", image: "/images/process-photo-1.jpg" },
   { step: 2, title: "Naturally Dried\n& Sorted", desc: "", image: "/images/process-photo-2.jpg" },

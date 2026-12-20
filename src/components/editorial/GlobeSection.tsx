@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * "From Uttarakhand to the Globe" (Dec 18 PDF, homepage section 5). Replaces "Blessed by the Pandits".
- * The map image is the one in Pankaj's PDF; TODO(content): swap for a final export when it arrives,
+ * The map image is the one in Pankaaj's PDF; TODO(content): swap for a final export when it arrives,
  * and add new events as they are planned.
  */
 export default function GlobeSection({ id = "globe" }: { id?: string }) {

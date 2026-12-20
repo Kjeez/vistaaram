@@ -1,25 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
-import { businessDetails, storePolicy } from "@/data/content";
+import { storePolicy } from "@/data/content";
 import type { SimpleProduct } from "@/data/editorial";
 
 /**
- * Quantity + buy button for a single-price product. Adds to the cart when the product has a Medusa
- * variant; otherwise opens a WhatsApp order with the product and quantity filled in.
+ * Quantity, Add to cart and Buy now for a single-price product. Checkout charges the Medusa variant,
+ * so the product needs its variant id (env var) before it can be paid for.
  */
 export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
   const [qty, setQty] = useState(1);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
   const { addItem } = useCart();
+  const router = useRouter();
 
   const total = product.price * qty;
   const freeShip = total >= storePolicy.freeShippingThreshold;
 
-  const addToCart = async () => {
-    if (adding || !product.variantId) return;
+  const addToCart = async (buyNow: boolean) => {
+    if (adding) return;
     setAdding(true);
     setError("");
     try {
@@ -33,16 +35,13 @@ export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
         image: product.image,
         subtitle: product.category,
       });
+      if (buyNow) router.push("/cart");
     } catch {
       setError("Couldn't add to cart. Please try again.");
     } finally {
       setAdding(false);
     }
   };
-
-  const whatsappHref = `https://wa.me/${businessDetails.whatsappNumber}?text=${encodeURIComponent(
-    `Hi Vistaaram, I'd like to order ${qty} × ${product.name} (₹${product.price} each).`
-  )}`;
 
   const stepBtn =
     "w-11 h-full flex items-center justify-center text-[20px] text-[#7A1F2B] disabled:opacity-35 hover:bg-[#F6EEDD] transition-colors";
@@ -71,28 +70,27 @@ export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
       <p className="text-[13px] text-[#66544D] mt-1">
         {freeShip
           ? "This order ships free."
-          : `Add ₹${storePolicy.freeShippingThreshold - total} more for free shipping.`}
+          : `+ Shipping · Free shipping on orders above ₹${storePolicy.freeShippingThreshold}`}
       </p>
 
-      {product.variantId ? (
+      <div className="mt-6 grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={addToCart}
+          onClick={() => addToCart(false)}
           disabled={adding}
-          className="mt-6 w-full h-[54px] rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[14px] font-semibold tracking-[0.12em] uppercase hover:bg-[#561520] disabled:opacity-70 transition-colors"
+          className="h-[54px] rounded-full border-[1.5px] border-[#7A1F2B] text-[#7A1F2B] text-[14px] font-semibold tracking-[0.12em] uppercase hover:bg-[#F6EEDD] disabled:opacity-70 transition-colors"
         >
           {adding ? "Adding…" : "Add to cart"}
         </button>
-      ) : (
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 w-full h-[54px] rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[14px] font-semibold tracking-[0.12em] uppercase hover:bg-[#561520] transition-colors flex items-center justify-center"
+        <button
+          type="button"
+          onClick={() => addToCart(true)}
+          disabled={adding}
+          className="h-[54px] rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[14px] font-semibold tracking-[0.12em] uppercase hover:bg-[#561520] disabled:opacity-70 transition-colors"
         >
-          Order on WhatsApp →
-        </a>
-      )}
+          Buy now
+        </button>
+      </div>
       {error && (
         <p className="mt-3 text-[13px] text-[#9B2C2C]" role="alert">
           {error}

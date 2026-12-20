@@ -451,7 +451,7 @@ export default function ProductDetail({
                           </span>
                         </div>
 
-                        {/* Cups in the pack (no per-cup or per-box price, per Pankaj) */}
+                        {/* Cups in the pack (no per-cup or per-box price, per Pankaaj) */}
                         <div className="mt-1.5 inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FAF4E8] text-[#78591A] border border-[#EADAB8]/60">
                           {pack.cups} cups
                         </div>

@@ -8,7 +8,7 @@ import { PRODUCT_PATH } from "@/lib/site";
 
 const { freeShippingThreshold, deliveryTime } = storePolicy;
 
-// Figures from Pankaj's Dec 18 PDF. The "orders shipped" count was dropped (numbers didn't match).
+// Figures from Pankaaj's Dec 18 PDF. The "orders shipped" count was dropped (numbers didn't match).
 const GOOGLE_PLACE_ID = "ChIJF7RXTRnXCDkRsc1mdnYxm9Q";
 
 export const socialProof = {
@@ -119,14 +119,14 @@ export const shopPromises = [
 ];
 
 export const shopTrust = [
-  // TODO(content): two placeholders until Pankaj sends the replacement trust pointers.
+  // TODO(content): two placeholders until Pankaaj sends the replacement trust pointers.
   { title: "Secure payments", text: "UPI, cards and net banking" },
   { title: "Free shipping on Pack of 2", text: `and on orders above ₹${freeShippingThreshold}` },
   { title: "Dispatch in 24 hours", text: `Delivered in ${deliveryTime}` },
   { title: "Made in Uttarakhand", text: "Handcrafted in Devbhoomi" },
 ];
 
-/** Our Story page copy, from Pankaj's "Our Story" document (Dec 2026). Images are placeholders until photos arrive. */
+/** Our Story page copy, from Pankaaj's "Our Story" document (Dec 2026). Images are placeholders until photos arrive. */
 export const storyPage = {
   hero: {
     title: "Rooted in Devbhoomi.",
@@ -182,9 +182,9 @@ export const storyPage = {
   ],
   founders: [
     {
-      name: "Pankaj Sati",
+      name: "Pankaaj Sati",
       image: "/images/founder-pankaj.jpg",
-      bio: "A singer-songwriter and creative professional from Uttarakhand, Pankaj began his entrepreneurial journey by setting up a production house in Dehradun in 2013. He later spent nearly 14 years in the corporate world, working with leading consumer brands across video production, creative direction and brand storytelling. His journey brings together entrepreneurship, music and a deep understanding of creativity and business.",
+      bio: "A singer-songwriter and creative professional from Uttarakhand, Pankaaj began his entrepreneurial journey by setting up a production house in Dehradun in 2013. He later spent nearly 14 years in the corporate world, working with leading consumer brands across video production, creative direction and brand storytelling. His journey brings together entrepreneurship, music and a deep understanding of creativity and business.",
       links: [
         { label: "LinkedIn", href: "https://www.linkedin.com/in/satipankaj/" },
         { label: "Instagram", href: "https://www.instagram.com/pankaajsati/" },
@@ -192,7 +192,7 @@ export const storyPage = {
     },
     {
       name: "Poonam Badola",
-      image: "/images/founder-poonam.jpg",
+      image: "/images/founder-poonam-v2.jpg",
       bio: "An engineer by education and a creative professional by passion, Poonam brings several years of corporate experience along with her interests in art, poetry and writing. Her journey brings together analytical thinking, creative expression and hands-on experience in team management and business operations.",
       // TODO(content): Poonam's LinkedIn link was not in the document.
       links: [{ label: "Instagram", href: "https://www.instagram.com/theindiankavi/" }],
@@ -200,7 +200,7 @@ export const storyPage = {
   ],
   inspiration: {
     name: "Late Vyaas Acharya Ashok Sati",
-    // From Pankaj's "Our Story - 1" PDF; TODO(content): swap for a larger original if one exists.
+    // From Pankaaj's "Our Story - 1" PDF; TODO(content): swap for a larger original if one exists.
     image: "/images/story/ashok-sati.jpg",
     paragraphs: [
       "My elder brother dedicated his life to spirituality, devotional traditions and social service from a young age. As a Vyaas and astrologer, he inspired many through his knowledge and devotion.",
@@ -209,7 +209,7 @@ export const storyPage = {
       "Today, through Vistaaram, I aspire to carry his vision forward and honour the values he lived by.",
     ],
     closing: "Some journeys end early. Their purpose lives on.",
-    signedBy: "Pankaj Sati",
+    signedBy: "Pankaaj Sati",
   },
 };
 
@@ -238,7 +238,7 @@ export const homeProducts: {
     mrp: `₹${PACK_OPTIONS[0].mrp}`,
     href: PRODUCT_PATH,
   },
-  // Names and prices from Pankaj's "Our Story - 1" PDF product section (Dec 20).
+  // Names and prices from Pankaaj's "Our Story - 1" PDF product section (Dec 20).
   // Pages: src/app/product/<slug>, data: simpleProducts below.
   {
     name: "Dhuni - Incense Holder",
@@ -261,8 +261,8 @@ export const homeProducts: {
 
 /**
  * Single-price products with their own simple page (/product/<slug>).
- * `variantId` is the Medusa variant: until it is set (env var), the page offers "Order on WhatsApp"
- * instead of Add to cart, because checkout can only charge products that exist in the Medusa admin.
+ * `variantId` is the Medusa variant (env var). Checkout can only charge products that exist in the
+ * Medusa admin, so set it before these products go on sale.
  */
 export type SimpleProduct = {
   slug: string;
@@ -278,6 +278,10 @@ export type SimpleProduct = {
   about: string[];
   highlights: string[];
   howToUse: string[];
+  /** Product photos for the gallery; the first is the main photo. */
+  gallery: { src: string; alt: string }[];
+  specs: { label: string; value: string }[];
+  faqs: { q: string; a: string }[];
   variantId?: string;
 };
 
@@ -290,7 +294,7 @@ export const simpleProducts: SimpleProduct[] = [
     mrp: 375,
     image: "/images/product/dhuni-lifestyle-v2.jpg",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
-    // TODO(content): confirm size, material and copy with Pankaj.
+    // TODO(content): confirm size, material and copy with Pankaaj.
     about: [
       "A traditional dhuni for burning sambrani, dhoop and loban during your daily puja and hawan.",
       "Its lattice lid lets the fragrant smoke rise slowly and evenly through your home, while the heat and ash stay safely inside.",
@@ -302,6 +306,25 @@ export const simpleProducts: SimpleProduct[] = [
       "Close the lid and let the fragrance fill the room.",
       "Let it cool fully before emptying the ash.",
     ],
+    gallery: [
+      { src: "/images/product/dhuni-lifestyle-v2.jpg", alt: "Dhuni with sambrani smoke on a wooden stand" },
+      { src: "/images/product/dhuni-studio.jpg", alt: "Dhuni incense holder, side view" },
+      { src: "/images/product/dhuni-real-open.jpg", alt: "Dhuni with its lattice lid open" },
+      { src: "/images/product/dhuni-real-closed.jpg", alt: "Dhuni with the lid closed" },
+      { src: "/images/product/dhuni-real-top.jpg", alt: "Dhuni seen from above with its wooden handle" },
+    ],
+    specs: [
+      { label: "Body", value: "Black metal bowl on three small feet" },
+      { label: "Lid", value: "Hinged lattice lid that opens fully" },
+      { label: "Handle", value: "Long wooden handle that stays cool to hold" },
+      { label: "Use with", value: "Sambrani Hawan Cups, dhoop, loban and guggal" },
+      { label: "Made in", value: "Devbhoomi Uttarakhand" },
+    ],
+    faqs: [
+      { q: "What can I burn in the dhuni?", a: "Sambrani Hawan Cups, sambrani, dhoop, loban, guggal and small hawan samagri. Always burn on a heat-safe surface." },
+      { q: "Can I carry it around the house while it smokes?", a: "Yes. The wooden handle lets you carry the dhuni from room to room during aarti or to spread the fragrance." },
+      { q: "How do I clean it?", a: "Let it cool fully, open the lid, empty the ash and wipe the bowl with a dry cloth." },
+    ],
     variantId: process.env.NEXT_PUBLIC_VARIANT_DHUNI || undefined,
   },
   {
@@ -311,7 +334,7 @@ export const simpleProducts: SimpleProduct[] = [
     price: 200,
     image: "/images/product/cotton-wick-lifestyle.jpg",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
-    // TODO(content): confirm pack size (number of wicks) with Pankaj.
+    // TODO(content): confirm pack size (number of wicks) with Pankaaj.
     about: [
       "Soft, hand-rolled cotton wicks for your diya, aarti and akhand jyot.",
       "Made from natural cotton, they soak up ghee or oil evenly and burn with a clean, steady flame — without black smoke.",
@@ -321,6 +344,24 @@ export const simpleProducts: SimpleProduct[] = [
       "Soak the wick in ghee or oil for a few seconds.",
       "Place it in your diya with the tip standing up.",
       "Light the tip and enjoy a calm, clean flame.",
+    ],
+    gallery: [
+      { src: "/images/product/cotton-wick-lifestyle.jpg", alt: "Vistaaram Cotton Wick pack beside a lit brass diya" },
+      { src: "/images/product/cotton-wick-pack.jpg", alt: "Vistaaram Natural Cotton Wick pack" },
+      { src: "/images/product/wick-real-hand.jpg", alt: "A pack of round cotton wicks held in hand" },
+      { src: "/images/product/wick-real-flat.jpg", alt: "Round cotton wicks in their sealed pack" },
+    ],
+    specs: [
+      { label: "Material", value: "Natural cotton" },
+      { label: "Type", value: "Round (phool) wicks with a standing tip" },
+      { label: "Use with", value: "Ghee or oil diyas, aarti and akhand jyot" },
+      { label: "Flame", value: "Clean and steady, no black smoke" },
+      { label: "Packing", value: "Sealed pouch to keep the wicks clean and dry" },
+    ],
+    faqs: [
+      { q: "Do these wicks really burn without black smoke?", a: "Yes. They are made from natural cotton and burn with a clean, steady flame when used with ghee or oil, so your walls and diyas stay free of soot." },
+      { q: "Can I use them with oil as well as ghee?", a: "Yes. They work with pure ghee, sesame oil, mustard oil and other diya oils." },
+      { q: "How should I store them?", a: "Keep the pouch closed in a cool, dry place so the wicks stay clean and soak up ghee or oil evenly." },
     ],
     variantId: process.env.NEXT_PUBLIC_VARIANT_COTTON_WICK || undefined,
   },

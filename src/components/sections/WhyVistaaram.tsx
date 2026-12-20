@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Copy from Pankaj's Dec 18 PDF.
+// Copy from Pankaaj's Dec 18 PDF.
 const HINDI_LINE_1 = "देवभूमि की असली सुगन्ध";
 const HINDI_LINE_2 = "अब आपके घर में।";
 const PROMISES = [

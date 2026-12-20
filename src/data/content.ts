@@ -136,7 +136,7 @@ export interface HeroSlide {
   trust?: string[];
 }
 
-// Two slides, copy from Pankaj's "Final Vistaaram Website 2" PDF (Dec 18).
+// Two slides, copy from Pankaaj's "Final Vistaaram Website 2" PDF (Dec 18).
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
@@ -487,7 +487,7 @@ export const comingSoonContent = {
     },
     {
       name: "Daily Puja Kit",
-      // TODO(content): Pankaj wants brown agarbatti in this photo, not black.
+      // TODO(content): Pankaaj wants brown agarbatti in this photo, not black.
       launchingSoon: true,
       description: "A complete set of natural puja essentials for your everyday prayers.",
       image: "/images/coming-soon-1-brown.jpg",
@@ -599,7 +599,7 @@ export const ourStoryContent = {
   ],
   founders: [
     {
-      name: "Pankaj Sati",
+      name: "Pankaaj Sati",
       role: "FOUNDER",
       // TODO(owner): add the approved 2-3 line founder bio. Left empty so no placeholder text renders.
       note: "",
@@ -716,7 +716,7 @@ export const contactContent = {
 export const businessDetails = {
   brand: "Vistaaram",
   legalName: "Sati Enterprises",
-  // Full address from Pankaj's Dec 18 PDF.
+  // Full address from Pankaaj's Dec 18 PDF.
   addressLines: ["B2, IT Park, Sahastradhara Road", "Dehradun, Uttarakhand - 248013", "India"],
   email: "contact@vistaaram.in",
   phone: "+91 7819058084",

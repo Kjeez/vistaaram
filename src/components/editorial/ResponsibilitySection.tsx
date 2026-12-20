@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Eyebrow, Title, containerClass } from "./ui";
 
 /**
- * "Inspired by Nature. Rooted in Responsibility." Copy from Pankaj's "Our Story - 1" notes.
- * TODO(content): Pankaj will explain the "cause" angle on the next call; placement may change.
+ * "Inspired by Nature. Rooted in Responsibility." Copy from Pankaaj's "Our Story - 1" notes.
+ * TODO(content): Pankaaj will explain the "cause" angle on the next call; placement may change.
  */
 const ITEMS: { n: string; title: string; text: string; icon: ReactNode }[] = [
   {

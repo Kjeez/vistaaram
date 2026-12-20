@@ -1,22 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ProductCards from "./ProductCards";
 import SimpleBuyBox from "./SimpleBuyBox";
+import SimpleGallery from "./SimpleGallery";
 import { Eyebrow, containerClass } from "./ui";
-import type { SimpleProduct } from "@/data/editorial";
+import { shopTrust, type SimpleProduct } from "@/data/editorial";
 import { SITE_URL } from "@/lib/site";
 
-/** Product page for a single-price product (Dhuni, Cotton Wick): photo, price, buy box, details. */
+/** Product page for a single-price product (Dhuni, Cotton Wick): gallery, price, buy box, details, specs, FAQs. */
 export default function SimpleProductPage({ product }: { product: SimpleProduct }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: [`${SITE_URL}${product.image}`],
+    image: product.gallery.map((g) => `${SITE_URL}${g.src}`),
     brand: { "@type": "Brand", name: "Vistaaram" },
     offers: {
       "@type": "Offer",
@@ -44,12 +44,7 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
             </nav>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
-              <div className="relative aspect-square rounded-xl overflow-hidden bg-[#EFE5D3] md:sticky md:top-[150px]">
-                <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
-                <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
-                  New
-                </span>
-              </div>
+              <SimpleGallery images={product.gallery} badge="New" />
 
               <div className="md:pt-4">
                 <Eyebrow>{product.category}</Eyebrow>
@@ -73,6 +68,15 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-8 pt-7 border-t border-[#E6D9C2] grid grid-cols-2 gap-x-5 gap-y-5">
+                  {shopTrust.map((t) => (
+                    <div key={t.title}>
+                      <p className="text-[15px] font-semibold text-[#2A1B18]">{t.title}</p>
+                      <p className="text-[13px] text-[#66544D] mt-0.5">{t.text}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -98,6 +102,38 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
                     </li>
                   ))}
                 </ol>
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-[#EFE5D3]">
+            <div className={`${containerClass} py-[clamp(56px,7vw,96px)] grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,6vw,88px)]`}>
+              <div>
+                <Eyebrow>Specifications</Eyebrow>
+                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Product details</h2>
+                <dl className="mt-6 border-t border-[#E6D9C2]">
+                  {product.specs.map((sp) => (
+                    <div key={sp.label} className="grid grid-cols-[120px_1fr] gap-4 py-3.5 border-b border-[#E6D9C2]">
+                      <dt className="text-[14px] font-semibold text-[#7A1F2B]">{sp.label}</dt>
+                      <dd className="text-[15px] text-[#2A1B18]">{sp.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div>
+                <Eyebrow>Questions</Eyebrow>
+                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Good to know</h2>
+                <div className="mt-6 border-t border-[#E6D9C2]">
+                  {product.faqs.map((f) => (
+                    <details key={f.q} className="group border-b border-[#E6D9C2] py-4">
+                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[16px] font-medium text-[#2A1B18]">
+                        {f.q}
+                        <span className="text-[#7A1F2B] text-[20px] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                      </summary>
+                      <p className="text-[15px] leading-relaxed text-[#4A3A34] mt-3">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

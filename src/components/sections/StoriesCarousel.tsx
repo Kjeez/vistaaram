@@ -18,10 +18,10 @@ function InstagramIcon() {
   );
 }
 
-// Pankaj's reels, in his order (Dec 18 PDF).
+// Pankaaj's reels, in his order (Dec 18 PDF).
 const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
 
-// TODO(content): add `video: "/videos/reels/reel-N.mp4"` and `poster` for each once Pankaj sends the original MP4s;
+// TODO(content): add `video: "/videos/reels/reel-N.mp4"` and `poster` for each once Pankaaj sends the original MP4s;
 // those then play right here in 9:16. Without one, the card falls back to the Instagram embed.
 const REELS: Reel[] = [
   { id: "Dg-p8n0zfX4" },
