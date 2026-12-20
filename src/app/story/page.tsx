@@ -76,13 +76,13 @@ export default function StoryPage() {
           {/* Hero */}
           {/* Hero, with the same slowly turning mandala slice as the homepage hero. */}
           <div className="relative overflow-hidden">
-          <div className="absolute inset-y-0 right-0 w-[200px] pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <div className="absolute top-1/2 right-0 w-[480px] h-[480px] translate-x-[60%] -translate-y-1/2 opacity-[0.32]">
+          <div className="absolute inset-y-0 right-0 w-[140px] pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <div className="absolute top-1/2 right-0 w-[320px] h-[320px] translate-x-[58%] -translate-y-1/2 opacity-[0.32]">
               <Image
                 src="/images/circle_design.png"
                 alt=""
                 fill
-                sizes="480px"
+                sizes="320px"
                 className="object-contain motion-safe:animate-[spin_90s_linear_infinite]"
               />
             </div>
