@@ -91,24 +91,85 @@ export const shopTrust = [
   { title: "Made in Uttarakhand", text: "Handcrafted in Devbhoomi" },
 ];
 
-export const storyTimeline = [
-  { year: "2023", place: "Dehradun", title: "The First Blend", text: "Our first hawan cups, hand-made in a small Dehradun workshop." },
-  { year: "2024", place: "Across India", title: "100 Homes", text: "Our first 100 orders shipped across India." },
-  { year: "2024", place: "Uttarakhand", title: "The Pandit Network", text: "500+ pandits began guiding every blend." },
-  { year: "2025", place: "Our Brand", title: "The Final Packaging", text: "Our box, our promise, ready for every home." },
-  { year: "2026", place: "A Bigger Vision", title: "What's Next", text: "The Daily Puja Kit, coming soon.", upcoming: true },
-];
+/** Our Story page copy, from Pankaj's "Our Story" document (Dec 2026). Images are placeholders until photos arrive. */
+export const storyPage = {
+  hero: {
+    title: "Rooted in Devbhoomi.",
+    titleAccent: "Reaching the World.",
+    intro:
+      "Vistaaram began with a simple question at home in the city, and led us back to our roots in Uttarakhand. This is our story.",
+    photo: "Founders or the hills of Uttarakhand",
+  },
+  chapters: [
+    {
+      id: "beginning",
+      title: "The Beginning",
+      paragraphs: [
+        "While living in metro cities, we noticed how regular incense, dhoop and cotton wicks left black smoke stains on our walls, curtains and furniture. Heavy smoke and strong fragrances also made indoor spaces uncomfortable.",
+        "That question brought us back to our roots in Uttarakhand and became the beginning of Vistaaram.",
+      ],
+      quote: "Could devotion be more natural and thoughtful?",
+      photo: "A puja corner at home",
+    },
+    {
+      id: "heritage",
+      title: "Inspired by Our Heritage",
+      paragraphs: [
+        "Coming from a family of priests, Sanskrit scholars and traditional learners, we grew up surrounded by the spiritual culture of Uttarakhand — the land of the revered Char Dham.",
+        "We aspire to bring this heritage and its traditions into homes everywhere through meaningful devotional products.",
+      ],
+      photo: "Family puja or a temple in Uttarakhand",
+    },
+    {
+      id: "opportunities",
+      title: "Creating Opportunities, Closer to Home",
+      paragraphs: [
+        "Migration has affected Uttarakhand for generations. Many young people leave in search of opportunities, exposure and experience.",
+        "Through Vistaaram, we want to bring local communities, artisans, women and young talent together — creating opportunities to learn, work and grow without leaving their roots behind.",
+      ],
+      photo: "Local team or artisans at work",
+    },
+    {
+      id: "world",
+      title: "From Devbhoomi to the World",
+      lead: "Vistaaram means Expansion.",
+      paragraphs: [
+        "From traditional puja essentials to spiritual creations, our vision is to build a devotional lifestyle brand that takes the culture, values and spiritual heritage of Devbhoomi to homes across India and the world.",
+      ],
+      closing: "Rooted in Devbhoomi. Reaching the World.",
+      photo: "Vistaaram at an event or stall",
+    },
+  ],
+  founders: [
+    {
+      name: "Pankaj Sati",
+      bio: "A singer-songwriter and creative professional from Uttarakhand, Pankaj began his entrepreneurial journey by setting up a production house in Dehradun in 2013. He later spent nearly 14 years in the corporate world, working with leading consumer brands across video production, creative direction and brand storytelling. His journey brings together entrepreneurship, music and a deep understanding of creativity and business.",
+      links: [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/satipankaj/" },
+        { label: "Instagram", href: "https://www.instagram.com/pankaajsati/" },
+      ],
+    },
+    {
+      name: "Poonam Badola",
+      bio: "An engineer by education and a creative professional by passion, Poonam brings several years of corporate experience along with her interests in art, poetry and writing. Her journey brings together analytical thinking, creative expression and hands-on experience in team management and business operations.",
+      // TODO(content): Poonam's LinkedIn link was not in the document.
+      links: [{ label: "Instagram", href: "https://www.instagram.com/theindiankavi/" }],
+    },
+  ],
+  inspiration: {
+    name: "Late Vyaas Acharya Ashok Sati",
+    paragraphs: [
+      "My elder brother dedicated his life to spirituality, devotional traditions and social service from a young age. As a Vyaas and astrologer, he inspired many through his knowledge and devotion.",
+      "He founded Ashutosh Sewa Samiti, undertaking several initiatives for the welfare of society.",
+      "He left us at just 30, with many dreams and aspirations unfulfilled.",
+      "Today, through Vistaaram, I aspire to carry his vision forward and honour the values he lived by.",
+    ],
+    closing: "Some journeys end early. Their purpose lives on.",
+    signedBy: "Pankaj Sati",
+  },
+};
 
-export const storyChapters = [
-  { id: "land", title: "The Land of Gods" },
-  { id: "why", title: "Why We Started" },
-  { id: "made", title: "How a Cup Is Made" },
-  { id: "pandits", title: "The Pandits" },
-  { id: "journey", title: "The Journey So Far" },
-];
-
-export const HINDI_TAGLINE = "देवभूमि की पवित्र सुगंध, अब आपके घर में।";
-export const DHAMS = ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath"];
+export const HINDI_TAGLINE = "देवभूमि की असली सुगन्ध, अब आपके घर में।";
 
 // Homepage product cards (Dec 15 review). Dhuni and Cotton wick are not in the store yet:
 // TODO(content): add their photos, prices and product pages once packaging is final.
