@@ -334,35 +334,6 @@ export default function HeroSlider() {
             "
           />
 
-          {/* =================================================
-              BOTTOM LEFT EDITORIAL CAPTION
-          ================================================= */}
-
-          <div
-            className="
-              absolute
-              z-[10]
-              left-[40px]
-              bottom-[32px]
-              text-white
-              pointer-events-none
-            "
-          >
-            <p
-              className="
-                uppercase
-                tracking-[0.28em]
-                text-[11px]
-                font-medium
-                leading-[1.7]
-                drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)]
-              "
-            >
-              {slide.bottomLeft.line1}
-              <br />
-              {slide.bottomLeft.line2}
-            </p>
-          </div>
         </div>
 
         {/* ==================================================
