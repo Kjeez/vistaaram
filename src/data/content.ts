@@ -150,6 +150,7 @@ export const heroSlides: HeroSlide[] = [
     ctaSecondary: "KNOW MORE",
     ctaSecondaryLink: "/story",
     stats: [],
+    trust: ["5★ Rating", "Authentic Fragrance", "Made in Uttarakhand"],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
     bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
   },
