@@ -29,6 +29,13 @@ function SocialIcon({ type }: { type: string }) {
         <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .75A4 4 0 0 1 10.25 11l.75-1-1-2L9 9.5z"></path>
       </svg>
     ),
+    linkedin: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect x="2" y="9" width="4" height="12"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+    ),
   };
   return icons[type] || icons.instagram;
 }
@@ -36,6 +43,7 @@ function SocialIcon({ type }: { type: string }) {
 // Only channels that actually exist. TODO(owner): add Facebook/YouTube here once those pages are live.
 const socialLinks = [
   { type: "instagram", label: "Instagram", href: "https://instagram.com/vistaaram" },
+  { type: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/vistaaramfromdevbhoomi/" },
   { type: "whatsapp", label: "WhatsApp", href: businessDetails.whatsappLink },
 ];
 

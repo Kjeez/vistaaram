@@ -543,6 +543,7 @@ export const footerContent = {
       links: [
         { label: "contact@vistaaram.in", href: "mailto:contact@vistaaram.in" },
         { label: "Instagram", href: "https://www.instagram.com/vistaaram.in/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/vistaaramfromdevbhoomi/" },
         { label: "WhatsApp", href: "https://wa.me/917819058084" },
       ],
     },
