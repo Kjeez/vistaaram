@@ -140,7 +140,7 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
-    image: "/images/hero-kedarnath.jpg",
+    image: "/images/hero-kedarnath-golden.jpg",
     label: "FROM THE LAND OF THE GODS TO YOUR HOME",
     headline: "Devotion from\nDevbhoomi",
     subheadline:
