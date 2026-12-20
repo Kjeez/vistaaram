@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ReviewSlider from "./ReviewSlider";
 import { comingSoonContent } from "@/data/content";
 import { googleReviews, howToUseSteps, insideContent, processSteps, ritualCards, socialProof } from "@/data/editorial";
 import { Eyebrow, RuledItem, Title, containerClass, textLinkClass } from "./ui";
@@ -187,9 +188,10 @@ export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
             </a>
           </div>
         </div>
-        <div className="mt-10 md:mt-12 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:-mx-[clamp(20px,5vw,48px)] sm:px-[clamp(20px,5vw,48px)] md:mx-0 md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mt-10 md:mt-12">
+        <ReviewSlider label="Google reviews of Vistaaram">
           {googleReviews.map((r) => (
-            <article key={r.name} className="shrink-0 w-[86%] sm:w-[60%] md:w-auto snap-start bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] p-[26px] flex flex-col">
+            <article key={r.name} className="bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] p-[26px] flex flex-col">
               <div className="flex items-center justify-between">
                 <span className="text-[#E0A526] tracking-[2px] text-[15px]" aria-label="5 out of 5 stars">
                   ★★★★★
@@ -208,6 +210,7 @@ export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
               </div>
             </article>
           ))}
+        </ReviewSlider>
         </div>
       </div>
     </section>
