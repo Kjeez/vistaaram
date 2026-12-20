@@ -140,7 +140,7 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
-    image: "/images/slide1.jpg",
+    image: "/images/hero-kedarnath.jpg",
     label: "FROM THE LAND OF THE GODS TO YOUR HOME",
     headline: "Devotion from\nDevbhoomi",
     subheadline:
@@ -156,7 +156,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 2,
-    image: "/images/slide3.jpg",
+    image: "/images/hero-sambrani-pack.jpg",
     label: "AUTHENTIC · NATURAL · CHEMICAL FREE",
     headline: "The Fragrance\nof Tradition",
     subheadline:

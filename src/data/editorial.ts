@@ -236,7 +236,7 @@ export const homeProducts: {
     name: "Dhuni - Incense Holder",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
     badge: "New",
-    image: "/images/product/dhuni.jpg",
+    image: "/images/product/dhuni-studio.jpg",
     price: "₹99",
     fullImage: true,
     href: "/product/dhuni-incense-holder",
@@ -245,7 +245,7 @@ export const homeProducts: {
     name: "Natural Cotton Wick",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     badge: "New",
-    image: "/images/product/cotton-wick.jpg",
+    image: "/images/product/cotton-wick-pack.jpg",
     price: "₹99",
     fullImage: true,
     href: "/product/natural-cotton-wick",
@@ -278,7 +278,7 @@ export const simpleProducts: SimpleProduct[] = [
     name: "Dhuni - Incense Holder",
     category: "Puja Essentials",
     price: 99,
-    image: "/images/product/dhuni.jpg",
+    image: "/images/product/dhuni-studio.jpg",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
     // TODO(content): confirm size, material and copy with Pankaj.
     about: [
@@ -299,7 +299,7 @@ export const simpleProducts: SimpleProduct[] = [
     name: "Natural Cotton Wick",
     category: "Puja Essentials",
     price: 99,
-    image: "/images/product/cotton-wick.jpg",
+    image: "/images/product/cotton-wick-pack.jpg",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     // TODO(content): confirm pack size (number of wicks) with Pankaj.
     about: [
