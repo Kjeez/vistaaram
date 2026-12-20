@@ -86,7 +86,7 @@ export default function ComingSoon() {
               </div>
 
               {/* Image Container */}
-              <div className="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden mb-6 border border-[#C9A24B]/20">
+              <div className="relative w-full aspect-square rounded-[12px] overflow-hidden mb-6 border border-[#C9A24B]/20">
                 {item.image ? (
                   <Image
                     src={item.image}

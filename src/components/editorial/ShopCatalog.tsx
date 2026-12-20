@@ -65,7 +65,7 @@ export default function ShopCatalog() {
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
             {homeProducts.map((p) => (
               <Link key={p.name} href={p.href ?? "/shop"} className="group flex flex-col">
-                <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE5D3]">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-[#EFE5D3]">
                   {p.image && (
                     <Image
                       src={p.image}
@@ -122,7 +122,7 @@ export default function ShopCatalog() {
             <div className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
               {soon.map((item) => (
                 <article key={item.name} className="flex flex-col">
-                  <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[#EFE5D3]">
+                  <div className="relative aspect-square rounded-lg overflow-hidden bg-[#EFE5D3]">
                     {item.image ? (
                       <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
                     ) : (

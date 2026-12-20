@@ -100,27 +100,28 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
   };
 
   const gallery = isProduct ? (
-    <div className="grid grid-cols-1 sm:grid-cols-[72px_minmax(0,1fr)] gap-3.5">
-      <div className="order-2 sm:order-1 flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-visible">
+    // Square main photo with a row of thumbnails underneath.
+    <div className="flex flex-col gap-3">
+      <div className="relative aspect-square rounded-lg overflow-hidden bg-[#EFE5D3]">
+        <Image src={images[img].src} alt={images[img].alt} fill priority sizes="(max-width: 860px) 100vw, 55vw" className="object-cover" />
+        <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-3 py-[7px] rounded-[14px]">
+          Bestseller
+        </span>
+      </div>
+      <div className="grid grid-cols-5 gap-2.5">
         {images.map((im, i) => (
           <button
             key={im.src}
             type="button"
             onClick={() => setImg(i)}
             aria-label={`Show image ${i + 1}`}
-            className={`relative shrink-0 w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-md overflow-hidden border-[1.5px] bg-[#EFE5D3] transition-opacity ${
+            className={`relative aspect-square rounded-md overflow-hidden border-[1.5px] bg-[#EFE5D3] transition-opacity ${
               i === img ? "border-[#7A1F2B] opacity-100" : "border-transparent opacity-70 hover:opacity-100"
             }`}
           >
-            <Image src={im.src} alt="" fill sizes="72px" className="object-cover" />
+            <Image src={im.src} alt="" fill sizes="120px" className="object-cover" />
           </button>
         ))}
-      </div>
-      <div className="order-1 sm:order-2 relative aspect-[4/5] rounded-lg overflow-hidden bg-[#EFE5D3]">
-        <Image src={images[img].src} alt={images[img].alt} fill priority sizes="(max-width: 860px) 100vw, 50vw" className="object-cover" />
-        <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-3 py-[7px] rounded-[14px]">
-          Bestseller
-        </span>
       </div>
     </div>
   ) : (
@@ -164,7 +165,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
 
   return (
     <>
-      <div className="grid grid-cols-1 min-[860px]:grid-cols-2 gap-[clamp(32px,5vw,72px)] items-start">
+      <div className="grid grid-cols-1 min-[860px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
         {/* Photos stay in view while the buying details scroll past (wide screens). */}
         <div className="min-[860px]:sticky min-[860px]:top-[150px]">{gallery}</div>
 

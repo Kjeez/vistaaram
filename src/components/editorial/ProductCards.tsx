@@ -23,7 +23,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
           {homeProducts.map((p) => {
             const card = (
               <>
-                <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE5D3]">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-[#EFE5D3]">
                   {p.image ? (
                     <Image
                       src={p.image}
