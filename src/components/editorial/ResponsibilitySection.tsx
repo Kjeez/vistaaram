@@ -78,14 +78,6 @@ export default function ResponsibilitySection({ id = "responsibility" }: { id?: 
           ))}
         </div>
 
-        <div className="mt-14 text-center">
-          <div className="flex items-center justify-center gap-3.5 text-[#C6A15B]" aria-hidden="true">
-            <span className="w-16 h-px bg-[#C6A15B]" />
-            <span className="text-[11px]">◆</span>
-            <span className="w-16 h-px bg-[#C6A15B]" />
-          </div>
-          <p className="mt-6 font-display italic text-[clamp(24px,2.8vw,34px)] text-[#7A1F2B]">Rooted in Tradition. Thoughtful by Nature.</p>
-        </div>
       </div>
     </section>
   );
