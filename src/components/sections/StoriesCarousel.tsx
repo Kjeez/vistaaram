@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -18,48 +17,8 @@ function InstagramIcon() {
   );
 }
 
-function PlayIcon() {
-  return (
-    <div className="w-16 h-16 rounded-full bg-black/40 backdrop-blur-sm border-2 border-white/80 flex items-center justify-center hover:scale-110 hover:bg-black/60 transition-all cursor-pointer shadow-xl">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="white" className="ml-1">
-        <path d="M5 3l14 9-14 9V3z" />
-      </svg>
-    </div>
-  );
-}
-
-const reelsData = [
-  { 
-    id: 1, 
-    image: "/images/product/1.jpg", 
-    sticker: { text: "Finally received\nour final product\npackaging ✅", bg: "bg-[#0055FF]", rotate: "-rotate-2" },
-    hasPlay: false 
-  },
-  { 
-    id: 2, 
-    image: "/images/ritual-3.jpg", 
-    sticker: { text: "This is what good\nenergy at home\nlooks like ✨", bg: "bg-black/90", rotate: "-rotate-1" },
-    hasPlay: true 
-  },
-  { 
-    id: 3, 
-    image: "/images/product/3.jpg", 
-    sticker: null,
-    hasPlay: false 
-  },
-  { 
-    id: 4, 
-    image: "/images/process_step_3.jpg", 
-    sticker: { text: "Why Every\nStep Matters", bg: "bg-[#0055FF]", rotate: "rotate-2" },
-    hasPlay: false 
-  },
-  { 
-    id: 5, 
-    image: "/images/avatar-2.jpg", 
-    sticker: null,
-    hasPlay: true 
-  },
-];
+// Pankaj's reels, in his order (Dec 18 PDF).
+const REEL_IDS = ["Dg-p8n0zfX4", "DecCezzzY7f", "DewfkyrzlXU", "Dbx9wzuTeGB", "DeBNsI5zGgh", "DaxR4-qzdKF"];
 
 export default function StoriesCarousel() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -108,7 +67,7 @@ export default function StoriesCarousel() {
           </div>
           
           <h2 className="font-display font-semibold text-[#7A1F2B] text-[22px] md:text-[32px] lg:text-[40px] text-center leading-tight">
-            Real reels from our workshop in Dehradun, Uttarakhand
+            Stories Behind Vistaaram
           </h2>
 
           <div className="hidden md:flex flex-1 max-w-[150px] items-center gap-2 flex-row-reverse">
@@ -141,31 +100,20 @@ export default function StoriesCarousel() {
             className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-4 px-2"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {reelsData.map((reel) => (
-              <div 
-                key={reel.id} 
-                className="snap-center shrink-0 w-[240px] md:w-[260px] lg:w-[280px] aspect-[9/16] bg-black rounded-[24px] border border-white/50 shadow-xl overflow-hidden relative group"
+            {REEL_IDS.map((id, i) => (
+              <div
+                key={id}
+                className="snap-center shrink-0 w-[280px] md:w-[300px] h-[540px] bg-white rounded-[24px] border border-[#C9A24B]/30 shadow-xl overflow-hidden"
               >
-                {/* Background Video/Image */}
-                <Image src={reel.image} alt="Reel Thumbnail" fill className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/20" />
-
-                {/* Top Left Instagram Icon */}
-                <div className="absolute top-4 left-4 z-10">
-                  <InstagramIcon />
-                </div>
-
-                {/* Center Content Overlay */}
-                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6">
-                  
-                  {reel.sticker && (
-                    <div className={`${reel.sticker.bg} text-white font-bold text-[14px] md:text-[16px] leading-tight text-center px-4 py-3 rounded-[12px] shadow-lg ${reel.sticker.rotate} mb-4 whitespace-pre-line`}>
-                      {reel.sticker.text}
-                    </div>
-                  )}
-
-                  {reel.hasPlay && <PlayIcon />}
-                </div>
+                <iframe
+                  src={`https://www.instagram.com/reel/${id}/embed`}
+                  title={`Vistaaram Instagram reel ${i + 1}`}
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  scrolling="no"
+                  className="w-full h-full border-0"
+                />
               </div>
             ))}
           </div>

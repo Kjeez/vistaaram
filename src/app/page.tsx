@@ -1,10 +1,10 @@
-import Ticker from "@/components/sections/Ticker";
 import Navbar from "@/components/sections/Navbar";
 import HeroSlider from "@/components/sections/HeroSlider";
 import WhyVistaaram from "@/components/sections/WhyVistaaram";
 import PahadiDivider from "@/components/ui/PahadiDivider";
 import ProductCards from "@/components/editorial/ProductCards";
-import PanditSection from "@/components/editorial/PanditSection";
+import GlobeSection from "@/components/editorial/GlobeSection";
+import Process from "@/components/sections/Process";
 import Rituals from "@/components/sections/Rituals";
 import { VoicesSection } from "@/components/editorial/ProductSections";
 import StoriesCarousel from "@/components/sections/StoriesCarousel";
@@ -31,15 +31,13 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Ticker />
       <Navbar />
       <main>
         <HeroSlider />
         <WhyVistaaram />
         <ProductCards />
-        {/* "Our Process" now lives on the Sambrani product page. TODO(content): brand-level process goes here once Pankaj sends it. */}
-        <PahadiDivider className="hidden md:block py-4 bg-cream" />
-        <PanditSection id="story" eyebrow="500+ years of wisdom" />
+        <Process />
+        <GlobeSection id="story" />
         <Rituals />
         <VoicesSection id="testimonials" />
         <StoriesCarousel />

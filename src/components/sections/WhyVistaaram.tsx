@@ -8,6 +8,16 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Copy from Pankaj's Dec 18 PDF.
+const HINDI_LINE_1 = "देवभूमि की असली सुगन्ध";
+const HINDI_LINE_2 = "अब आपके घर में।";
+const PROMISES = [
+  "Authentic Devbhoomi Heritage",
+  "Tradition with a Purpose",
+  "Thoughtfully Crafted Products",
+  "Devotion for Every Home",
+];
+
 export default function WhyVistaaram() {
   const containerRef = useRef<HTMLElement>(null);
 
@@ -122,50 +132,6 @@ export default function WhyVistaaram() {
         "
       >
 
-        {/* =================================================
-            LEFT — FOUR DHAMS
-        ================================================= */}
-
-        <div
-          className="
-            absolute
-            left-6
-            lg:left-10
-            top-[56px]
-            lg:top-[64px]
-            hidden
-            md:block
-            w-[210px]
-          "
-        >
-          <p
-            className="
-              text-[#B48635]
-              text-[10px]
-              lg:text-[11px]
-              uppercase
-              tracking-[0.28em]
-              font-medium
-              mb-3
-            "
-          >
-            FOUR DHAMS
-          </p>
-
-          <p
-            className="
-              font-display
-              text-[#7A1F2B]
-              text-[18px]
-              lg:text-[20px]
-              leading-[1.4]
-            "
-          >
-            Yamunotri · Gangotri
-            <br />
-            Kedarnath · Badrinath
-          </p>
-        </div>
 
         {/* =================================================
             RIGHT — HINDI MESSAGE
@@ -180,8 +146,8 @@ export default function WhyVistaaram() {
             lg:top-[56px]
             hidden
             md:block
-            w-[200px]
             text-right
+            whitespace-nowrap
           "
         >
           <p
@@ -193,11 +159,9 @@ export default function WhyVistaaram() {
               leading-[1.35]
             "
           >
-            देवभूमि की
+            {HINDI_LINE_1}
             <br />
-            पवित्र सुगंध,
-            <br />
-            अब आपके घर में।
+            {HINDI_LINE_2}
           </p>
         </div>
 
@@ -452,217 +416,16 @@ export default function WhyVistaaram() {
               PROMISE GRID
           ================================================= */}
 
-          <div
-            className="
-              grid
-              grid-cols-2
-              lg:grid-cols-4
-            "
-          >
-
-            {/* =================================================
-                01 — CHARCOAL FREE
-            ================================================= */}
-
-            <div
-              className="
-                text-center
-                px-4
-                lg:px-7
-                py-2
-                lg:border-r
-                border-[#C9A24B]/25
-              "
-            >
-              <span
-                className="
-                  font-display
-                  text-[#C9A24B]
-                  text-[12px]
-                "
+          <div className="grid grid-cols-2 lg:grid-cols-4">
+            {PROMISES.map((title, i) => (
+              <div
+                key={title}
+                className={`text-center px-4 lg:px-7 py-2 border-[#C9A24B]/25 ${i < 3 ? "lg:border-r" : ""}`}
               >
-                01
-              </span>
-
-              <h3
-                className="
-                  mt-1
-                  font-display
-                  font-semibold
-                  text-[#7A1F2B]
-                  text-[18px]
-                  md:text-[20px]
-                "
-              >
-                Charcoal Free
-              </h3>
-
-              <p
-                className="
-                  mt-1
-                  text-[#625A54]
-                  text-[11px]
-                  md:text-[12px]
-                  leading-[1.45]
-                "
-              >
-                A clean and natural burn.
-              </p>
-            </div>
-
-            {/* =================================================
-                02 — CHEMICAL FREE
-            ================================================= */}
-
-            <div
-              className="
-                text-center
-                px-4
-                lg:px-7
-                py-2
-                lg:border-r
-                border-[#C9A24B]/25
-              "
-            >
-              <span
-                className="
-                  font-display
-                  text-[#C9A24B]
-                  text-[12px]
-                "
-              >
-                02
-              </span>
-
-              <h3
-                className="
-                  mt-1
-                  font-display
-                  font-semibold
-                  text-[#7A1F2B]
-                  text-[18px]
-                  md:text-[20px]
-                "
-              >
-                Chemical Free
-              </h3>
-
-              <p
-                className="
-                  mt-1
-                  text-[#625A54]
-                  text-[11px]
-                  md:text-[12px]
-                  leading-[1.45]
-                "
-              >
-                Pure ingredients, nothing artificial.
-              </p>
-            </div>
-
-            {/* =================================================
-                03 — TEMPLE FLOWERS
-            ================================================= */}
-
-            <div
-              className="
-                text-center
-                px-4
-                lg:px-7
-                py-2
-                lg:border-r
-                border-[#C9A24B]/25
-              "
-            >
-              <span
-                className="
-                  font-display
-                  text-[#C9A24B]
-                  text-[12px]
-                "
-              >
-                03
-              </span>
-
-              <h3
-                className="
-                  mt-1
-                  font-display
-                  font-semibold
-                  text-[#7A1F2B]
-                  text-[17px]
-                  md:text-[19px]
-                "
-              >
-                Temple Flowers
-                <br />
-                & Cow Dung
-              </h3>
-
-              <p
-                className="
-                  mt-1
-                  text-[#625A54]
-                  text-[11px]
-                  md:text-[12px]
-                  leading-[1.45]
-                "
-              >
-                Sacred offerings,
-                thoughtfully repurposed.
-              </p>
-            </div>
-
-            {/* =================================================
-                04 — PANDIT KNOWLEDGE
-            ================================================= */}
-
-            <div
-              className="
-                text-center
-                px-4
-                lg:px-7
-                py-2
-              "
-            >
-              <span
-                className="
-                  font-display
-                  text-[#C9A24B]
-                  text-[12px]
-                "
-              >
-                04
-              </span>
-
-              <h3
-                className="
-                  mt-1
-                  font-display
-                  font-semibold
-                  text-[#7A1F2B]
-                  text-[17px]
-                  md:text-[19px]
-                "
-              >
-                500+ Pandit Ji's
-                <br />
-                Knowledge
-              </h3>
-
-              <p
-                className="
-                  mt-1
-                  text-[#625A54]
-                  text-[11px]
-                  md:text-[12px]
-                  leading-[1.45]
-                "
-              >
-                Traditional wisdom in every blend.
-              </p>
-            </div>
-
+                <span className="font-display text-[#C9A24B] text-[12px]">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-1 font-display font-semibold text-[#7A1F2B] text-[17px] md:text-[19px] leading-snug">{title}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -691,51 +454,11 @@ export default function WhyVistaaram() {
               leading-[1.4]
             "
           >
-            देवभूमि की
+            {HINDI_LINE_1}
             <br />
-            पवित्र सुगंध,
-            <br />
-            अब आपके घर में।
-          </p>
-
-          <p
-            className="
-              mt-2
-              text-[#B48635]
-              text-[9px]
-              uppercase
-              tracking-[0.18em]
-            "
-          >
-            A FRAGRANCE OF
-            <br />
-            DEVBHOOMI
+            {HINDI_LINE_2}
           </p>
         </div>
-
-        {/* Four Dhams */}
-
-        <p
-          className="
-            text-[#B48635]
-            text-[9px]
-            uppercase
-            tracking-[0.22em]
-          "
-        >
-          FOUR DHAMS
-        </p>
-
-        <p
-          className="
-            mt-1
-            font-display
-            text-[#7A1F2B]
-            text-[16px]
-          "
-        >
-          Yamunotri · Gangotri · Kedarnath · Badrinath
-        </p>
 
       </div>
     </section>

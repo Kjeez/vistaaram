@@ -76,6 +76,8 @@ export interface ComingSoonItem {
   description: string;
   image: string;
   features?: string[];
+  /** Shows "Launching soon" instead of "Coming soon". */
+  launchingSoon?: boolean;
 }
 
 export interface FooterLink {
@@ -96,14 +98,14 @@ export interface TickerItem {
 /* ────────────── Ticker ────────────── */
 
 export const tickerContent: TickerItem[] = [
-  { text: "Free Shipping above ₹599", icon: "🚚" },
-  { text: "Shop Now & enjoy 20% off", icon: "🪔" },
+  { text: "Free Shipping Above ₹599 ✨ Shop Now & Enjoy 20% OFF", icon: "🚚" },
 ];
 
 /* ────────────── Navbar ────────────── */
 
 export const navbarContent = {
-  logo: "/images/new_logo.png",
+  // Logo with the "A Devotional Brand from Devbhoomi Uttarakhand" tagline (trimmed copy of logo_vistaaram.png).
+  logo: "/images/logo_tagline.png",
   links: [
     { label: "Home", href: "/" },
     { label: "Products", href: "/shop" },
@@ -112,7 +114,7 @@ export const navbarContent = {
     { label: "Contact", href: "/contact" },
   ],
   whatsappLink: "https://wa.me/917819058084",
-  taglineSide: { line1: "A SMALL RITUAL", line2: "A BRIGHTER", line3: "TOMORROW" },
+  taglineSide: { line1: "A DEVOTIONAL BRAND", line2: "FROM DEVBHOOMI", line3: "UTTARAKHAND" },
 };
 
 /* ────────────── Hero Slider ────────────── */
@@ -130,22 +132,22 @@ export interface HeroSlide {
   stats: { icon: string; value: string; label: string }[];
   bottomLeft: { line1: string; line2: string };
   bottomRight: { line1: string; line2: string; line3: string };
-  /** Optional review line under the buttons, e.g. Google rating. */
-  reviews?: string;
+  /** Optional trust strip under the buttons. */
+  trust?: string[];
 }
 
-// Two slides (Dec 15 review). Copy is interim until Pankaj sends the shorter hero copy.
+// Two slides, copy from Pankaj's "Final Vistaaram Website 2" PDF (Dec 18).
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
     image: "/images/slide1.jpg",
-    label: "DEVOTION FROM DEVBHOOMI",
-    headline: "The Land of Gods,\nIn Your Home.",
+    label: "FROM THE LAND OF THE GODS TO YOUR HOME",
+    headline: "Devotion from\nDevbhoomi",
     subheadline:
-      "Vistaaram brings Devbhoomi's sacred traditions into everyday life through devotional products.",
+      "Inspired by the sacred traditions of Uttarakhand, Vistaaram brings the culture, values and spiritual heritage of Devbhoomi into everyday life through thoughtfully crafted devotional products.",
     cta: "SHOP NOW",
-    ctaLink: "/shop",
-    ctaSecondary: "KNOW OUR STORY",
+    ctaLink: "/#products",
+    ctaSecondary: "KNOW MORE",
     ctaSecondaryLink: "/story",
     stats: [],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
@@ -154,16 +156,16 @@ export const heroSlides: HeroSlide[] = [
   {
     id: 2,
     image: "/images/slide3.jpg",
-    label: "100% NATURAL, ZERO CHEMICALS",
-    headline: "Fragrance of\nTradition.",
-    reviews: "16+ five-star reviews on Google",
+    label: "AUTHENTIC · NATURAL · CHEMICAL FREE",
+    headline: "The Fragrance\nof Tradition",
     subheadline:
-      "Temple flowers, cow dung and sacred herbs, made the way Devbhoomi always has. No charcoal, nothing synthetic.",
+      "Devbhoomi temple flowers, cow dung, Gangajal and natural ingredients that give you the authentic aroma without compromising your health with harmful chemicals.",
     cta: "SHOP NOW",
-    ctaLink: "/shop",
-    ctaSecondary: "KNOW OUR STORY",
+    ctaLink: "/#products",
+    ctaSecondary: "KNOW MORE",
     ctaSecondaryLink: "/story",
     stats: [],
+    trust: ["5★ Rating", "Authentic Fragrance", "Made in Uttarakhand"],
     bottomLeft: { line1: "ANCIENT TRADITIONS", line2: "A BRIGHTER TOMORROW" },
     bottomRight: { line1: "Same Sacred Mountains", line2: "Now in Your Home", line3: "" },
   },
@@ -423,19 +425,23 @@ export const faqContent = {
   faqs: [
     {
       question: "How long does one cup burn?",
-      answer: "About 12–15 minutes of gentle smoke.",
+      answer: "It produces gentle smoke and fragrance for approximately 30–40 minutes, while its soothing aroma can linger for another 2.5–4 hours.",
     },
     {
       question: "Is it safe around children and pets?",
-      answer: "Keep the burning cup on a stable holder, out of reach; never leave unattended.",
+      answer: "Vistaaram Sambrani Cups are made with natural-origin ingredients. However, as they produce smoke while burning, we recommend using them in a well-ventilated area. For safety, always keep the burning cup out of reach of children and pets, never leave it unattended, and place it on a heat-resistant surface away from flammable materials.",
     },
     {
       question: "How is this different from agarbatti or dhoop?",
-      answer: "No charcoal core, no synthetic fragrance — just temple flowers, cow dung and herbs.",
+      answer: "Unlike regular agarbatti or dhoop sticks, Vistaaram Sambrani Havan Cups are inspired by traditional Vedic havan practices. They are crafted in a convenient cup form using natural havan ingredients, bringing the traditional fragrance and essence of havan rituals into your everyday पूजा. A simple way to experience the timeless traditions of Devbhoomi at home.",
+    },
+    {
+      question: "Do I need to add camphor to light Vistaaram Sambrani Cups?",
+      answer: "No camphor or additional ingredients are needed! Each Vistaaram Sambrani Cup contains Bhimseni Camphor and 12+ natural ingredients. Simply light it with one matchstick.",
     },
     {
       question: "How long does shipping take?",
-      answer: "Dispatch in 24 hours; delivery in 3–5 days across India. Free above ₹599.",
+      answer: "Orders are usually dispatched within 24 hours. Delivery typically takes 3–5 business days across India. Enjoy free shipping on orders above ₹599.",
     },
     {
       question: "What is the shelf life?",
@@ -473,7 +479,16 @@ export const comingSoonContent = {
   notifyMessage: (product: string) => `Hi Vistaaram, please notify me when the ${product} launches.`,
   items: [
     {
+      name: "Dhoop Sticks & Agarbattis",
+      description: "Natural brown dhoop sticks and agarbattis, free from charcoal and harsh chemicals.",
+      // TODO(content): photo from Pankaj (brown agarbatti, not black).
+      image: "",
+      features: ["Natural Ingredients", "Brown Agarbatti", "Charcoal Free"]
+    },
+    {
       name: "Daily Puja Kit",
+      // TODO(content): Pankaj wants brown agarbatti in this photo, not black.
+      launchingSoon: true,
       description: "A complete set of natural puja essentials for your everyday prayers.",
       image: "/images/coming-soon-1.jpg",
       features: ["Sandalwood", "Kapoor", "Ghee Wicks", "Ganga Water"]
@@ -698,8 +713,8 @@ export const contactContent = {
 export const businessDetails = {
   brand: "Vistaaram",
   legalName: "Sati Enterprises",
-  // TODO(owner): confirm the full address and pincode once Pankaj sends it in writing.
-  addressLines: ["B2, IT Park", "Dehradun, Uttarakhand - 248013", "India"],
+  // Full address from Pankaj's Dec 18 PDF.
+  addressLines: ["B2, IT Park, Sahastradhara Road", "Dehradun, Uttarakhand - 248013", "India"],
   email: "contact@vistaaram.in",
   phone: "+91 7819058084",
   phoneHref: "tel:+917819058084",

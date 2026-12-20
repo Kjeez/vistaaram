@@ -19,6 +19,7 @@ type FilterKey = (typeof FILTERS)[number]["key"];
 
 // Category of each coming-soon item, in comingSoonContent order.
 const SOON_CATEGORIES: { cat: FilterKey; label: string }[] = [
+  { cat: "samagri", label: "Dhoop & Agarbatti" },
   { cat: "kits", label: "Puja Kits" },
   { cat: "samagri", label: "Samagri" },
   { cat: "gifts", label: "Gifting" },

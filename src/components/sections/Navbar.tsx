@@ -8,6 +8,7 @@ import { navbarContent } from "@/data/content";
 import { useCart } from "@/context/CartContext";
 import { useCustomer } from "@/context/CustomerContext";
 import Link from "next/link";
+import Ticker from "@/components/sections/Ticker";
 
 /* ── SVG Icon Components ────────────────────────────── */
 
@@ -133,33 +134,26 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Announcement bar on every page (it used to render on the homepage only). */}
+      <Ticker />
       <nav
         ref={navRef}
         className={`sticky top-0 z-50 w-full bg-cream h-[64px] sm:h-[72px] px-4 sm:px-8 lg:px-12 xl:px-[96px] transition-shadow duration-300 ${scrolled ? "shadow-[0_2px_15px_rgba(43,15,20,0.06)]" : ""
           }`}
       >
         <div className="w-full h-full mx-auto flex items-center justify-between">
-          {/* ── Left: Logo + tagline ── */}
+          {/* ── Left: Logo with tagline ── */}
           <div className="flex items-center gap-3 xl:gap-4 shrink-0 h-full">
             <Link href="/" className="relative flex items-center h-full" aria-label="Vistaaram Home">
               <Image
                 src={navbarContent.logo}
                 alt="Vistaaram"
-                width={252}
-                height={49}
-                className="h-7 sm:h-8 xl:h-9 w-auto object-contain"
+                width={678}
+                height={162}
+                className="h-9 sm:h-10 xl:h-12 w-auto object-contain"
                 priority
               />
             </Link>
-            <div className="hidden xl:block w-px h-8 bg-[#E5DCC5]" />
-            <div className="hidden xl:block text-left leading-[1.2]">
-              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
-                {navbarContent.taglineSide.line1}
-              </div>
-              <div className="text-[9px] tracking-[0.1em] text-gold-light font-semibold uppercase">
-                {navbarContent.taglineSide.line2} {navbarContent.taglineSide.line3}
-              </div>
-            </div>
           </div>
 
           {/* ── Center: Nav Links (desktop only) ── */}
@@ -199,11 +193,6 @@ export default function Navbar() {
                 {count}
               </span>
             </Link>
-
-            {/* Om Icon */}
-            <div className="hidden xl:flex items-center justify-center w-10 h-10">
-              <OmIcon className="text-gold" />
-            </div>
 
             {/* Hamburger (mobile/tablet) */}
             <button

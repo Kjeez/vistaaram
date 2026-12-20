@@ -32,43 +32,20 @@ function SmallLotus() {
   );
 }
 
+// Sequence and captions from Pankaj's Dec 18 PDF. Images are stand-ins from that PDF;
+// TODO(content): step 6 needs the "Packed in Doon" bulk-packaging photo from Pankaj.
 const processSteps = [
-  {
-    step: 1,
-    title: "Sacred Temple\nFlowers Collected",
-    desc: "Fresh flowers from\nUttarakhand's temples\nare collected with care.",
-    image: "/images/process_step_1.jpg",
-  },
-  {
-    step: 2,
-    title: "Carefully Sorted\nby Hand",
-    desc: "Each flower is carefully\nsorted to remove impurities.",
-    image: "/images/process_step_2.jpg",
-  },
+  { step: 1, title: "Temple Flowers\nCollection", desc: "", image: "/images/dec18/process-1.jpg" },
+  { step: 2, title: "Naturally Dried\n& Sorted", desc: "", image: "/images/dec18/process-2.jpg" },
   {
     step: 3,
-    title: "Naturally\nSun-Dried",
-    desc: "Dried naturally in the\npure mountain air.",
-    image: "/images/process_step_3.jpg",
+    title: "Blended with Badri Cow Dung",
+    desc: "Natural resins, herbs & hawan ingredients",
+    image: "/images/dec18/process-3.jpg",
   },
-  {
-    step: 4,
-    title: "Blended with\nSacred Ingredients",
-    desc: "Mixed with cow dung and\ntraditional herbs using\nancient knowledge.",
-    image: "/images/process_step_4.jpg",
-  },
-  {
-    step: 5,
-    title: "Hand-Filled into\nHawan Cups",
-    desc: "Lovingly filled by hand\ninto eco-friendly cups.",
-    image: "/images/process_step_5.jpg",
-  },
-  {
-    step: 6,
-    title: "Packed in\nDehradun",
-    desc: "Hygienically packed\nat our facility in\nDehradun, Uttarakhand.",
-    image: "/images/process_step_6.jpg",
-  },
+  { step: 4, title: "Crafted with Modern\nManufacturing Techniques", desc: "", image: "/images/dec18/process-4.jpg" },
+  { step: 5, title: "Sun-Dried for Purity\n& Lasting Aroma", desc: "", image: "/images/dec18/process-5.jpg" },
+  { step: 6, title: "Packed in\nDoon", desc: "", image: "/images/process_step_6.jpg" },
 ];
 
 export default function Process() {
@@ -242,6 +219,7 @@ export default function Process() {
                       src={step.image}
                       alt={step.title.replace('\n', ' ')}
                       fill
+                      sizes="160px"
                       className="object-cover"
                     />
                   </div>
@@ -252,9 +230,11 @@ export default function Process() {
                   {step.title}
                 </h3>
                 
-                <p className="text-[#5A4F46] text-[12px] md:text-[13px] leading-[1.4] whitespace-pre-line max-w-[190px]">
-                  {step.desc}
-                </p>
+                {step.desc && (
+                  <p className="text-[#5A4F46] text-[12px] md:text-[13px] leading-[1.4] whitespace-pre-line max-w-[190px]">
+                    {step.desc}
+                  </p>
+                )}
               </div>
             ))}
           </div>

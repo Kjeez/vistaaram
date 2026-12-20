@@ -277,7 +277,7 @@ export default function HeroSlider() {
             inset-y-0
             left-0
             w-full
-            lg:w-[56%]
+            lg:w-[60%]
             overflow-hidden
             bg-black
           "
@@ -306,11 +306,12 @@ export default function HeroSlider() {
                   )}
                   fill
                   priority={index === 0}
-                  sizes="(max-width: 1024px) 100vw, 56vw"
-                  className="
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className={`
                     object-cover
                     object-center
-                  "
+                    ${index === current ? "motion-safe:animate-[heroDrift_9s_ease-out_forwards]" : ""}
+                  `}
                 />
               </div>
             )
@@ -374,7 +375,7 @@ export default function HeroSlider() {
             inset-y-0
             right-0
             w-full
-            lg:w-[44%]
+            lg:w-[40%]
             bg-[#FAF6EE]
             z-[4]
             hidden
@@ -611,13 +612,17 @@ export default function HeroSlider() {
               </a>
             </div>
 
-            {slide.reviews && (
+            {slide.trust && (
               <p
-                key={`reviews-${current}`}
-                className="hero-content-block flex items-center gap-2 text-[14px] font-medium text-[#514A45]"
+                key={`trust-${current}`}
+                className="hero-content-block flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-medium text-[#514A45]"
               >
-                <span className="text-[#C9A24B] tracking-[2px]" aria-hidden="true">★★★★★</span>
-                <span>{slide.reviews}</span>
+                {slide.trust.map((t, i) => (
+                  <span key={t} className="flex items-center gap-3">
+                    {i > 0 && <span className="w-px h-[16px] bg-[#A79C91]/50" aria-hidden="true" />}
+                    <span>{t}</span>
+                  </span>
+                ))}
               </p>
             )}
 
@@ -964,10 +969,11 @@ export default function HeroSlider() {
           </a>
         </div>
 
-        {slide.reviews && (
-          <p className="mt-6 flex items-center gap-2 text-[13px] text-[#514A45]">
-            <span className="text-[#C9A24B] tracking-[2px]" aria-hidden="true">★★★★★</span>
-            <span>{slide.reviews}</span>
+        {slide.trust && (
+          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[#514A45]">
+            {slide.trust.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
           </p>
         )}
 

@@ -90,8 +90,11 @@ export default function Footer() {
             <div className="mb-6">
               <Image src="/images/new_logo_white.png" alt="Vistaaram" width={252} height={49} className="h-10 w-auto object-contain" />
             </div>
-            <p className="text-[14px] md:text-[15px] text-[#FAF6EE]/80 leading-relaxed font-body mb-8 max-w-[320px]">
-              A Devotional Brand from Devbhoomi Uttarakhand — bringing the sacred purity, ancient traditions, and serene natural fragrances of Devbhoomi straight to your home.
+            <p className="text-[14px] md:text-[15px] text-[#FAF6EE]/80 leading-relaxed font-body mb-8 max-w-[340px] [text-wrap:balance]">
+              <span className="font-display italic text-[#E2BE72] text-[17px]">Vistaaram means Expansion.</span>{" "}
+              A vision to spread the culture, traditions and spiritual heritage of Devbhoomi Uttarakhand. Rooted in our
+              heritage and inspired by timeless traditions, we bring meaningful devotional products and experiences closer
+              to homes across India and the world.
             </p>
             
             <div className="flex items-center gap-4">

@@ -115,6 +115,12 @@ h1, h2, h3, h4, h5, h6 {
   100% { background-position: 200% 0; }
 }
 
+/* Slow drift on the active hero photo (Dec 18: "some animation in background"). */
+@keyframes heroDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07) translateX(-1%); }
+}
+
 @keyframes ticker {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

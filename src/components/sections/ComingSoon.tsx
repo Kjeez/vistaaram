@@ -65,7 +65,7 @@ export default function ComingSoon() {
         </div>
 
         {/* Cards */}
-        <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-8 max-w-[1200px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-auto md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 max-w-[1320px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-auto md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item, i) => (
             <div
               key={i}
@@ -87,12 +87,23 @@ export default function ComingSoon() {
 
               {/* Image Container */}
               <div className="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden mb-6 border border-[#C9A24B]/20">
-                <Image 
-                  src={item.image} 
-                  alt={item.name} 
-                  fill 
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 768px) 82vw, (max-width: 1280px) 45vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#F3E7CF] to-[#E9D6B0] text-[#7A1F2B]">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+                      <path d="M12 3c1.8 2.3 2.7 4 2.7 5.4A2.7 2.7 0 0 1 12 11a2.7 2.7 0 0 1-2.7-2.6C9.3 7 10.2 5.3 12 3z" />
+                      <path d="M4 14h16c-.6 3.4-3.9 6-8 6s-7.4-2.6-8-6z" />
+                    </svg>
+                    <span className="text-[12px] uppercase tracking-[0.16em]">Photo coming soon</span>
+                  </div>
+                )}
               </div>
 
               {/* Content */}
@@ -103,7 +114,7 @@ export default function ComingSoon() {
                 
                 {/* Badge */}
                 <div className="bg-[#EBD5A9] text-[#7A1F2B] text-[11px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
-                  {i === 0 ? "Launching Soon" : "Coming Soon"}
+                  {item.launchingSoon ? "Launching Soon" : "Coming Soon"}
                 </div>
 
                 <p className="text-[#625A54] text-[14px] leading-relaxed mb-6">

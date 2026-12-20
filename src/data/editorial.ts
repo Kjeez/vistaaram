@@ -8,11 +8,12 @@ import { PRODUCT_PATH } from "@/lib/site";
 
 const { freeShippingThreshold, shippingFee, deliveryTime } = storePolicy;
 
-// TODO(owner): confirm these figures with the client. They mirror the homepage and are kept in one place.
+// Figures from Pankaj's Dec 18 PDF. The "orders shipped" count was dropped (numbers didn't match).
 export const socialProof = {
-  rating: "4.8",
-  homes: "2,000+",
-  ordersShipped: "500+",
+  rating: "5.0",
+  homes: "1100+",
+  // TODO(content): replace with the exact Google Maps / Business Profile reviews link when Pankaj sends it.
+  googleReviewsUrl: "https://www.google.com/search?q=Vistaaram+Sambrani+reviews",
 };
 
 export const productHighlights = ["Charcoal free", "Chemical free", "Temple flowers & cow dung"];
@@ -62,7 +63,14 @@ export const madeSteps = [
 ];
 
 export const shortFaqs = [
-  { q: "How long does one cup burn?", a: "About 12–15 minutes of gentle smoke." },
+  {
+    q: "How long does one cup burn?",
+    a: "Gentle smoke for about 30–40 minutes; the aroma lingers for another 2.5–4 hours.",
+  },
+  {
+    q: "Do I need camphor to light it?",
+    a: "No. Each cup already contains Bhimseni Camphor and 12+ natural ingredients. Light it with one matchstick.",
+  },
   { q: "How do I pay?", a: "All orders are paid online in advance by UPI, card or net banking." },
   { q: "How long does shipping take?", a: `Dispatch in 24 hours; delivered in ${deliveryTime}.` },
   { q: "Is shipping free?", a: `Shipping is free on orders above ₹${freeShippingThreshold}, and ₹${shippingFee} below that.` },
