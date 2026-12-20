@@ -5,7 +5,7 @@ import { Eyebrow, Title, containerClass } from "./ui";
  * "Inspired by Nature. Rooted in Responsibility." Copy from Pankaaj's "Our Story - 1" notes.
  * TODO(content): Pankaaj will explain the "cause" angle on the next call; placement may change.
  */
-const ITEMS: { n: string; title: string; text: string; icon: ReactNode }[] = [
+const ITEMS: { n: string; title: string; titleHindi?: string; text: string; icon: ReactNode }[] = [
   {
     n: "01",
     title: "Giving Temple Flowers a New Life",
@@ -20,7 +20,8 @@ const ITEMS: { n: string; title: string; text: string; icon: ReactNode }[] = [
   },
   {
     n: "02",
-    title: "Supporting the Value of Every Cow (Gaumata)",
+    title: "Supporting the Value of Every Cow",
+    titleHindi: "(गौमाता)",
     text: "We use traditional cow dung as a natural resource, creating additional value that can support local farmers, gaushalas and the care of cows.",
     icon: (
       <>
@@ -72,7 +73,12 @@ export default function ResponsibilitySection({ id = "responsibility" }: { id?: 
                   {item.n}
                 </span>
               </div>
-              <h3 className="font-display font-medium text-[24px] leading-[1.2] text-[#7A1F2B] mt-7">{item.title}</h3>
+              <h3 className="font-display font-medium text-[24px] leading-[1.2] text-[#7A1F2B] mt-7">
+                {item.title}
+                {item.titleHindi && (
+                  <span lang="hi" className="font-hindi"> {item.titleHindi}</span>
+                )}
+              </h3>
               <p className="text-[15px] leading-relaxed text-[#4A3A34] mt-3">{item.text}</p>
             </article>
           ))}
