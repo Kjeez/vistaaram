@@ -16,14 +16,15 @@ import {
   RitualsSection,
   VoicesSection,
 } from "@/components/editorial/ProductSections";
-import { shortFaqs } from "@/data/editorial";
+import { getSimpleProduct, shortFaqs, simpleProducts } from "@/data/editorial";
+import SimpleProductPage from "@/components/editorial/SimpleProductPage";
 import { productContent } from "@/data/content";
 import { PACK_OPTIONS } from "@/lib/medusa";
 import { PRODUCT_PATH, SITE_URL } from "@/lib/site";
 
 const PRODUCT_SLUG = PRODUCT_PATH.split("/").pop()!;
 
-export const metadata: Metadata = {
+const sambraniMetadata: Metadata = {
   title: `${productContent.name} | Vistaaram`,
   description: productContent.description,
   alternates: { canonical: PRODUCT_PATH },
@@ -36,8 +37,27 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const simple = getSimpleProduct(slug);
+  if (!simple) return sambraniMetadata;
+  const path = `/product/${simple.slug}`;
+  return {
+    title: `${simple.name} | Vistaaram`,
+    description: simple.description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      url: path,
+      title: `${simple.name} | Vistaaram`,
+      description: simple.description,
+      images: [{ url: simple.image, alt: simple.name }],
+    },
+  };
+}
+
 export function generateStaticParams() {
-  return [{ slug: PRODUCT_SLUG }];
+  return [{ slug: PRODUCT_SLUG }, ...simpleProducts.map((p) => ({ slug: p.slug }))];
 }
 
 // Structured data for Google Shopping / rich results, rendered into the server HTML.
@@ -62,6 +82,8 @@ const productJsonLd = {
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const simple = getSimpleProduct(slug);
+  if (simple) return <SimpleProductPage product={simple} />;
   if (slug !== PRODUCT_SLUG) notFound();
 
   return (

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { businessDetails, comingSoonContent } from "@/data/content";
-import { homeProducts } from "@/data/editorial";
+import { simpleProducts } from "@/data/editorial";
 import PackPurchase from "./PackPurchase";
 import { Eyebrow, Title, containerClass } from "./ui";
 
@@ -28,14 +29,7 @@ const SOON_CATEGORIES: { cat: FilterKey; label: string }[] = [
 /** Filter chips, the hawan cup spotlight and the coming-soon grid on /shop. */
 export default function ShopCatalog() {
   const [filter, setFilter] = useState<FilterKey>("all");
-  // Dhuni and Cotton wick (not in the store yet) lead the coming-soon grid.
-  const upcoming = homeProducts
-    .filter((p) => !p.href)
-    .map((p) => ({ name: p.name, description: p.description, image: p.image, cat: "cups" as FilterKey, label: "Puja Essentials" }));
-  const all = [
-    ...upcoming,
-    ...comingSoonContent.items.map((item, i) => ({ ...item, ...SOON_CATEGORIES[i] })),
-  ];
+  const all = comingSoonContent.items.map((item, i) => ({ ...item, ...SOON_CATEGORIES[i] }));
   const soon = all.filter((item) => filter === "all" || filter === item.cat);
   const showSpotlight = filter === "all" || filter === "cups";
 
@@ -61,12 +55,46 @@ export default function ShopCatalog() {
             );
           })}
         </div>
-        <span className="text-[13px] text-[#66544D]">1 available · {all.length} coming soon</span>
+        <span className="text-[13px] text-[#66544D]">{1 + simpleProducts.length} available · {all.length} coming soon</span>
       </div>
 
       {showSpotlight && (
         <section aria-label="Natural Sambrani Hawan Cup" className={`${containerClass} pt-2 pb-[clamp(72px,9vw,112px)]`}>
           <PackPurchase variant="shop" />
+        </section>
+      )}
+
+      {showSpotlight && (
+        <section aria-labelledby="more-essentials-title" className={`${containerClass} pb-[clamp(72px,9vw,112px)]`}>
+          <Eyebrow>Also available</Eyebrow>
+          <Title id="more-essentials-title" size="md" className="mt-3">More puja essentials</Title>
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+            {simpleProducts.map((p) => (
+              <Link key={p.slug} href={`/product/${p.slug}`} className="group flex flex-col">
+                <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[#EFE5D3]">
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute top-3.5 left-3.5 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
+                    New
+                  </span>
+                </div>
+                <p className="text-[11px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-5">{p.category}</p>
+                <h3 className="font-display font-medium text-[24px] text-[#2A1B18] mt-2">{p.name}</h3>
+                <p className="text-[15px] leading-relaxed text-[#66544D] mt-2 flex-1">{p.description}</p>
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <span className="text-[22px] font-semibold text-[#2A1B18]">₹{p.price}</span>
+                  <span className="h-[46px] px-6 whitespace-nowrap rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
+                    View product
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 

@@ -74,8 +74,21 @@ export default function StoryPage() {
       <PageTransition>
         <main className="bg-[#FAF6EE] text-[#2A1B18]">
           {/* Hero */}
+          {/* Hero, with the same slowly turning mandala slice as the homepage hero. */}
+          <div className="relative overflow-hidden">
+          <div className="absolute inset-y-0 right-0 w-[200px] pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <div className="absolute top-1/2 right-0 w-[480px] h-[480px] translate-x-[60%] -translate-y-1/2 opacity-[0.32]">
+              <Image
+                src="/images/circle_design.png"
+                alt=""
+                fill
+                sizes="480px"
+                className="object-contain motion-safe:animate-[spin_90s_linear_infinite]"
+              />
+            </div>
+          </div>
           <section
-            className={`${containerClass} pt-[clamp(48px,7vw,96px)] pb-[clamp(72px,9vw,128px)] grid grid-cols-1 min-[900px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}
+            className={`relative z-[1] ${containerClass} pt-[clamp(48px,7vw,96px)] pb-[clamp(72px,9vw,128px)] grid grid-cols-1 min-[900px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}
           >
             <div>
               <p className="flex items-center gap-3.5 text-[12px] tracking-[0.24em] uppercase text-[#8A6526] font-semibold">
@@ -113,6 +126,7 @@ export default function StoryPage() {
               <PhotoPlaceholder label={hero.photo} className="aspect-[4/5] rounded-t-[240px] rounded-b-md border border-[#D9C49A]" />
             </div>
           </section>
+          </div>
 
           {/* 01 The Beginning */}
           <section id="beginning" className="bg-[#FFFDF8] border-t border-[#EFE5D3] scroll-mt-20">

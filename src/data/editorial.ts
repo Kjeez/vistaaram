@@ -229,20 +229,87 @@ export const homeProducts: {
     mrp: `₹${PACK_OPTIONS[0].mrp}`,
     href: PRODUCT_PATH,
   },
-  // Prices and photos from Pankaj's "Our Story - 1" notes. Not in the store yet, so the cards offer "Notify me".
+  // Now available at ₹99 each (Dec 20). Pages: src/app/product/<slug>, data: simpleProducts below.
   {
     name: "Dhuni - Incense Holder",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
-    badge: "Coming soon",
+    badge: "New",
     image: "/images/product/dhuni.jpg",
-    price: "From ₹300",
-    mrp: "₹375",
+    price: "₹99",
+    href: "/product/dhuni-incense-holder",
   },
   {
     name: "Natural Cotton Wick",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
-    badge: "Coming soon",
+    badge: "New",
     image: "/images/product/cotton-wick.jpg",
-    price: "From ₹200",
+    price: "₹99",
+    href: "/product/natural-cotton-wick",
   },
 ];
+
+/**
+ * Single-price products with their own simple page (/product/<slug>).
+ * `variantId` is the Medusa variant: until it is set (env var), the page offers "Order on WhatsApp"
+ * instead of Add to cart, because checkout can only charge products that exist in the Medusa admin.
+ */
+export type SimpleProduct = {
+  slug: string;
+  name: string;
+  category: string;
+  price: number;
+  image: string;
+  /** One line for cards and meta description. */
+  description: string;
+  /** Longer copy for the product page. */
+  about: string[];
+  highlights: string[];
+  howToUse: string[];
+  variantId?: string;
+};
+
+export const simpleProducts: SimpleProduct[] = [
+  {
+    slug: "dhuni-incense-holder",
+    name: "Dhuni - Incense Holder",
+    category: "Puja Essentials",
+    price: 99,
+    image: "/images/product/dhuni.jpg",
+    description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
+    // TODO(content): confirm size, material and copy with Pankaj.
+    about: [
+      "A traditional dhuni for burning sambrani, dhoop and loban during your daily puja and hawan.",
+      "Its lattice lid lets the fragrant smoke rise slowly and evenly through your home, while the heat and ash stay safely inside.",
+    ],
+    highlights: ["Made in Devbhoomi", "Lattice lid for even smoke", "Keeps ash contained", "Pairs with Sambrani Hawan Cups"],
+    howToUse: [
+      "Place the dhuni on a flat, heat-safe surface.",
+      "Light a Sambrani Hawan Cup or dhoop and set it inside.",
+      "Close the lid and let the fragrance fill the room.",
+      "Let it cool fully before emptying the ash.",
+    ],
+    variantId: process.env.NEXT_PUBLIC_VARIANT_DHUNI || undefined,
+  },
+  {
+    slug: "natural-cotton-wick",
+    name: "Natural Cotton Wick",
+    category: "Puja Essentials",
+    price: 99,
+    image: "/images/product/cotton-wick.jpg",
+    description: "Natural cotton wicks for your diya and aarti. No black smoke.",
+    // TODO(content): confirm pack size (number of wicks) with Pankaj.
+    about: [
+      "Soft, hand-rolled cotton wicks for your diya, aarti and akhand jyot.",
+      "Made from natural cotton, they soak up ghee or oil evenly and burn with a clean, steady flame — without black smoke.",
+    ],
+    highlights: ["Natural cotton", "No black smoke", "Steady, even flame", "For ghee or oil diyas"],
+    howToUse: [
+      "Soak the wick in ghee or oil for a few seconds.",
+      "Place it in your diya with the tip standing up.",
+      "Light the tip and enjoy a calm, clean flame.",
+    ],
+    variantId: process.env.NEXT_PUBLIC_VARIANT_COTTON_WICK || undefined,
+  },
+];
+
+export const getSimpleProduct = (slug: string) => simpleProducts.find((p) => p.slug === slug);

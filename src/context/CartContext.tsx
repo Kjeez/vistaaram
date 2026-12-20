@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
 import { productContent, storePolicy } from "@/data/content";
+import { simpleProducts } from "@/data/editorial";
 import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS } from "@/lib/medusa";
 
 export interface CartItem {
@@ -124,8 +125,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
           lineItem.title?.includes("2 Boxes") ||
           lineItem.title?.includes("Pack of 2");
 
-        const originalPrice = isBox4 ? 1596 : isBox2 ? 798 : 399;
-        const defaultSubtitle = isBox4
+        // Other products (Dhuni, Cotton Wick) keep their own price and subtitle.
+        const other = simpleProducts.find((p) => p.variantId && p.variantId === lineItem.variant_id);
+        const originalPrice = other ? other.price : isBox4 ? 1596 : isBox2 ? 798 : 399;
+        const defaultSubtitle = other
+          ? other.category
+          : isBox4
           ? "Pack of 4 · 48 Cups"
           : isBox2
           ? "Pack of 2 · 24 Cups"
@@ -141,7 +146,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           quantity: lineItem.quantity || 1,
           image: lineItem.thumbnail
             ? lineItem.thumbnail.replace(/^http:\/\/localhost(:\d+)?/, "")
-            : productContent.images[0].src,
+            : other?.image ?? productContent.images[0].src,
           subtitle: lineItem.subtitle || defaultSubtitle,
         };
       });

@@ -1,0 +1,108 @@
+import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/components/sections/Navbar";
+import Footer from "@/components/sections/Footer";
+import PageTransition from "@/components/ui/PageTransition";
+import ProductCards from "./ProductCards";
+import SimpleBuyBox from "./SimpleBuyBox";
+import { Eyebrow, containerClass } from "./ui";
+import type { SimpleProduct } from "@/data/editorial";
+import { SITE_URL } from "@/lib/site";
+
+/** Product page for a single-price product (Dhuni, Cotton Wick): photo, price, buy box, details. */
+export default function SimpleProductPage({ product }: { product: SimpleProduct }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: [`${SITE_URL}${product.image}`],
+    brand: { "@type": "Brand", name: "Vistaaram" },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/product/${product.slug}`,
+      priceCurrency: "INR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Navbar />
+      <PageTransition>
+        <main className="bg-[#FAF6EE] text-[#2A1B18]">
+          <section className={`${containerClass} pt-6 pb-[clamp(64px,8vw,104px)]`}>
+            <nav aria-label="Breadcrumb" className="text-[13px] text-[#66544D] flex flex-wrap gap-2">
+              <Link href="/" className="hover:text-[#7A1F2B]">Home</Link>
+              <span>/</span>
+              <Link href="/shop" className="hover:text-[#7A1F2B]">Products</Link>
+              <span>/</span>
+              <span className="text-[#2A1B18]">{product.name}</span>
+            </nav>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-[clamp(32px,5vw,72px)] items-start">
+              <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE5D3]">
+                <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
+                  New
+                </span>
+              </div>
+
+              <div className="md:pt-4">
+                <Eyebrow>{product.category}</Eyebrow>
+                <h1 className="font-display font-medium text-[clamp(34px,4.4vw,52px)] leading-[1.08] text-[#2A1B18] mt-3">{product.name}</h1>
+                <p className="text-[30px] font-semibold text-[#2A1B18] mt-4">₹{product.price}</p>
+                <p className="text-[13px] text-[#66544D]">Inclusive of all taxes</p>
+                <p className="text-[17px] leading-relaxed text-[#4A3A34] mt-5">{product.description}</p>
+
+                <div className="mt-8 rounded-xl border border-[#E6D9C2] bg-[#FFFDF8] p-6">
+                  <SimpleBuyBox product={product} />
+                </div>
+
+                <ul className="mt-7 grid grid-cols-2 gap-x-5 gap-y-3">
+                  {product.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-[15px] text-[#2A1B18]">
+                      <span className="text-[#C6A15B] mt-0.5" aria-hidden="true">✦</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-[#FFFDF8] border-t border-[#EFE5D3]">
+            <div className={`${containerClass} py-[clamp(56px,7vw,96px)] grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,6vw,88px)]`}>
+              <div>
+                <Eyebrow>About</Eyebrow>
+                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Made for your daily puja</h2>
+                {product.about.map((para) => (
+                  <p key={para} className="text-[16px] leading-relaxed text-[#4A3A34] mt-4">{para}</p>
+                ))}
+              </div>
+              <div>
+                <Eyebrow>How to use</Eyebrow>
+                <ol className="mt-5 space-y-4">
+                  {product.howToUse.map((step, i) => (
+                    <li key={step} className="flex gap-4">
+                      <span className="shrink-0 w-8 h-8 rounded-full bg-[#7A1F2B] text-[#FAF1E4] font-display text-[15px] flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      <span className="text-[16px] leading-relaxed text-[#2A1B18] pt-0.5">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <ProductCards id="more-products" />
+        </main>
+      </PageTransition>
+      <Footer />
+    </>
+  );
+}
