@@ -42,7 +42,7 @@ function SocialIcon({ type }: { type: string }) {
 
 // Only channels that actually exist. TODO(owner): add Facebook/YouTube here once those pages are live.
 const socialLinks = [
-  { type: "instagram", label: "Instagram", href: "https://instagram.com/vistaaram" },
+  { type: "instagram", label: "Instagram", href: "https://www.instagram.com/vistaaram.in/" },
   { type: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/vistaaramfromdevbhoomi/" },
   { type: "whatsapp", label: "WhatsApp", href: businessDetails.whatsappLink },
 ];
