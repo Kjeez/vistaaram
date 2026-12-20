@@ -352,19 +352,19 @@ export const ritualsContent = {
       id: 2,
       name: "Evening Aarti",
       description: "Enhance your evening prayers with the sacred aroma of Devbhoomi.",
-      image: "/images/ritual-2-box.jpg",
+      image: "/images/ritual-2-real.jpg",
     },
     {
       id: 3,
       name: "Hawan & Yagna",
       description: "The perfect companion for traditional fire ceremonies and Vedic rituals.",
-      image: "/images/ritual-3-box.jpg",
+      image: "/images/ritual-3-real.jpg",
     },
     {
       id: 4,
       name: "Meditation & Yoga",
       description: "Create a serene atmosphere for deeper meditation and spiritual practice.",
-      image: "/images/ritual-4-box.jpg",
+      image: "/images/ritual-4-real.jpg",
     },
   ] as Ritual[],
 };
@@ -482,8 +482,7 @@ export const comingSoonContent = {
     {
       name: "Dhoop Sticks & Agarbattis",
       description: "Natural brown dhoop sticks and agarbattis, free from charcoal and harsh chemicals.",
-      // TODO(content): photo from Pankaj (brown agarbatti, not black).
-      image: "",
+      image: "/images/dhoop-agarbatti.jpg",
       features: ["Natural Ingredients", "Brown Agarbatti", "Charcoal Free"]
     },
     {
@@ -491,7 +490,7 @@ export const comingSoonContent = {
       // TODO(content): Pankaj wants brown agarbatti in this photo, not black.
       launchingSoon: true,
       description: "A complete set of natural puja essentials for your everyday prayers.",
-      image: "/images/coming-soon-1.jpg",
+      image: "/images/coming-soon-1-brown.jpg",
       features: ["Sandalwood", "Kapoor", "Ghee Wicks", "Ganga Water"]
     },
     {
@@ -596,7 +595,7 @@ export const ourStoryContent = {
     { year: "2024 · ACROSS INDIA", title: "100 Homes", desc: "Our first 100 orders shipped across India.", image: "/images/product/4.jpg" },
     { year: "2024 · UTTARAKHAND", title: "The Pandit Network", desc: "500+ pandits began guiding every blend.", image: "/images/pandits.jpg" },
     { year: "2025 · OUR BRAND", title: "The Final Packaging", desc: "Our box, our promise, ready for every home.", image: "/images/product/1.jpg" },
-    { year: "2026 · A BIGGER VISION", title: "What's Next", desc: "The Daily Puja Kit, coming soon.", image: "/images/coming-soon-1.jpg" },
+    { year: "2026 · A BIGGER VISION", title: "What's Next", desc: "The Daily Puja Kit, coming soon.", image: "/images/coming-soon-1-brown.jpg" },
   ],
   founders: [
     {

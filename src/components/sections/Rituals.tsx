@@ -75,21 +75,21 @@ const rituals = [
     id: 2,
     title: "Meditation & Yoga",
     desc: "Create a calm and focused\natmosphere.",
-    image: "/images/ritual-2-box.jpg",
+    image: "/images/ritual-2-real.jpg",
     icon: <YogaIcon />,
   },
   {
     id: 3,
     title: "Festival Hawan",
     desc: "Perfect for Diwali, Navratri\nand all sacred occasions.",
-    image: "/images/ritual-3-box.jpg",
+    image: "/images/ritual-3-real.jpg",
     icon: <FlameIcon />,
   },
   {
     id: 4,
     title: "Home Cleansing",
     desc: "Purify your home and remove\nnegativity naturally.",
-    image: "/images/ritual-4-box.jpg",
+    image: "/images/ritual-4-real.jpg",
     icon: <HouseIcon />,
   }
 ];

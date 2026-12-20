@@ -123,7 +123,9 @@ export default function StoryPage() {
               </nav>
             </div>
             <div className="w-full max-w-[480px] mx-auto">
-              <PhotoPlaceholder label={hero.photo} className="aspect-[4/5] rounded-t-[240px] rounded-b-md border border-[#D9C49A]" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[240px] rounded-b-md border border-[#D9C49A]">
+                <Image src={hero.image} alt={hero.photo} fill priority sizes="(max-width: 900px) 92vw, 480px" className="object-cover" />
+              </div>
             </div>
           </section>
           </div>

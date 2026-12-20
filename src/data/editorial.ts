@@ -73,9 +73,9 @@ export const howToUseSteps = [
 
 export const ritualCards = [
   { title: "Morning Pooja", text: "Start your day with positive energy and divine blessings.", image: "/images/ritual-1-box.jpg" },
-  { title: "Meditation & Yoga", text: "Create a calm and focused atmosphere.", image: "/images/ritual-4-box.jpg" },
-  { title: "Festival Hawan", text: "Perfect for Diwali, Navratri and all sacred occasions.", image: "/images/ritual-3-box.jpg" },
-  { title: "Home Cleansing", text: "Purify your home and remove negativity naturally.", image: "/images/ritual-2-box.jpg" },
+  { title: "Meditation & Yoga", text: "Create a calm and focused atmosphere.", image: "/images/ritual-4-real.jpg" },
+  { title: "Festival Hawan", text: "Perfect for Diwali, Navratri and all sacred occasions.", image: "/images/ritual-3-real.jpg" },
+  { title: "Home Cleansing", text: "Purify your home and remove negativity naturally.", image: "/images/ritual-2-real.jpg" },
 ];
 
 export const processSteps = [
@@ -133,7 +133,8 @@ export const storyPage = {
     titleAccent: "Reaching the World.",
     intro:
       "Vistaaram began with a simple question at home in the city, and led us back to our roots in Uttarakhand. This is our story.",
-    photo: "Founders or the hills of Uttarakhand",
+    photo: "The hills of Devbhoomi Uttarakhand",
+    image: "/images/story-uttarakhand.jpg",
   },
   chapters: [
     {
