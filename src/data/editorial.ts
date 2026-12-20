@@ -251,7 +251,7 @@ export const homeProducts: {
   },
   {
     name: "Natural Cotton Wick (No Black Smoke)",
-    description: "Natural cotton wicks for your diya and aarti. No black smoke.",
+    description: "Natural cotton wicks that stand upright on their own in your diya. No black smoke.",
     badge: "New",
     image: "/images/product/cotton-wick-lifestyle.jpg",
     price: "₹200",
@@ -335,16 +335,16 @@ export const simpleProducts: SimpleProduct[] = [
     price: 200,
     mrp: 250,
     image: "/images/product/cotton-wick-lifestyle.jpg",
-    description: "Natural cotton wicks for your diya and aarti. No black smoke.",
+    description: "Natural cotton wicks that stand upright on their own in your diya. No black smoke.",
     // TODO(content): confirm pack size (number of wicks) with Pankaaj.
     about: [
-      "Soft, hand-rolled cotton wicks for your diya, aarti and akhand jyot.",
+      "Soft, hand-rolled cotton wicks for your diya, aarti and akhand jyot — with a firm round base that lets each wick stand upright on its own, something ordinary market wicks can't do.",
       "Made from natural cotton, they soak up ghee or oil evenly and burn with a clean, steady flame — without black smoke.",
     ],
-    highlights: ["Natural cotton", "No black smoke", "Steady, even flame", "For ghee or oil diyas"],
+    highlights: ["Stands upright on its own", "No black smoke", "Natural cotton", "Steady, even flame"],
     howToUse: [
       "Soak the wick in ghee or oil for a few seconds.",
-      "Place it in your diya with the tip standing up.",
+      "Set it in your diya — the round base keeps it standing straight, no pressing or propping needed.",
       "Light the tip and enjoy a calm, clean flame.",
     ],
     gallery: [
@@ -355,12 +355,14 @@ export const simpleProducts: SimpleProduct[] = [
     ],
     specs: [
       { label: "Material", value: "Natural cotton" },
+      { label: "Stands upright", value: "Firm round base keeps the wick standing straight on its own" },
       { label: "Type", value: "Round (phool) wicks with a standing tip" },
       { label: "Use with", value: "Ghee or oil diyas, aarti and akhand jyot" },
       { label: "Flame", value: "Clean and steady, no black smoke" },
       { label: "Packing", value: "Sealed pouch to keep the wicks clean and dry" },
     ],
     faqs: [
+      { q: "What makes these wicks different?", a: "Each wick has a firm, round cotton base, so it stands straight up in the diya on its own. Most market wicks flop over or need to be pressed into the ghee; these stay upright for a neat, steady flame." },
       { q: "Do these wicks really burn without black smoke?", a: "Yes. They are made from natural cotton and burn with a clean, steady flame when used with ghee or oil, so your walls and diyas stay free of soot." },
       { q: "Can I use them with oil as well as ghee?", a: "Yes. They work with pure ghee, sesame oil, mustard oil and other diya oils." },
       { q: "How should I store them?", a: "Keep the pouch closed in a cool, dry place so the wicks stay clean and soak up ghee or oil evenly." },
