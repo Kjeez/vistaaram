@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function TrackPage() {
-  const { email, phone, phoneHref, whatsappLink, supportHours } = businessDetails;
+  const { email, whatsappLink, supportHours } = businessDetails;
 
   return (
     <>
@@ -79,12 +79,6 @@ export default function TrackPage() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-7 rounded-full bg-[#C9A24B] text-[#5E1620] text-[13px] font-bold tracking-[0.1em] uppercase hover:bg-[#EADAB8] transition-colors"
                 >
                   WhatsApp us
-                </a>
-                <a
-                  href={phoneHref}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-7 rounded-full border border-[#C9A24B] text-[#FAF6EE] text-[13px] font-bold tracking-[0.1em] uppercase hover:bg-[#C9A24B]/15 transition-colors"
-                >
-                  Call {phone}
                 </a>
               </div>
               <p className="mt-6 text-[14px] text-[#FAF6EE]/75">

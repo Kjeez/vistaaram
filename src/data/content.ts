@@ -642,13 +642,6 @@ export const contactContent = {
         href: "mailto:contact@vistaaram.in",
       },
       {
-        type: "phone",
-        label: "CALL US",
-        lines: ["+91 7819058084"],
-        note: "Mon-Sat, 10 AM - 7 PM IST",
-        href: "tel:+917819058084",
-      },
-      {
         type: "whatsapp",
         label: "WHATSAPP US",
         sublabel: "fastest replies",
@@ -912,7 +905,7 @@ export const termsContent: PolicyPageContent = {
     {
       heading: "Contact",
       body: [
-        `Questions about these terms? Write to ${email} or call ${phone}. We may update these terms from time to time; the latest version will always be on this page.`,
+        `Questions about these terms? Write to ${email} or WhatsApp us on ${phone}. We may update these terms from time to time; the latest version will always be on this page.`,
       ],
     },
   ],
@@ -1013,14 +1006,14 @@ export const returnsContent: PolicyPageContent = {
     {
       heading: "Cancellations",
       bullets: [
-        "You can cancel your order free of charge before it is dispatched. WhatsApp or call us with your order number.",
+        "You can cancel your order free of charge before it is dispatched. WhatsApp or email us with your order number.",
         "Once dispatched, an order cannot be cancelled.",
         `Cancelled orders are refunded in full to the original payment method within ${refundTimeline}.`,
       ],
     },
     {
       heading: "Need help?",
-      body: [`WhatsApp us, call ${phone} or email ${email}. We are happy to help.`],
+      body: [`WhatsApp us on ${phone} or email ${email}. We are happy to help.`],
     },
   ],
 };

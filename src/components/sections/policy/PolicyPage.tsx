@@ -13,7 +13,7 @@ const policyLinks = [
 ];
 
 function BusinessCard() {
-  const { brand, legalName, addressLines, email, phone, phoneHref, whatsappLink, supportHours, gstin, grievanceOfficer } =
+  const { brand, legalName, addressLines, email, phone, whatsappLink, supportHours, gstin, grievanceOfficer } =
     businessDetails;
 
   return (
@@ -32,14 +32,10 @@ function BusinessCard() {
             {email}
           </a>
         </dd>
-        <dt className="text-[#8E8783]">Phone / WhatsApp</dt>
+        <dt className="text-[#8E8783]">WhatsApp</dt>
         <dd>
-          <a href={phoneHref} className="text-[#7A1F2B] underline underline-offset-2">
-            {phone}
-          </a>{" "}
-          ·{" "}
           <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-[#7A1F2B] underline underline-offset-2">
-            WhatsApp
+            {phone}
           </a>
         </dd>
         <dt className="text-[#8E8783]">Support hours</dt>

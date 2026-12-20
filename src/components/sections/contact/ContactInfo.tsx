@@ -23,14 +23,6 @@ function EnvelopeIcon() {
   );
 }
 
-function PhoneIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.38 2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.53a16 16 0 0 0 5.56 5.56l.83-.83a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
-}
-
 function WhatsAppIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
@@ -133,27 +125,6 @@ export default function ContactInfo() {
         </div>
       </InfoCard>
 
-      {/* Phone */}
-      <InfoCard>
-        <IconCircle>
-          <PhoneIcon />
-        </IconCircle>
-        <div>
-          <p className="text-[#C9A24B] text-[11px] font-semibold tracking-[0.14em] uppercase mb-1">
-            {cards[2].label}
-          </p>
-          <a
-            href={cards[2].href}
-            className="text-[#7A1F2B] text-[16px] font-semibold hover:underline block"
-          >
-            {cards[2].lines?.[0]}
-          </a>
-          {cards[2].note && (
-            <p className="text-[#6B6259] text-[12px] mt-0.5">{cards[2].note}</p>
-          )}
-        </div>
-      </InfoCard>
-
       {/* WhatsApp */}
       <InfoCard tint="#EAF5EC">
         <IconCircle green>
@@ -162,20 +133,20 @@ export default function ContactInfo() {
         <div className="flex flex-col gap-2 flex-1">
           <div>
             <p className="text-[#166534] text-[11px] font-semibold tracking-[0.14em] uppercase leading-none">
-              {cards[3].label} &mdash;{" "}
+              {cards[2].label} &mdash;{" "}
               <span className="normal-case tracking-normal font-normal text-[#6B6259]">
-                {cards[3].sublabel}
+                {cards[2].sublabel}
               </span>
             </p>
           </div>
           <a
-            href={cards[3].href}
+            href={cards[2].href}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 self-start border border-[#25D366] text-[#166534] text-[13px] font-semibold px-4 py-2 rounded-full hover:bg-[#25D366] hover:text-white transition-all duration-200"
           >
             <WhatsAppIcon />
-            {cards[3].ctaText} &rarr;
+            {cards[2].ctaText} &rarr;
           </a>
         </div>
       </InfoCard>

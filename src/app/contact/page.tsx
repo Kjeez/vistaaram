@@ -13,7 +13,7 @@ import PageTransition from "@/components/ui/PageTransition";
 export const metadata: Metadata = {
   title: "Contact Us — Vistaaram",
   description:
-    "Get in touch with Vistaaram. Questions about your order, bulk temple bookings, or general enquiries — we reply within 24 hours. Call, WhatsApp, or email us.",
+    "Get in touch with Vistaaram. Questions about your order, bulk temple bookings, or general enquiries — we reply within 24 hours. WhatsApp or email us.",
 };
 
 const jsonLd = {
