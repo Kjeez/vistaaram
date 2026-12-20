@@ -34,8 +34,8 @@ export default function GlobeSection({ id = "globe" }: { id?: string }) {
             taking a piece of this heritage to them.
           </p>
           <p className="font-display italic text-[20px] leading-[1.5] text-[#E2BE72] mt-5 [text-wrap:pretty]">
-            Through exhibitions and online platforms, we are reaching new cities, connecting with people and bringing
-            our devotional products closer to homes across India and beyond.
+            Also through offline we are reaching new cities, connecting with people and bringing our devotional
+            products closer to homes across India and beyond.
           </p>
         </div>
       </div>
