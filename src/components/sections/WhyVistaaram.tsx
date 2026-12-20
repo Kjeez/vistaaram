@@ -12,10 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 const HINDI_LINE_1 = "देवभूमि की असली सुगन्ध";
 const HINDI_LINE_2 = "अब आपके घर में।";
 const PROMISES = [
-  "Authentic Devbhoomi Heritage",
-  "Tradition with a Purpose",
-  "Thoughtfully Crafted Products",
-  "Devotion for Every Home",
+  // Each title breaks onto exactly two lines so the four columns line up.
+  "Authentic Devbhoomi\nHeritage",
+  "Tradition with\na Purpose",
+  "Thoughtfully Crafted\nProducts",
+  "Devotion for\nEvery Home",
 ];
 
 export default function WhyVistaaram() {
@@ -423,7 +424,7 @@ export default function WhyVistaaram() {
                 className={`text-center px-4 lg:px-7 py-2 border-[#C9A24B]/25 ${i < 3 ? "lg:border-r" : ""}`}
               >
                 <span className="font-display text-[#C9A24B] text-[12px]">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-1 font-display font-semibold text-[#7A1F2B] text-[17px] md:text-[19px] leading-snug">{title}</h3>
+                <h3 className="mt-1 font-display font-semibold text-[#7A1F2B] text-[17px] md:text-[19px] leading-snug whitespace-pre-line">{title}</h3>
               </div>
             ))}
           </div>

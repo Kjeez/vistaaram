@@ -12,7 +12,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
         <div className="flex flex-wrap justify-between items-end gap-4">
           <div>
             <Eyebrow>Our products</Eyebrow>
-            <Title id={`${id}-title`} size="md" className="mt-3">Sacred essentials from Devbhoomi</Title>
+            <Title id={`${id}-title`} size="md" className="mt-3">Sacred essentials</Title>
           </div>
           <Link href="/shop" className={textLinkClass}>
             View all products →

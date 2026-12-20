@@ -113,7 +113,7 @@ export default function ShopCatalog() {
             <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4">
               <div>
                 <Eyebrow>Coming soon</Eyebrow>
-                <Title size="md" className="mt-3">More sacred offerings from Devbhoomi</Title>
+                <Title size="md" className="mt-3">More sacred offerings</Title>
               </div>
               <p className="text-[16px] leading-relaxed text-[#4A3A34] max-w-[360px]">
                 Be the first to know when these arrive — we&apos;ll message you on WhatsApp.

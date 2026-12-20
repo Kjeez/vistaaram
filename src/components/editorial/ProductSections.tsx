@@ -223,7 +223,7 @@ export function ComingSoonStrip() {
     <section className="bg-[#FAF6EE] border-t border-[#EFE5D3]">
       <div className={`${containerClass} py-[clamp(64px,8vw,96px)]`}>
         <div className="flex flex-wrap justify-between items-end gap-4">
-          <Title size="sm">Coming soon from Devbhoomi</Title>
+          <Title size="sm">Coming soon</Title>
           <Link href="/shop" className={textLinkClass}>
             Visit the shop →
           </Link>

@@ -20,7 +20,7 @@ const ITEMS: { n: string; title: string; text: string; icon: ReactNode }[] = [
   },
   {
     n: "02",
-    title: "Supporting the Value of Every Cow",
+    title: "Supporting the Value of Every Cow (Gaumata)",
     text: "We use traditional cow dung as a natural resource, creating additional value that can support local farmers, gaushalas and the care of cows.",
     icon: (
       <>

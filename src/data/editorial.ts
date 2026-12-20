@@ -231,23 +231,23 @@ export const homeProducts: {
     mrp: `₹${PACK_OPTIONS[0].mrp}`,
     href: PRODUCT_PATH,
   },
-  // Now available at ₹99 each (Dec 20). Pages: src/app/product/<slug>, data: simpleProducts below.
+  // Names and prices from Pankaj's "Our Story - 1" PDF product section (Dec 20).
+  // Pages: src/app/product/<slug>, data: simpleProducts below.
   {
     name: "Dhuni - Incense Holder",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
     badge: "New",
-    image: "/images/product/dhuni-studio.jpg",
-    price: "₹99",
-    fullImage: true,
+    image: "/images/product/dhuni-lifestyle-v2.jpg",
+    price: "₹300",
+    mrp: "₹375",
     href: "/product/dhuni-incense-holder",
   },
   {
-    name: "Natural Cotton Wick",
+    name: "Natural Cotton Wick (No Black Smoke)",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     badge: "New",
-    image: "/images/product/cotton-wick-pack.jpg",
-    price: "₹99",
-    fullImage: true,
+    image: "/images/product/cotton-wick-lifestyle.jpg",
+    price: "₹200",
     href: "/product/natural-cotton-wick",
   },
 ];
@@ -262,6 +262,8 @@ export type SimpleProduct = {
   name: string;
   category: string;
   price: number;
+  /** Struck-through MRP, when there is one. */
+  mrp?: number;
   image: string;
   /** One line for cards and meta description. */
   description: string;
@@ -277,8 +279,9 @@ export const simpleProducts: SimpleProduct[] = [
     slug: "dhuni-incense-holder",
     name: "Dhuni - Incense Holder",
     category: "Puja Essentials",
-    price: 99,
-    image: "/images/product/dhuni-studio.jpg",
+    price: 300,
+    mrp: 375,
+    image: "/images/product/dhuni-lifestyle-v2.jpg",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
     // TODO(content): confirm size, material and copy with Pankaj.
     about: [
@@ -296,10 +299,10 @@ export const simpleProducts: SimpleProduct[] = [
   },
   {
     slug: "natural-cotton-wick",
-    name: "Natural Cotton Wick",
+    name: "Natural Cotton Wick (No Black Smoke)",
     category: "Puja Essentials",
-    price: 99,
-    image: "/images/product/cotton-wick-pack.jpg",
+    price: 200,
+    image: "/images/product/cotton-wick-lifestyle.jpg",
     description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     // TODO(content): confirm pack size (number of wicks) with Pankaj.
     about: [
