@@ -35,17 +35,12 @@ function SmallLotus() {
 // Sequence and captions from Pankaj's Dec 18 PDF. Images are stand-ins from that PDF;
 // TODO(content): step 6 needs the "Packed in Doon" bulk-packaging photo from Pankaj.
 const processSteps = [
-  { step: 1, title: "Temple Flowers\nCollection", desc: "", image: "/images/process-photo-1.jpg" },
+  { step: 1, title: "Devbhoomi Temple\nFlowers Collection", desc: "", image: "/images/process-photo-1.jpg" },
   { step: 2, title: "Naturally Dried\n& Sorted", desc: "", image: "/images/process-photo-2.jpg" },
-  {
-    step: 3,
-    title: "Blended with Badri Cow Dung",
-    desc: "Natural resins, herbs & hawan ingredients",
-    image: "/images/process-photo-3.jpg",
-  },
+  { step: 3, title: "Blended with Badri Cow Dung,\nResins & Herbs", desc: "", image: "/images/process-photo-3.jpg" },
   { step: 4, title: "Crafted with Modern\nManufacturing Techniques", desc: "", image: "/images/process-photo-4.jpg" },
   { step: 5, title: "Sun-Dried for Purity\n& Lasting Aroma", desc: "", image: "/images/process-photo-5.jpg" },
-  { step: 6, title: "Packed in\nDoon", desc: "", image: "/images/process-photo-6.jpg" },
+  { step: 6, title: "Packed in\nDoon", desc: "", image: "/images/process-photo-6-wide.jpg" },
 ];
 
 export default function Process() {
@@ -181,8 +176,8 @@ export default function Process() {
         {/* Steps Track Container */}
         <div className="process-track relative w-full pb-8">
           
-          {/* Animated Connecting SVG Wave (Behind) */}
-          <div className="absolute top-[22px] left-[8.33%] right-[8.33%] h-[1px] z-0 overflow-visible hidden md:block pointer-events-none">
+          {/* Connecting dashed line through the circle centres (6-column layout only). */}
+          <div className="absolute top-[80px] left-[8.33%] right-[8.33%] h-[1px] z-0 overflow-visible hidden lg:block pointer-events-none">
             <svg 
               className="absolute top-1/2 left-0 w-full h-[50px] -translate-y-1/2 overflow-visible" 
               preserveAspectRatio="none" 
@@ -190,7 +185,7 @@ export default function Process() {
             >
               <path 
                 ref={lineRef}
-                d="M 0,50 C 60,80 140,80 200,50 C 260,20 340,20 400,50 C 460,80 540,80 600,50 C 660,20 740,20 800,50 C 860,80 940,80 1000,50" 
+                d="M 0,50 L 1000,50" 
                 fill="none" 
                 stroke="#7A1F2B" 
                 strokeOpacity="0.7"

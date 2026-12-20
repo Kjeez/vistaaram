@@ -68,28 +68,28 @@ const rituals = [
     id: 1,
     title: "Morning Pooja",
     desc: "Start your day with positive\nenergy and divine blessings.",
-    image: "/images/ritual-1.jpg",
+    image: "/images/ritual-1-box.jpg",
     icon: <LotusIcon />,
   },
   {
     id: 2,
     title: "Meditation & Yoga",
     desc: "Create a calm and focused\natmosphere.",
-    image: "/images/ritual-2.jpg",
+    image: "/images/ritual-2-box.jpg",
     icon: <YogaIcon />,
   },
   {
     id: 3,
     title: "Festival Hawan",
     desc: "Perfect for Diwali, Navratri\nand all sacred occasions.",
-    image: "/images/ritual-3.jpg",
+    image: "/images/ritual-3-box.jpg",
     icon: <FlameIcon />,
   },
   {
     id: 4,
     title: "Home Cleansing",
     desc: "Purify your home and remove\nnegativity naturally.",
-    image: "/images/ritual-4.jpg",
+    image: "/images/ritual-4-box.jpg",
     icon: <HouseIcon />,
   }
 ];

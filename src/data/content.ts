@@ -346,25 +346,25 @@ export const ritualsContent = {
       id: 1,
       name: "Morning Puja",
       description: "Start your day with the divine fragrance that invites positivity into your home.",
-      image: "/images/ritual-1.jpg",
+      image: "/images/ritual-1-box.jpg",
     },
     {
       id: 2,
       name: "Evening Aarti",
       description: "Enhance your evening prayers with the sacred aroma of Devbhoomi.",
-      image: "/images/ritual-2.jpg",
+      image: "/images/ritual-2-box.jpg",
     },
     {
       id: 3,
       name: "Hawan & Yagna",
       description: "The perfect companion for traditional fire ceremonies and Vedic rituals.",
-      image: "/images/ritual-3.jpg",
+      image: "/images/ritual-3-box.jpg",
     },
     {
       id: 4,
       name: "Meditation & Yoga",
       description: "Create a serene atmosphere for deeper meditation and spiritual practice.",
-      image: "/images/ritual-4.jpg",
+      image: "/images/ritual-4-box.jpg",
     },
   ] as Ritual[],
 };
@@ -414,7 +414,7 @@ export const storiesContent = {
     { image: "/images/process_step_4.jpg", caption: "Herbs ground in a stone mortar" },
     { image: "/images/process_step_5.jpg", caption: "Each cup filled and shaped by hand" },
     { image: "/images/slide2.jpg", caption: "Guided by the pandits of Devbhoomi" },
-    { image: "/images/ritual-1.jpg", caption: "Ready for your evening puja" },
+    { image: "/images/ritual-1-box.jpg", caption: "Ready for your evening puja" },
   ],
 };
 

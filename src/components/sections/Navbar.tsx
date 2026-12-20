@@ -150,7 +150,7 @@ export default function Navbar() {
                 alt="Vistaaram"
                 width={678}
                 height={162}
-                className="h-9 sm:h-10 xl:h-12 w-auto object-contain"
+                className="h-8 sm:h-9 xl:h-10 w-auto object-contain"
                 priority
               />
             </Link>

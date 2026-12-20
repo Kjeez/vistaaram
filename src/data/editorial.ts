@@ -72,10 +72,10 @@ export const howToUseSteps = [
 ];
 
 export const ritualCards = [
-  { title: "Morning Pooja", text: "Start your day with positive energy and divine blessings.", image: "/images/ritual-1.jpg" },
-  { title: "Meditation & Yoga", text: "Create a calm and focused atmosphere.", image: "/images/ritual-4.jpg" },
-  { title: "Festival Hawan", text: "Perfect for Diwali, Navratri and all sacred occasions.", image: "/images/ritual-3.jpg" },
-  { title: "Home Cleansing", text: "Purify your home and remove negativity naturally.", image: "/images/ritual-2.jpg" },
+  { title: "Morning Pooja", text: "Start your day with positive energy and divine blessings.", image: "/images/ritual-1-box.jpg" },
+  { title: "Meditation & Yoga", text: "Create a calm and focused atmosphere.", image: "/images/ritual-4-box.jpg" },
+  { title: "Festival Hawan", text: "Perfect for Diwali, Navratri and all sacred occasions.", image: "/images/ritual-3-box.jpg" },
+  { title: "Home Cleansing", text: "Purify your home and remove negativity naturally.", image: "/images/ritual-2-box.jpg" },
 ];
 
 export const processSteps = [
