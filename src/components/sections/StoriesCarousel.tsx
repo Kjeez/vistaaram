@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import ReelCard, { type Reel } from "./ReelCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,12 +19,18 @@ function InstagramIcon() {
 }
 
 // Pankaj's reels, in his order (Dec 18 PDF).
-// Heights (px) of the Instagram embed's own header and footer, cropped off around the video.
-const EMBED_HEADER = 56;
-const EMBED_FOOTER = 300;
 const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
 
-const REEL_IDS = ["Dg-p8n0zfX4", "DecCezzzY7f", "DewfkyrzlXU", "Dbx9wzuTeGB", "DeBNsI5zGgh", "DaxR4-qzdKF"];
+// TODO(content): add `video: "/videos/reels/reel-N.mp4"` and `poster` for each once Pankaj sends the original MP4s;
+// those then play right here in 9:16. Without one, the card falls back to the Instagram embed.
+const REELS: Reel[] = [
+  { id: "Dg-p8n0zfX4" },
+  { id: "DecCezzzY7f" },
+  { id: "DewfkyrzlXU" },
+  { id: "Dbx9wzuTeGB" },
+  { id: "DeBNsI5zGgh" },
+  { id: "DaxR4-qzdKF" },
+];
 
 export default function StoriesCarousel() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -105,33 +112,8 @@ export default function StoriesCarousel() {
             className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-4 px-2"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {REEL_IDS.map((id, i) => (
-              <figure key={id} className="snap-center shrink-0 w-[260px] md:w-[290px] flex flex-col">
-                {/* Only the video part of Instagram's embed shows: its header and footer are cropped off. */}
-                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#2A1B18] border-[3px] border-[#FFFDF8] shadow-[0_14px_36px_rgba(60,25,20,0.18)] ring-1 ring-[#C9A24B]/40">
-                  <iframe
-                    src={`https://www.instagram.com/reel/${id}/embed`}
-                    title={`Vistaaram Instagram reel ${i + 1}`}
-                    loading="lazy"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    scrolling="no"
-                    className="absolute left-0 w-full border-0"
-                    style={{ top: -EMBED_HEADER, height: `calc(100% + ${EMBED_HEADER + EMBED_FOOTER}px)` }}
-                  />
-                </div>
-                <figcaption className="mt-3 flex items-center justify-between px-1">
-                  <span className="font-display italic text-[15px] text-[#8A6526]">Story {String(i + 1).padStart(2, "0")}</span>
-                  <a
-                    href={`https://www.instagram.com/reel/${id}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[13px] font-medium text-[#7A1F2B] border-b border-[#C6A15B] pb-0.5 hover:text-[#561520]"
-                  >
-                    Watch on Instagram ↗
-                  </a>
-                </figcaption>
-              </figure>
+            {REELS.map((reel, i) => (
+              <ReelCard key={reel.id} reel={reel} index={i} />
             ))}
           </div>
         </div>
