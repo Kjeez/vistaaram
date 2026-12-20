@@ -1,40 +1,76 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { tickerContent } from "@/data/content";
 
-export default function Ticker() {
-  // A single group of items. We use fixed gaps instead of justify-around.
-  // The pr-10 at the end ensures the spacing between groups matches the gap inside the group.
-  const TickerGroup = () => (
-    <div className="flex items-center w-max shrink-0 gap-10 pr-10">
+// Scroll speed in px per second, the same on every screen width.
+const SPEED = 60;
+// Space between the message and each ✦ (px). One value everywhere keeps the spacing even.
+const GAP = 48;
+
+/** One message + ✦. Its padding is GAP on both sides of the ✦, so repeats join seamlessly. */
+function Unit() {
+  return (
+    <>
       {tickerContent.map((item, i) => (
-        <div key={i} className="flex items-center gap-10">
+        <span key={i} className="flex items-center shrink-0" style={{ gap: GAP, paddingRight: GAP }}>
           <span className="flex items-center gap-2 text-[12px] tracking-[0.08em] text-gold-ticker whitespace-nowrap">
             {item.icon && <span>{item.icon}</span>}
             <span>{item.text}</span>
           </span>
-          {/* Separator */}
-          <span className="text-gold text-[10px]">✦</span>
-        </div>
+          <span className="text-gold text-[10px] leading-none" aria-hidden="true">
+            ✦
+          </span>
+        </span>
       ))}
-    </div>
+    </>
   );
+}
+
+/**
+ * Announcement bar. The track holds two identical halves, each wide enough to cover the screen,
+ * and slides left by exactly one half, so the loop never shows a gap or a jump.
+ */
+export default function Ticker() {
+  const unitRef = useRef<HTMLDivElement>(null);
+  const [repeats, setRepeats] = useState(4);
+  const [unitWidth, setUnitWidth] = useState(0);
+
+  useEffect(() => {
+    const measure = () => {
+      const w = unitRef.current?.offsetWidth ?? 0;
+      if (!w) return;
+      setUnitWidth(w);
+      setRepeats(Math.max(2, Math.ceil(window.innerWidth / w) + 1));
+    };
+    measure();
+    // Fonts can change the width after first paint.
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  const half = Array.from({ length: repeats }, (_, i) => <Unit key={i} />);
+  const duration = unitWidth ? (unitWidth * repeats) / SPEED : 30;
 
   return (
     <div
-      className="w-full h-[40px] overflow-hidden whitespace-nowrap bg-maroon-ticker flex items-center"
+      className="relative w-full h-[40px] overflow-hidden whitespace-nowrap bg-maroon-ticker flex items-center"
       role="marquee"
       aria-label="Announcements"
     >
-      <div 
-        className="flex w-max hover:[animation-play-state:paused]"
-        style={{ animation: 'ticker 30s linear infinite' }}
+      {/* Hidden copy of one unit, only for measuring. */}
+      <div ref={unitRef} className="absolute invisible flex" aria-hidden="true">
+        <Unit />
+      </div>
+      <div
+        className="flex w-max motion-reduce:!animate-none hover:[animation-play-state:paused]"
+        style={{ animation: `ticker ${duration}s linear infinite`, willChange: "transform" }}
       >
-        {/* Render 4 groups to ensure it fills even ultrawide screens */}
-        <TickerGroup />
-        <TickerGroup />
-        <TickerGroup />
-        <TickerGroup />
+        <div className="flex shrink-0">{half}</div>
+        <div className="flex shrink-0" aria-hidden="true">
+          {half}
+        </div>
       </div>
     </div>
   );
