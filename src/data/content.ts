@@ -491,7 +491,7 @@ export const comingSoonContent = {
       launchingSoon: true,
       description: "A complete set of natural puja essentials for your everyday prayers.",
       image: "/images/coming-soon-1-brown.jpg",
-      features: ["Sandalwood", "Kapoor", "Ghee Wicks", "Ganga Water"]
+      features: ["Sandalwood", "Kapoor", "Ghee Wicks", "Ganga Jal"]
     },
     {
       name: "Hawan Samagri",

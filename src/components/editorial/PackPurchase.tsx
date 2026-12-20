@@ -294,7 +294,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
                 href="/shop#coming-soon"
                 className="mt-3.5 flex items-center justify-between gap-4 px-[18px] py-3.5 rounded-[10px] border border-dashed border-[#C6A15B] text-[#4A3A34] text-[14px] leading-normal hover:bg-[#FFFDF8] transition-colors"
               >
-                <span>The Daily Puja Kit is launching soon — sandalwood, kapoor, ghee wicks, Ganga water &amp; more.</span>
+                <span>The Daily Puja Kit is launching soon — sandalwood, kapoor, ghee wicks, Ganga Jal &amp; more.</span>
                 <span className="shrink-0 text-[#7A1F2B] font-semibold">Notify me →</span>
               </Link>
             </>

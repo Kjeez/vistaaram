@@ -546,7 +546,7 @@ export default function ProductDetail({
                 <GiftIcon />
               </div>
               <p className="text-[12px] text-[#5A4F46] leading-[1.4] flex-1">
-                The Daily Puja Kit is launching soon — sandalwood, kapoor, ghee wicks, Ganga water & more.
+                The Daily Puja Kit is launching soon — sandalwood, kapoor, ghee wicks, Ganga Jal & more.
               </p>
               <button className="text-[#751E29] text-[12px] font-semibold shrink-0 hover:underline">
                 Notify Me →
