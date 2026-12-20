@@ -27,7 +27,7 @@ export default function GlobeSection({ id = "globe" }: { id?: string }) {
         <div className="mt-7 pt-7 border-t border-[#E2BE72]/45 max-w-[520px]">
           <p className="font-display italic text-[22px] text-[#E2BE72]">Vistaaram means Expansion.</p>
           <p className="text-[17px] leading-[1.7] text-[#EAD8C8] mt-4 [text-wrap:pretty]">
-            We are already reaching homes across India and beyond.
+            We are already reaching homes across India and beyond through online.
           </p>
           <p className="text-[17px] leading-[1.7] text-[#EAD8C8] mt-3 [text-wrap:pretty]">
             We believe the whole world is coming to our Devbhoomi Uttarakhand for devotion, peace and spiritual
