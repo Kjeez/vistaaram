@@ -49,8 +49,6 @@ export interface ProductPackOption {
   mrp: number;
   savings: number;
   savingsPercent: number;
-  ratePerCup: string;
-  ratePerBox: string;
   tagline: string;
   badge?: string;
   badgeType?: "gold" | "green";
@@ -58,6 +56,7 @@ export interface ProductPackOption {
   freeShipping: boolean;
 }
 
+// Pack of 4 removed and no per-cup prices anywhere (Pankaj, "Our Story - 1" notes).
 export const PACK_OPTIONS: ProductPackOption[] = [
   {
     id: "pack-1",
@@ -69,9 +68,7 @@ export const PACK_OPTIONS: ProductPackOption[] = [
     mrp: 399,
     savings: 120,
     savingsPercent: 30,
-    ratePerCup: "₹23 / cup",
-    ratePerBox: "₹279 / box",
-    tagline: "That's ₹23 per cup — less than a day's agarbatti",
+    tagline: "12 natural cups in one box",
     variantId: VISTAARAM_VARIANTS.BOX_1,
     freeShipping: false,
   },
@@ -85,30 +82,10 @@ export const PACK_OPTIONS: ProductPackOption[] = [
     mrp: 798,
     savings: 296,
     savingsPercent: 37,
-    ratePerCup: "₹20.9 / cup",
-    ratePerBox: "₹251 / box",
-    tagline: "That's ₹21 per cup — ₹251 per box (Save extra 10%)",
+    tagline: "24 cups — our most popular pack",
     badge: "MOST POPULAR",
     badgeType: "gold",
     variantId: VISTAARAM_VARIANTS.BOX_2,
-    freeShipping: true,
-  },
-  {
-    id: "pack-4",
-    name: "Pack of 4",
-    shortTitle: "4 Boxes",
-    boxes: 4,
-    cups: 48,
-    price: 948,
-    mrp: 1596,
-    savings: 648,
-    savingsPercent: 41,
-    ratePerCup: "₹19.7 / cup",
-    ratePerBox: "₹237 / box",
-    tagline: "That's ₹19.7 per cup — ₹237 per box (Save 15% + Free Shipping)",
-    badge: "BEST VALUE",
-    badgeType: "green",
-    variantId: VISTAARAM_VARIANTS.BOX_4,
     freeShipping: true,
   },
 ];

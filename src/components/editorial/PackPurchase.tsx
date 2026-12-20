@@ -12,13 +12,6 @@ import WishlistButton from "@/components/ui/WishlistButton";
 
 const fmt = (n: number) => n.toLocaleString("en-IN");
 
-// Per-cup lines from the design, keyed by pack.
-const PER_LINE: Record<string, string> = {
-  "pack-1": "That's ₹23 per cup — less than a day's agarbatti",
-  "pack-2": "That's ₹20.9 per cup — our most popular pack",
-  "pack-4": "That's ₹19.7 per cup — our lowest price",
-};
-
 const BADGE_BG: Record<string, string> = { gold: "bg-[#7A1F2B]", green: "bg-[#3F6B47]" };
 
 type Variant = "product" | "shop";
@@ -48,7 +41,7 @@ function PackOption({ pack, selected, onSelect }: { pack: ProductPackOption; sel
       </span>
       <span className="text-[14px] sm:text-[16px] font-semibold text-[#2A1B18] leading-tight">{pack.name}</span>
       <span className="text-[11px] sm:text-[12px] text-[#66544D] leading-snug">
-        {pack.cups} cups · {pack.ratePerCup}
+        {pack.cups} cups
       </span>
       <span className="mt-1 text-[16px] sm:text-[17px] font-semibold text-[#2A1B18]">₹{fmt(pack.price)}</span>
       <span className="text-[11px] sm:text-[12px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
@@ -97,7 +90,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
         originalPrice: pack.mrp,
         quantity: qty,
         image: productContent.images[0].src,
-        subtitle: `${pack.cups} Cups · ${pack.shortTitle} · ${pack.ratePerBox}`,
+        subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
       });
     } catch {
       showToast(false, "Couldn't add to cart. Please try again.");
@@ -215,7 +208,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
           )}
 
           {priceRow}
-          <p className="font-display italic text-[16px] text-[#66544D] mt-1.5">{PER_LINE[pack.id] ?? pack.tagline}</p>
+          <p className="font-display italic text-[16px] text-[#66544D] mt-1.5">{pack.tagline}</p>
 
           {isProduct && (
             <div className="grid grid-cols-3 mt-6 border-y border-[#E6D9C2]">
@@ -228,7 +221,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
           )}
 
           <p className="text-[12px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-7">Choose your pack</p>
-          <div role="radiogroup" aria-label="Pack size" className="grid grid-cols-3 gap-2 sm:gap-2.5 mt-4">
+          <div role="radiogroup" aria-label="Pack size" className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-4">
             {PACK_OPTIONS.map((p, i) => (
               <PackOption key={p.id} pack={p} selected={i === packIndex} onSelect={() => setPackIndex(i)} />
             ))}

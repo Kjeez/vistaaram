@@ -13,7 +13,7 @@ import { PACK_OPTIONS } from "@/lib/medusa";
 
 export const metadata: Metadata = {
   title: "Shop Natural Sambrani Hawan Cups | Vistaaram",
-  description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups in packs of 1, 2 or 4 boxes. From ₹${PACK_OPTIONS[0].price}. Free shipping above ₹${storePolicy.freeShippingThreshold}.`,
+  description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups in packs of 1 or 2 boxes. From ₹${PACK_OPTIONS[0].price}. Free shipping above ₹${storePolicy.freeShippingThreshold}.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -35,7 +35,7 @@ export default function ShopPage() {
                 <p lang="hi" className="font-hindi text-[20px] text-[#8A6526] mt-3.5">{HINDI_TAGLINE}</p>
               </div>
               <p className="text-[16px] leading-[1.65] text-[#4A3A34] max-w-[430px] [text-wrap:pretty]">
-                Charcoal-free sambrani cups made from temple flowers, cow dung and sacred herbs. Pick the pack that suits your puja — bigger packs cost less per cup.
+                Charcoal-free sambrani cups made from temple flowers, cow dung and sacred herbs. Pick the pack that suits your puja.
               </p>
             </div>
           </section>

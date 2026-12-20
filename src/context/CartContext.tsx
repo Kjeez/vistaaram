@@ -126,10 +126,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
         const originalPrice = isBox4 ? 1596 : isBox2 ? 798 : 399;
         const defaultSubtitle = isBox4
-          ? "₹237 per box · Pack of 4 (15% off) · 48 Cups"
+          ? "Pack of 4 · 48 Cups"
           : isBox2
-          ? "₹251 per box · Pack of 2 (10% off) · 24 Cups"
-          : "₹23 per cup · 1 Box (12 Cups)";
+          ? "Pack of 2 · 24 Cups"
+          : "1 Box · 12 Cups";
 
         return {
           id: lineItem.id,
@@ -422,7 +422,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       originalPrice: 798,
       quantity: 1,
       image: productContent.images[0].src,
-      subtitle: "₹251 per box · Pack of 2 (10% off) · 24 Cups",
+      subtitle: "Pack of 2 · 24 Cups",
     });
   };
 

@@ -158,6 +158,8 @@ export const storyPage = {
   ],
   inspiration: {
     name: "Late Vyaas Acharya Ashok Sati",
+    // From Pankaj's "Our Story - 1" PDF; TODO(content): swap for a larger original if one exists.
+    image: "/images/story/ashok-sati.jpg",
     paragraphs: [
       "My elder brother dedicated his life to spirituality, devotional traditions and social service from a young age. As a Vyaas and astrologer, he inspired many through his knowledge and devotion.",
       "He founded Ashutosh Sewa Samiti, undertaking several initiatives for the welfare of society.",
@@ -179,6 +181,8 @@ export const homeProducts: {
   badge: string;
   image?: string;
   price?: string;
+  /** Struck-through MRP next to the price. */
+  mrp?: string;
   href?: string;
 }[] = [
   {
@@ -187,16 +191,23 @@ export const homeProducts: {
     badge: "Bestseller",
     image: "/images/product/1.jpg",
     price: `From ₹${PACK_OPTIONS[0].price}`,
+    mrp: `₹${PACK_OPTIONS[0].mrp}`,
     href: PRODUCT_PATH,
   },
+  // Prices and photos from Pankaj's "Our Story - 1" notes. Not in the store yet, so the cards offer "Notify me".
   {
-    name: "Dhuni",
+    name: "Dhuni - Incense Holder",
     description: "Traditional dhuni for your daily puja and hawan, made in Devbhoomi.",
     badge: "Coming soon",
+    image: "/images/product/dhuni.jpg",
+    price: "From ₹300",
+    mrp: "₹375",
   },
   {
-    name: "Cotton Wick",
-    description: "Hand-rolled cotton wicks for your diya and aarti.",
+    name: "Natural Cotton Wick",
+    description: "Natural cotton wicks for your diya and aarti. No black smoke.",
     badge: "Coming soon",
+    image: "/images/product/cotton-wick.jpg",
+    price: "From ₹200",
   },
 ];

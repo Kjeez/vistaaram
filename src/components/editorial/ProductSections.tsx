@@ -222,11 +222,15 @@ export function ComingSoonStrip() {
             Visit the shop →
           </Link>
         </div>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {comingSoonContent.items.map((item) => (
             <Link key={item.name} href="/shop#coming-soon" className="group flex gap-4 items-center text-[#2A1B18]">
               <div className="relative w-24 h-24 shrink-0 rounded-md overflow-hidden bg-[#EFE5D3]">
-                <Image src={item.image} alt="" fill sizes="96px" className="object-cover" />
+                {item.image ? (
+                  <Image src={item.image} alt="" fill sizes="96px" className="object-cover" />
+                ) : (
+                  <Image src="/images/diya.png" alt="" fill sizes="96px" className="object-contain p-5 opacity-80" />
+                )}
               </div>
               <div>
                 <div className="font-display text-[19px] group-hover:text-[#7A1F2B] transition-colors">{item.name}</div>

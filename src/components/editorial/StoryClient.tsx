@@ -84,7 +84,7 @@ export function StoryAddToCart() {
         originalPrice: pack.mrp,
         quantity: 1,
         image: productContent.images[0].src,
-        subtitle: `${pack.cups} Cups · ${pack.shortTitle} · ${pack.ratePerBox}`,
+        subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
       });
       setState("done");
     } catch {

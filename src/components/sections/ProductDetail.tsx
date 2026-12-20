@@ -168,7 +168,7 @@ export default function ProductDetail({
       originalPrice: selectedPack.mrp,
       quantity: qty,
       image: productContent.images[0].src,
-      subtitle: `${selectedPack.cups} Cups · ${selectedPack.shortTitle} · ${selectedPack.ratePerBox}`,
+      subtitle: `${selectedPack.cups} Cups · ${selectedPack.shortTitle}`,
     });
     router.push("/cart");
   };
@@ -359,7 +359,7 @@ export default function ProductDetail({
               </span>
             </div>
 
-            {/* Pack Size Selector (Pack of 1, Pack of 2, Pack of 4) */}
+            {/* Pack Size Selector (Pack of 1, Pack of 2) */}
             <div className="mb-7">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -381,7 +381,7 @@ export default function ProductDetail({
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 {PACK_OPTIONS.map((pack) => {
                   const isSelected = selectedPack.id === pack.id;
                   return (
@@ -451,9 +451,9 @@ export default function ProductDetail({
                           </span>
                         </div>
 
-                        {/* Rate / savings note */}
+                        {/* Cups in the pack (no per-cup or per-box price, per Pankaj) */}
                         <div className="mt-1.5 inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FAF4E8] text-[#78591A] border border-[#EADAB8]/60">
-                          {pack.ratePerBox}
+                          {pack.cups} cups
                         </div>
                       </div>
                     </button>

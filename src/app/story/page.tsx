@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -240,7 +241,15 @@ export default function StoryPage() {
               className={`${containerClass} py-[clamp(80px,10vw,144px)] grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-[clamp(48px,6vw,88px)] items-center`}
             >
               <div className="w-full max-w-[400px] mx-auto">
-                <PhotoPlaceholder label={inspiration.name} className="aspect-[4/5] rounded-t-[200px] rounded-b-md border border-[#D9C49A]" />
+                <div className="relative aspect-[4/5] rounded-t-[200px] rounded-b-md overflow-hidden border border-[#D9C49A] bg-[#E6D9C2]">
+                  <Image
+                    src={inspiration.image}
+                    alt={`${inspiration.name} speaking at a religious gathering`}
+                    fill
+                    sizes="(max-width: 900px) 90vw, 400px"
+                    className="object-cover object-[48%_center]"
+                  />
+                </div>
                 <p className="mt-5 text-center font-display italic text-[#66544D] text-[15px]">In loving memory</p>
               </div>
               <div>

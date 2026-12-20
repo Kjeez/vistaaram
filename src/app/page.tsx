@@ -5,6 +5,7 @@ import PahadiDivider from "@/components/ui/PahadiDivider";
 import ProductCards from "@/components/editorial/ProductCards";
 import GlobeSection from "@/components/editorial/GlobeSection";
 import Process from "@/components/sections/Process";
+import ResponsibilitySection from "@/components/editorial/ResponsibilitySection";
 import Rituals from "@/components/sections/Rituals";
 import { VoicesSection } from "@/components/editorial/ProductSections";
 import StoriesCarousel from "@/components/sections/StoriesCarousel";
@@ -37,6 +38,7 @@ export default function Home() {
         <WhyVistaaram />
         <ProductCards />
         <Process />
+        <ResponsibilitySection />
         <GlobeSection id="story" />
         <Rituals />
         <VoicesSection id="testimonials" />

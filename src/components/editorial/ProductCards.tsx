@@ -51,13 +51,23 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
                 <p className="text-[15px] leading-relaxed text-[#66544D] mt-1.5 flex-1">{p.description}</p>
               </>
             );
+            const price = p.price && (
+              <span className="flex items-baseline gap-2 whitespace-nowrap">
+                <span className="text-[18px] font-semibold text-[#2A1B18]">{p.price}</span>
+                {p.mrp && (
+                  <span className="text-[14px] text-[#8C7E76]">
+                    MRP <s>{p.mrp}</s>
+                  </span>
+                )}
+              </span>
+            );
 
             return p.href ? (
               <Link key={p.name} href={p.href} className="group flex flex-col">
                 {card}
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-[18px] font-semibold text-[#2A1B18]">{p.price}</span>
-                  <span className="h-[46px] px-6 rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  {price}
+                  <span className="h-[46px] px-6 whitespace-nowrap rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
                     View product
                   </span>
                 </div>
@@ -65,6 +75,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
             ) : (
               <article key={p.name} className="flex flex-col">
                 {card}
+                {price && <div className="mt-4">{price}</div>}
                 <a
                   href={`https://wa.me/${businessDetails.whatsappNumber}?text=${encodeURIComponent(comingSoonContent.notifyMessage(p.name))}`}
                   target="_blank"
