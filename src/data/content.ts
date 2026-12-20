@@ -216,11 +216,7 @@ export const productContent: Product = {
   mrp: 400,
   discount: "25% OFF",
   images: [
-    { src: "/images/product/1.jpg", alt: "Sambrani Hawan Cup - Front View" },
-    { src: "/images/product/2.jpg", alt: "Sambrani Hawan Cup - Burning" },
-    { src: "/images/product/3.jpg", alt: "Sambrani Hawan Cup - Ingredients" },
-    { src: "/images/product/4.jpg", alt: "Sambrani Hawan Cup - Packaging" },
-    { src: "/images/product/5.jpg", alt: "Sambrani Hawan Cup - In Use" },
+    { src: "/images/product/sambrani-box-ritual.jpg", alt: "Vistaaram Natural Sambrani Hawan Cup box of 12 cups with a lit hawan cup and puja samagri" },
   ],
   features: [
     "12 cups per pack",
@@ -595,7 +591,7 @@ export const ourStoryContent = {
     { year: "2023 · DEHRADUN", title: "The First Blend", desc: "Our first hawan cups, hand-made in a small Dehradun workshop.", image: "/images/process-1.jpg" },
     { year: "2024 · ACROSS INDIA", title: "100 Homes", desc: "Our first 100 orders shipped across India.", image: "/images/product/4.jpg" },
     { year: "2024 · UTTARAKHAND", title: "The Pandit Network", desc: "500+ pandits began guiding every blend.", image: "/images/pandits.jpg" },
-    { year: "2025 · OUR BRAND", title: "The Final Packaging", desc: "Our box, our promise, ready for every home.", image: "/images/product/1.jpg" },
+    { year: "2025 · OUR BRAND", title: "The Final Packaging", desc: "Our box, our promise, ready for every home.", image: "/images/product/sambrani-box-ritual.jpg" },
     { year: "2026 · A BIGGER VISION", title: "What's Next", desc: "The Daily Puja Kit, coming soon.", image: "/images/coming-soon-1-brown.jpg" },
   ],
   founders: [

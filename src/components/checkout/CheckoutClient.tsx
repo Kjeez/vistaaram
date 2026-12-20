@@ -495,7 +495,7 @@ export default function CheckoutClient() {
               <li key={item.id} className="flex items-center gap-4">
                 <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
                   <Image
-                    src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/1.jpg"}
+                    src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
                     alt={item.title}
                     fill
                     className="object-cover"

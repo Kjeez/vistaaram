@@ -233,7 +233,7 @@ export const homeProducts: {
     name: "Sambrani Hawan Cup",
     description: "Charcoal-free cups of temple flowers, cow dung and sacred herbs. 12 cups per box.",
     badge: "Bestseller",
-    image: "/images/product/1.jpg",
+    image: "/images/product/sambrani-box-ritual.jpg",
     price: `From ₹${PACK_OPTIONS[0].price}`,
     mrp: `₹${PACK_OPTIONS[0].mrp}`,
     href: PRODUCT_PATH,

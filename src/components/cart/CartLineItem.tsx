@@ -25,7 +25,7 @@ export default function CartLineItem({ item }: { item: CartItem }) {
         {/* Thumbnail */}
         <div className="relative w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-white border border-[#E6DED2]">
           <Image 
-            src={item.image?.startsWith("http://localhost") ? item.image.replace(/^http:\/\/localhost(:\d+)?/, "") : (item.image || "/images/product/1.jpg")} 
+            src={item.image?.startsWith("http://localhost") ? item.image.replace(/^http:\/\/localhost(:\d+)?/, "") : (item.image || "/images/product/sambrani-box-ritual.jpg")} 
             alt={item.name} 
             fill 
             className="object-cover" 

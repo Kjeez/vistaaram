@@ -57,7 +57,7 @@ function Wishlist() {
               <Card key={product_id} className="!p-4 flex gap-4 items-center">
                 <Link href={productPath(product!.handle)} className="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
                   <Image
-                    src={product!.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/1.jpg"}
+                    src={product!.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
                     alt={product!.title}
                     fill
                     className="object-cover"

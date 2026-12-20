@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "/",
-    images: [{ url: "/images/product/1.jpg", alt: "Vistaaram Natural Sambrani Hawan Cups" }],
+    images: [{ url: "/images/product/sambrani-box-ritual.jpg", alt: "Vistaaram Natural Sambrani Hawan Cups" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vistaaram — Natural Sambrani Hawan Cup",
     description: "100% natural, charcoal-free Sambrani cups handcrafted in Devbhoomi Uttarakhand.",
-    images: ["/images/product/1.jpg"],
+    images: ["/images/product/sambrani-box-ritual.jpg"],
   },
 };
 
