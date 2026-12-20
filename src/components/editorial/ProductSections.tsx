@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { comingSoonContent, testimonialsContent } from "@/data/content";
-import { howToUseSteps, insideContent, processSteps, ritualCards, socialProof } from "@/data/editorial";
+import { comingSoonContent } from "@/data/content";
+import { googleReviews, howToUseSteps, insideContent, processSteps, ritualCards, socialProof } from "@/data/editorial";
 import { Eyebrow, RuledItem, Title, containerClass, textLinkClass } from "./ui";
 
 const SECTION_PAD = "py-[clamp(72px,9vw,128px)]";
@@ -156,7 +156,7 @@ function GoogleG() {
 export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
   const stats = [
     { value: socialProof.homes, label: "homes worldwide" },
-    { value: socialProof.rating, star: true, label: "rating on Google" },
+    { value: socialProof.rating, star: true, label: `from ${socialProof.googleReviewCount} Google reviews` },
   ];
   return (
     <section id={id} className="bg-[#FAF6EE] scroll-mt-[130px]">
@@ -183,24 +183,27 @@ export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
               className="self-center inline-flex items-center gap-2.5 rounded-full border border-[#D9C49A] bg-white px-5 py-2.5 text-[14px] font-medium text-[#2A1B18] hover:border-[#7A1F2B] transition-colors"
             >
               <GoogleG />
-              See our reviews on Google →
+              Read all reviews on Google →
             </a>
           </div>
         </div>
         <div className="mt-10 md:mt-12 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:-mx-[clamp(20px,5vw,48px)] sm:px-[clamp(20px,5vw,48px)] md:mx-0 md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {testimonialsContent.testimonials.map((t) => (
-            <article key={t.id} className="shrink-0 w-[86%] sm:w-[60%] md:w-auto snap-start grid grid-cols-[110px_minmax(0,1fr)] md:grid-cols-[120px_minmax(0,1fr)] bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] overflow-hidden">
-              <div className="relative min-h-[200px]">
-                <Image src={t.avatar} alt={t.name} fill sizes="120px" className="object-cover" />
-              </div>
-              <div className="p-[22px] flex flex-col gap-3">
-                <span className="text-[#B98A2E] tracking-[2px] text-[13px]" aria-label={`${t.rating} out of 5 stars`}>
-                  {"★".repeat(t.rating)}
+          {googleReviews.map((r) => (
+            <article key={r.name} className="shrink-0 w-[86%] sm:w-[60%] md:w-auto snap-start bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] p-[26px] flex flex-col">
+              <div className="flex items-center justify-between">
+                <span className="text-[#E0A526] tracking-[2px] text-[15px]" aria-label="5 out of 5 stars">
+                  ★★★★★
                 </span>
-                <p className="text-[15px] leading-relaxed text-[#2A1B18] flex-1">{t.quote}</p>
+                <GoogleG />
+              </div>
+              <p className="text-[15px] leading-relaxed text-[#2A1B18] mt-4 flex-1">{r.text}</p>
+              <div className="flex items-center gap-3 mt-6 pt-5 border-t border-[#EFE5D3]">
+                <span className="w-10 h-10 rounded-full bg-[#7A1F2B] text-[#FAF1E4] font-display text-[17px] flex items-center justify-center" aria-hidden="true">
+                  {r.name.charAt(0)}
+                </span>
                 <div>
-                  <div className="font-display text-[17px] text-[#7A1F2B]">{t.name}</div>
-                  <div className="text-[12px] text-[#66544D] mt-0.5">{t.location}</div>
+                  <div className="font-display text-[17px] text-[#7A1F2B] leading-tight">{r.name}</div>
+                  <div className="text-[12px] text-[#66544D] mt-0.5">Google review</div>
                 </div>
               </div>
             </article>

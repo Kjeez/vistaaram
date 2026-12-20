@@ -9,12 +9,47 @@ import { PRODUCT_PATH } from "@/lib/site";
 const { freeShippingThreshold, shippingFee, deliveryTime } = storePolicy;
 
 // Figures from Pankaj's Dec 18 PDF. The "orders shipped" count was dropped (numbers didn't match).
+const GOOGLE_PLACE_ID = "ChIJF7RXTRnXCDkRsc1mdnYxm9Q";
+
 export const socialProof = {
   rating: "5.0",
   homes: "1100+",
-  // TODO(content): replace with the exact Google Maps / Business Profile reviews link when Pankaj sends it.
-  googleReviewsUrl: "https://www.google.com/search?q=Vistaaram+Sambrani+reviews",
+  // Vistaaram's Google Business Profile, from its Place ID. Update the count when new reviews come in.
+  googleReviewCount: 19,
+  googleReviewsUrl: `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE_ID}`,
+  googleWriteReviewUrl: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
 };
+
+/**
+ * Real Google reviews of Vistaaram, copied word for word from its Google Business Profile (Dec 20, 2026).
+ * All are 5 stars. Swap or add more by hand; the section shows them in this order.
+ */
+export const googleReviews: { name: string; text: string }[] = [
+  {
+    name: "Nikshubha Sharma",
+    text: "Must say, the best quality available out there. The quality is so good, I will not be buying from my local shop. The fragrance is not too overwhelming, just the right essence needed in the room. Vistaaram feels very nostalgic, like my mother’s handmade sambrani back in the day. At this price, it is a steal deal. Go for it!",
+  },
+  {
+    name: "Aditya Kapoor",
+    text: "I've genuinely been impressed with Vistaaram. The brand has delivered exactly what it promised and their Natural Sambrani Hawan Cups are truly excellent. They're made with natural ingredients have a pleasant authentic fragrance and create a peaceful calming atmosphere. Definitely worth trying if you're looking for a natural option.",
+  },
+  {
+    name: "Kalash Rawat",
+    text: "Hawan cup from vistaaram is a great product and its fragrance just make me feel like im in a temple and also its eco friendly so its really nice ❤️",
+  },
+  {
+    name: "Anita Dhoundiyal",
+    text: "These sambrani cups are amazing! They light up easily, burn evenly, and fill the whole house with a pure, calming, and traditional scent.",
+  },
+  {
+    name: "Himanshu Baluni",
+    text: "Vistaaram is a wonderful brand that beautifully brings Indian traditions and culture into modern life. The products are thoughtfully presented, and the concept is truly impressive. Great to see such an initiative rooted in Indian heritage. Wishing the entire team lots of success ahead. Highly recommended! ❤️",
+  },
+  {
+    name: "Chandan Gupta",
+    text: "Highly recommended, I ordered hawan cup, packaging is top notch, elegant & product is very refreshing & pure",
+  },
+];
 
 export const productHighlights = ["Charcoal free", "Chemical free", "Temple flowers & cow dung"];
 

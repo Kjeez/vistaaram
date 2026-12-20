@@ -18,6 +18,11 @@ function InstagramIcon() {
 }
 
 // Pankaj's reels, in his order (Dec 18 PDF).
+// Heights (px) of the Instagram embed's own header and footer, cropped off around the video.
+const EMBED_HEADER = 56;
+const EMBED_FOOTER = 300;
+const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
+
 const REEL_IDS = ["Dg-p8n0zfX4", "DecCezzzY7f", "DewfkyrzlXU", "Dbx9wzuTeGB", "DeBNsI5zGgh", "DaxR4-qzdKF"];
 
 export default function StoriesCarousel() {
@@ -101,20 +106,32 @@ export default function StoriesCarousel() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {REEL_IDS.map((id, i) => (
-              <div
-                key={id}
-                className="snap-center shrink-0 w-[280px] md:w-[300px] h-[540px] bg-white rounded-[24px] border border-[#C9A24B]/30 shadow-xl overflow-hidden"
-              >
-                <iframe
-                  src={`https://www.instagram.com/reel/${id}/embed`}
-                  title={`Vistaaram Instagram reel ${i + 1}`}
-                  loading="lazy"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  scrolling="no"
-                  className="w-full h-full border-0"
-                />
-              </div>
+              <figure key={id} className="snap-center shrink-0 w-[260px] md:w-[290px] flex flex-col">
+                {/* Only the video part of Instagram's embed shows: its header and footer are cropped off. */}
+                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#2A1B18] border-[3px] border-[#FFFDF8] shadow-[0_14px_36px_rgba(60,25,20,0.18)] ring-1 ring-[#C9A24B]/40">
+                  <iframe
+                    src={`https://www.instagram.com/reel/${id}/embed`}
+                    title={`Vistaaram Instagram reel ${i + 1}`}
+                    loading="lazy"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    scrolling="no"
+                    className="absolute left-0 w-full border-0"
+                    style={{ top: -EMBED_HEADER, height: `calc(100% + ${EMBED_HEADER + EMBED_FOOTER}px)` }}
+                  />
+                </div>
+                <figcaption className="mt-3 flex items-center justify-between px-1">
+                  <span className="font-display italic text-[15px] text-[#8A6526]">Story {String(i + 1).padStart(2, "0")}</span>
+                  <a
+                    href={`https://www.instagram.com/reel/${id}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13px] font-medium text-[#7A1F2B] border-b border-[#C6A15B] pb-0.5 hover:text-[#561520]"
+                  >
+                    Watch on Instagram ↗
+                  </a>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -122,7 +139,7 @@ export default function StoriesCarousel() {
         {/* Bottom CTA */}
         <div className="animate-in mt-12 relative z-10">
           <a 
-            href="https://instagram.com/vistaaram" 
+            href={INSTAGRAM_URL} 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 bg-[#7A1F2B] hover:bg-[#5A1520] text-white font-bold text-[12px] md:text-[14px] tracking-[0.1em] uppercase py-3.5 px-8 rounded-full transition-colors duration-300 shadow-lg"

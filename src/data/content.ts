@@ -540,7 +540,7 @@ export const footerContent = {
       title: "Contact",
       links: [
         { label: "contact@vistaaram.in", href: "mailto:contact@vistaaram.in" },
-        { label: "Instagram", href: "https://instagram.com/vistaaram" },
+        { label: "Instagram", href: "https://www.instagram.com/vistaaram.in/" },
         { label: "WhatsApp", href: "https://wa.me/917819058084" },
       ],
     },
@@ -602,7 +602,7 @@ export const ourStoryContent = {
       // TODO(owner): add the approved 2-3 line founder bio. Left empty so no placeholder text renders.
       note: "",
       image: "/images/founder.jpg",
-      instagram: "https://instagram.com/vistaaram"
+      instagram: "https://www.instagram.com/vistaaram.in/"
     }
   ],
   values: [
