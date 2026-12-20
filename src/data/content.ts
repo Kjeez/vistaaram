@@ -156,7 +156,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 2,
-    image: "/images/hero-sambrani-ritual.jpg",
+    image: "/images/hero-sambrani-ritual-clean.jpg",
     label: "AUTHENTIC · NATURAL · CHEMICAL FREE",
     headline: "The Fragrance\nof Tradition",
     subheadline:
