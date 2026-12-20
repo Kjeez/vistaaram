@@ -326,7 +326,7 @@ export default function StoryPage() {
                   Free shipping above ₹{storePolicy.freeShippingThreshold} · Dispatch in 24 hours
                 </p>
               </div>
-              <ArchImage src="/images/product/1.jpg" alt="Vistaaram Sambrani Hawan Cup box" dark />
+              <ArchImage src="/images/story-cta-rishikesh.jpg" alt="Vistaaram Sambrani Hawan Cup by the Ganga in Rishikesh" dark maxW="max-w-[560px]" aspect="aspect-square" position="object-[22%_center]" />
             </div>
           </section>
         </main>

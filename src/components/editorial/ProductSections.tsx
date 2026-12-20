@@ -53,12 +53,12 @@ export function InsideSection() {
 }
 
 /** Arched photo with an offset gold outline, used on the product and story pages. */
-export function ArchImage({ src, alt, maxW = "max-w-[400px]", dark = false, priority = false }: { src: string; alt: string; maxW?: string; dark?: boolean; priority?: boolean }) {
+export function ArchImage({ src, alt, maxW = "max-w-[400px]", dark = false, priority = false, aspect = "aspect-[4/5]", position = "" }: { src: string; alt: string; maxW?: string; dark?: boolean; priority?: boolean; aspect?: string; position?: string }) {
   return (
     <div className={`relative w-full ${maxW} justify-self-center mx-auto`}>
       <div className={`absolute -inset-3.5 border rounded-[999px_999px_16px_16px] pointer-events-none ${dark ? "border-[#E2BE72]/60" : "border-[#C6A15B]"}`} />
-      <div className={`relative aspect-[4/5] rounded-[999px_999px_10px_10px] overflow-hidden ${dark ? "bg-[#561520]" : "bg-[#EFE5D3]"}`}>
-        <Image src={src} alt={alt} fill priority={priority} sizes="(max-width: 860px) 90vw, 480px" className="object-cover" />
+      <div className={`relative ${aspect} rounded-[999px_999px_10px_10px] overflow-hidden ${dark ? "bg-[#561520]" : "bg-[#EFE5D3]"}`}>
+        <Image src={src} alt={alt} fill priority={priority} sizes="(max-width: 860px) 90vw, 600px" className={`object-cover ${position}`} />
       </div>
     </div>
   );
