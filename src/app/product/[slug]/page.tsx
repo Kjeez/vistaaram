@@ -9,6 +9,7 @@ import PackPurchase from "@/components/editorial/PackPurchase";
 import FaqList from "@/components/editorial/FaqList";
 import {
   ComingSoonStrip,
+  DetailsSection,
   HowToUseSection,
   InsideSection,
   ProcessSection,
@@ -109,6 +110,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </section>
 
           <ProductSubNav />
+          <DetailsSection />
           <InsideSection />
           <HowToUseSection />
           <RitualsSection />

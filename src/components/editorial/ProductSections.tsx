@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import ReviewSlider from "./ReviewSlider";
 import { comingSoonContent } from "@/data/content";
-import { googleReviews, howToUseSteps, insideContent, processSteps, ritualCards, socialProof } from "@/data/editorial";
+import { googleReviews, howToUseSteps, insideContent, processSteps, sambraniDetails, ritualCards, socialProof } from "@/data/editorial";
 import { Eyebrow, RuledItem, Title, containerClass, textLinkClass } from "./ui";
 
 const SECTION_PAD = "py-[clamp(72px,9vw,128px)]";
 
 const SUB_NAV = [
+  { href: "#details", label: "Details" },
   { href: "#inside", label: "What's inside" },
   { href: "#how", label: "How to use" },
   { href: "#rituals", label: "Rituals" },
@@ -28,6 +29,26 @@ export function ProductSubNav() {
         ))}
       </div>
     </nav>
+  );
+}
+
+/** Ingredients and pack facts, as printed on the back of the box. */
+export function DetailsSection() {
+  return (
+    <section id="details" className="scroll-mt-[130px]">
+      <div className={`${containerClass} py-[clamp(56px,7vw,96px)]`}>
+        <Eyebrow>Details</Eyebrow>
+        <Title size="sm" className="mt-3">Product details</Title>
+        <dl className="mt-6 border-t border-[#E6D9C2]">
+          {sambraniDetails.map((d) => (
+            <div key={d.label} className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-x-6 gap-y-1 py-4 border-b border-[#E6D9C2]">
+              <dt className="text-[14px] font-semibold text-[#7A1F2B] sm:pt-0.5">{d.label}</dt>
+              <dd className="text-[16px] leading-relaxed text-[#2A1B18]">{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 
@@ -223,7 +244,7 @@ export function ComingSoonStrip() {
     <section className="bg-[#FAF6EE] border-t border-[#EFE5D3]">
       <div className={`${containerClass} py-[clamp(64px,8vw,96px)]`}>
         <div className="flex flex-wrap justify-between items-end gap-4">
-          <Title size="sm">Coming soon</Title>
+          <Title size="sm">Launching soon</Title>
           <Link href="/shop" className={textLinkClass}>
             Visit the shop →
           </Link>

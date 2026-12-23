@@ -55,7 +55,7 @@ export default function ShopCatalog() {
             );
           })}
         </div>
-        <span className="text-[13px] text-[#66544D]">{1 + simpleProducts.length} available · {all.length} coming soon</span>
+        <span className="text-[13px] text-[#66544D]">{1 + simpleProducts.length} available · {all.length} launching soon</span>
       </div>
 
       {showSpotlight && (
@@ -112,7 +112,7 @@ export default function ShopCatalog() {
           <div className={`${containerClass} py-[clamp(64px,8vw,104px)]`}>
             <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4">
               <div>
-                <Eyebrow>Coming soon</Eyebrow>
+                <Eyebrow>Launching soon</Eyebrow>
                 <Title size="md" className="mt-3">More sacred offerings</Title>
               </div>
               <p className="text-[16px] leading-relaxed text-[#4A3A34] max-w-[360px]">
@@ -132,7 +132,7 @@ export default function ShopCatalog() {
                       </div>
                     )}
                     <span className="absolute top-3.5 left-3.5 bg-[#FAF6EE]/95 text-[#7A1F2B] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
-                      Coming soon
+                      Launching soon
                     </span>
                   </div>
                   <p className="text-[11px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-5">{item.label}</p>

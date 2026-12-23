@@ -57,7 +57,7 @@ export default function ComingSoon() {
         {/* Header */}
         <div className="animate-in flex flex-col items-center text-center mb-16">
           <h2 className="font-display font-medium text-[#7A1F2B] text-[36px] md:text-[48px] lg:text-[56px] leading-tight">
-            Coming Soon
+            {sectionTitle}
           </h2>
           <p className="mt-4 text-[#625A54] text-[16px] md:text-[18px]">
             {sectionSubtitle}
@@ -114,7 +114,7 @@ export default function ComingSoon() {
                 
                 {/* Badge */}
                 <div className="bg-[#EBD5A9] text-[#7A1F2B] text-[11px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
-                  {item.launchingSoon ? "Launching Soon" : "Coming Soon"}
+                  Launching Soon
                 </div>
 
                 <p className="text-[#625A54] text-[14px] leading-relaxed mb-6">

@@ -1,10 +1,14 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 export interface Reel {
   /** Instagram reel shortcode, used for the "Watch on Instagram" link and the cover fallback. */
   id: string;
   /** Self-hosted MP4 (9:16). When set, tapping the card plays it in the popup. */
   video?: string;
+  /** Small silent version that loops on the card while it is on screen. */
+  preview?: string;
   /** Still frame shown on the card. */
   poster?: string;
 }
@@ -25,6 +29,41 @@ function PlayIcon() {
   );
 }
 
+/** Silent looping preview. Loads and plays only while on screen; stays on the cover for reduced motion. */
+function LoopingPreview({ src, poster }: { src: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // play() rejects when the browser blocks autoplay (e.g. low power mode); the cover stays up.
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      playsInline
+      muted
+      loop
+      preload={poster ? "none" : "metadata"}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+  );
+}
+
 /** A 9:16 reel card. With a video file it opens the popup player; without one it opens the reel on Instagram. */
 export default function ReelCard({ reel, index, onOpen }: { reel: Reel; index: number; onOpen: () => void }) {
   const label = `Vistaaram story ${index + 1}`;
@@ -35,19 +74,14 @@ export default function ReelCard({ reel, index, onOpen }: { reel: Reel; index: n
       <div className="relative aspect-[9/16] rounded-[22px] overflow-hidden bg-[#2A1B18] shadow-[0_14px_36px_rgba(60,25,20,0.2)] ring-1 ring-[#C9A24B]/40">
         {reel.video ? (
           <>
-            <video
-              src={reel.video}
-              poster={reel.poster}
-              playsInline
-              muted
-              preload={reel.poster ? "none" : "metadata"}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover"
+            <LoopingPreview src={reel.preview ?? reel.video} poster={reel.poster} />
+            {/* The whole tile is the button; the silent preview already shows it is a video. */}
+            <button
+              type="button"
+              onClick={onOpen}
+              aria-label={`Play ${label}`}
+              className="absolute inset-0 cursor-pointer rounded-[22px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#C9A24B]"
             />
-            <button type="button" onClick={onOpen} aria-label={`Play ${label}`} className="group absolute inset-0 flex items-end justify-center pb-[36%]">
-              <PlayIcon />
-            </button>
           </>
         ) : (
           // TODO(content): add the reel's MP4 (see REELS in StoriesCarousel) so it plays in the popup.
@@ -77,8 +111,7 @@ export default function ReelCard({ reel, index, onOpen }: { reel: Reel; index: n
           </>
         )}
       </div>
-      <figcaption className="mt-3 flex items-center justify-between px-1">
-        <span className="font-display italic text-[15px] text-[#8A6526]">Story {String(index + 1).padStart(2, "0")}</span>
+      <figcaption className="mt-3 text-center">
         <a
           href={instagramUrl}
           target="_blank"

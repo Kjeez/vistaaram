@@ -65,6 +65,18 @@ export const insideContent = {
   ],
 };
 
+/** Word for word from the back of the Sambrani box. Change only when the packaging changes. */
+export const sambraniDetails = [
+  {
+    label: "Ingredients",
+    value:
+      "Himalayan Badri Cow Dung, Genus Pinus Powder, Temple Marigold Flower Powder, Litsea Glutinosa Powder, Calendula Flower Powder, Australian Sandalwood Hydrosol, Eucalyptus Powder, Benzoin Resin, Natural Camphor, Jatamansi, Himalayan Natural Resins & Gangajal.",
+  },
+  { label: "Net quantity", value: "12 Hawan Cups" },
+  { label: "Origin", value: "India" },
+  { label: "Best before", value: "18 months from date of manufacturing" },
+];
+
 export const howToUseSteps = [
   { title: "Tilt the cup and light it", text: "Use a matchstick on the open rim." },
   { title: "Gently blow out the flame", text: "Set the cup on a heat-safe plate." },
@@ -178,7 +190,7 @@ export const storyPage = {
       ],
       closing: "Rooted in Devbhoomi. Reaching the World.",
       photo: "The Vistaaram stall at an event",
-      image: "/images/story-world-event.jpg",
+      image: "/images/story-world-event-v2.jpg",
     },
   ],
   founders: [

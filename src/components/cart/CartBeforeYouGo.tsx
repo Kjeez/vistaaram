@@ -51,7 +51,7 @@ export default function CartBeforeYouGo() {
                   {item.name}
                 </h3>
                 <span className="bg-[#FAF6EE] border border-[#C9A24B]/40 text-[#78591A] text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                  Coming Soon
+                  Launching Soon
                 </span>
               </div>
               <p className="text-[#5A4F46] text-[13px] leading-relaxed mb-6">

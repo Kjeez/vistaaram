@@ -76,8 +76,6 @@ export interface ComingSoonItem {
   description: string;
   image: string;
   features?: string[];
-  /** Shows "Launching soon" instead of "Coming soon". */
-  launchingSoon?: boolean;
 }
 
 export interface FooterLink {
@@ -218,7 +216,7 @@ export const productContent: Product = {
   images: [
     { src: "/images/product/sambrani-box-ritual.jpg", alt: "Vistaaram Natural Sambrani Hawan Cup box of 12 cups with a lit hawan cup and puja samagri" },
     { src: "/images/product/sambrani-usp.jpg", alt: "Why Vistaaram: temple flowers, Badri cow dung, 12+ natural ingredients, charcoal free, chemical free, made in Uttarakhand" },
-    { src: "/images/product/sambrani-how.jpg", alt: "How to use: tilt the cup and light it, blow out the flame, let it fill your home" },
+    { src: "/images/product/sambrani-how-v2.jpg", alt: "How to use: tilt the cup and light it, blow out the flame, let it fill your home" },
     { src: "/images/product/sambrani-inside.jpg", alt: "What's inside: temple flowers, Badri cow dung, Bhimseni camphor, sacred herbs and resins" },
     { src: "/images/product/sambrani-compare.jpg", alt: "Vistaaram Hawan Cup compared with low-quality hawan cups" },
     { src: "/images/product/sambrani-altar.jpg", alt: "Sambrani Hawan Cup box with a smoking cup and brass diya in a home temple" },
@@ -475,7 +473,7 @@ export const faqContent = {
 /* ────────────── Coming Soon ────────────── */
 
 export const comingSoonContent = {
-  sectionTitle: "Coming Soon",
+  sectionTitle: "Launching Soon",
   sectionSubtitle: "More sacred offerings",
   notifyCta: "Notify me on WhatsApp",
   notifyMessage: (product: string) => `Hi Vistaaram, please notify me when the ${product} launches.`,
@@ -489,7 +487,6 @@ export const comingSoonContent = {
     {
       name: "Daily Puja Kit",
       // TODO(content): Pankaaj wants brown agarbatti in this photo, not black.
-      launchingSoon: true,
       description: "A complete set of natural puja essentials for your everyday prayers.",
       image: "/images/coming-soon-1-brown.jpg",
       features: ["Sandalwood", "Kapoor", "Ghee Wicks", "Ganga Jal"]
@@ -597,7 +594,7 @@ export const ourStoryContent = {
     { year: "2024 · ACROSS INDIA", title: "100 Homes", desc: "Our first 100 orders shipped across India.", image: "/images/product/4.jpg" },
     { year: "2024 · UTTARAKHAND", title: "The Pandit Network", desc: "500+ pandits began guiding every blend.", image: "/images/pandits.jpg" },
     { year: "2025 · OUR BRAND", title: "The Final Packaging", desc: "Our box, our promise, ready for every home.", image: "/images/product/sambrani-box-ritual.jpg" },
-    { year: "2026 · A BIGGER VISION", title: "What's Next", desc: "The Daily Puja Kit, coming soon.", image: "/images/coming-soon-1-brown.jpg" },
+    { year: "2026 · A BIGGER VISION", title: "What's Next", desc: "The Daily Puja Kit, launching soon.", image: "/images/coming-soon-1-brown.jpg" },
   ],
   founders: [
     {

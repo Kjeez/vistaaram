@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import ReelCard, { type Reel } from "./ReelCard";
 import ReelPopup from "./ReelPopup";
+import { Title } from "@/components/editorial/ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,10 +23,11 @@ function InstagramIcon() {
 // Pankaaj's reels, in his order (Dec 18 PDF).
 const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
 
-// MP4 and cover frame for each: public/videos/reels/<id>.mp4 and .jpg.
+// For each: public/videos/reels/<id>.mp4 (popup, with sound), <id>-preview.mp4 (small silent loop on the card) and <id>.jpg.
 const REELS: Reel[] = ["Dg-p8n0zfX4", "DecCezzzY7f", "DewfkyrzlXU", "Dbx9wzuTeGB", "DeBNsI5zGgh", "DaxR4-qzdKF"].map((id) => ({
   id,
   video: `/videos/reels/${id}.mp4`,
+  preview: `/videos/reels/${id}-preview.mp4`,
   poster: `/videos/reels/${id}.jpg`,
 }));
 
@@ -78,9 +80,7 @@ export default function StoriesCarousel() {
             <span className="h-px bg-[#C9A24B]/50 w-full" />
           </div>
           
-          <h2 className="font-display font-semibold text-[#7A1F2B] text-[22px] md:text-[32px] lg:text-[40px] text-center leading-tight">
-            Stories Behind Vistaaram
-          </h2>
+          <Title className="text-center">Stories Behind Vistaaram</Title>
 
           <div className="hidden md:flex flex-1 max-w-[150px] items-center gap-2 flex-row-reverse">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#C9A24B]" />
