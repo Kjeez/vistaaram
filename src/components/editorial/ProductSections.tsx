@@ -68,7 +68,7 @@ export function HowToUseSection() {
   return (
     <section id="how" className="bg-[#FAF6EE] scroll-mt-[130px]">
       <div className={`${containerClass} ${SECTION_PAD} grid grid-cols-1 min-[860px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}>
-        <ArchImage src="/images/product/2.jpg" alt="Hawan cup giving gentle smoke" />
+        <ArchImage src="/images/how-to-use-altar.jpg" alt="Sambrani Hawan Cup smoking on a puja thali beside the Vistaaram box" />
         <div>
           <Eyebrow>How to use</Eyebrow>
           <Title className="mt-3.5">Three steps to a fragrant puja</Title>

@@ -217,6 +217,11 @@ export const productContent: Product = {
   discount: "25% OFF",
   images: [
     { src: "/images/product/sambrani-box-ritual.jpg", alt: "Vistaaram Natural Sambrani Hawan Cup box of 12 cups with a lit hawan cup and puja samagri" },
+    { src: "/images/product/sambrani-usp.jpg", alt: "Why Vistaaram: temple flowers, Badri cow dung, 12+ natural ingredients, charcoal free, chemical free, made in Uttarakhand" },
+    { src: "/images/product/sambrani-how.jpg", alt: "How to use: tilt the cup and light it, blow out the flame, let it fill your home" },
+    { src: "/images/product/sambrani-inside.jpg", alt: "What's inside: temple flowers, Badri cow dung, Bhimseni camphor, sacred herbs and resins" },
+    { src: "/images/product/sambrani-compare.jpg", alt: "Vistaaram Hawan Cup compared with low-quality hawan cups" },
+    { src: "/images/product/sambrani-altar.jpg", alt: "Sambrani Hawan Cup box with a smoking cup and brass diya in a home temple" },
   ],
   features: [
     "12 cups per pack",

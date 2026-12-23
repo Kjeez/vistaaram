@@ -65,7 +65,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
             return p.href ? (
               <Link key={p.name} href={p.href} className="group flex flex-col">
                 {card}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 flex flex-col items-start gap-3">
                   {price}
                   <span className="h-[46px] px-6 whitespace-nowrap rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
                     View product

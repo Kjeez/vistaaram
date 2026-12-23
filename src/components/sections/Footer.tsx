@@ -96,7 +96,7 @@ export default function Footer() {
           {/* Brand Column (Left) */}
           <div className="md:col-span-4 flex flex-col items-center text-center">
             <div className="mb-6">
-              <Image src="/images/new_logo_white.png" alt="Vistaaram" width={252} height={49} className="h-10 w-auto object-contain" />
+              <Image src="/images/logo_tagline_white.png" alt="Vistaaram, a devotional brand from Devbhoomi Uttarakhand" width={678} height={162} className="h-[60px] w-auto object-contain" />
             </div>
             <p className="text-[14px] md:text-[15px] text-[#FAF6EE]/80 leading-relaxed font-body mb-8 max-w-[340px] [text-wrap:balance]">
               <span className="font-display italic text-[#E2BE72] text-[17px]">Vistaaram means Expansion.</span>{" "}

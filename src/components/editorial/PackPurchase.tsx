@@ -111,7 +111,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
           Bestseller
         </span>
       </div>
-      <div className={images.length < 2 ? "hidden" : "grid grid-cols-5 gap-2.5"}>
+      <div className={images.length < 2 ? "hidden" : "grid grid-cols-6 gap-2"}>
         {images.map((im, i) => (
           <button
             key={im.src}

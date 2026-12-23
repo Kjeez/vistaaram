@@ -81,7 +81,7 @@ export default function ShopCatalog() {
                 </div>
                 <h3 className="font-display font-medium text-[24px] text-[#2A1B18] mt-5">{p.name}</h3>
                 <p className="text-[15px] leading-relaxed text-[#66544D] mt-1.5 flex-1">{p.description}</p>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 flex flex-col items-start gap-3">
                   <span className="flex items-baseline gap-2 whitespace-nowrap">
                     <span className="text-[20px] font-semibold text-[#2A1B18]">{p.price}</span>
                     {p.mrp && (

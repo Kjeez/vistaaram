@@ -33,14 +33,14 @@ function SmallLotus() {
 }
 
 // Sequence and captions from Pankaaj's Dec 18 PDF. Images are stand-ins from that PDF;
-// TODO(content): step 6 needs the "Packed in Doon" bulk-packaging photo from Pankaaj.
+// TODO(content): step 6 needs the "Packed in Dehradun" bulk-packaging photo from Pankaaj.
 const processSteps = [
   { step: 1, title: "Devbhoomi Temple\nFlowers Collection", desc: "", image: "/images/process-photo-1.jpg" },
   { step: 2, title: "Naturally Dried\n& Sorted", desc: "", image: "/images/process-photo-2.jpg" },
   { step: 3, title: "Blended with Badri Cow Dung,\nResins & Herbs", desc: "", image: "/images/process-photo-3.jpg" },
   { step: 4, title: "Crafted with Modern\nManufacturing Techniques", desc: "", image: "/images/process-photo-4.jpg" },
   { step: 5, title: "Sun-Dried for Purity\n& Lasting Aroma", desc: "", image: "/images/process-photo-5.jpg" },
-  { step: 6, title: "Packed in\nDoon", desc: "", image: "/images/process-photo-6-wide.jpg" },
+  { step: 6, title: "Packed in\nDehradun", desc: "", image: "/images/process-photo-6-wide.jpg" },
 ];
 
 export default function Process() {

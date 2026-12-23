@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import ReelCard, { type Reel } from "./ReelCard";
+import ReelPopup from "./ReelPopup";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,7 +23,7 @@ function InstagramIcon() {
 const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
 
 // TODO(content): add `video: "/videos/reels/reel-N.mp4"` and `poster` for each once Pankaaj sends the original MP4s;
-// those then play right here in 9:16. Without one, the card falls back to the Instagram embed.
+// those then play in the popup. Without one, the card shows the Instagram cover and links to the reel.
 const REELS: Reel[] = [
   { id: "Dg-p8n0zfX4" },
   { id: "DecCezzzY7f" },
@@ -35,6 +36,9 @@ const REELS: Reel[] = [
 export default function StoriesCarousel() {
   const sectionRef = useRef<HTMLElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
+  // Index into `playable` of the video open in the popup.
+  const [open, setOpen] = useState<number | null>(null);
+  const playable = REELS.filter((r) => r.video);
 
   useGSAP(
     () => {
@@ -113,7 +117,7 @@ export default function StoriesCarousel() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {REELS.map((reel, i) => (
-              <ReelCard key={reel.id} reel={reel} index={i} />
+              <ReelCard key={reel.id} reel={reel} index={i} onOpen={() => setOpen(playable.indexOf(reel))} />
             ))}
           </div>
         </div>
@@ -132,6 +136,15 @@ export default function StoriesCarousel() {
         </div>
 
       </div>
+
+      {open !== null && playable[open] && (
+        <ReelPopup
+          reel={playable[open]}
+          onClose={() => setOpen(null)}
+          onPrev={open > 0 ? () => setOpen(open - 1) : undefined}
+          onNext={open < playable.length - 1 ? () => setOpen(open + 1) : undefined}
+        />
+      )}
     </section>
   );
 }
