@@ -22,16 +22,12 @@ function InstagramIcon() {
 // Pankaaj's reels, in his order (Dec 18 PDF).
 const INSTAGRAM_URL = "https://www.instagram.com/vistaaram.in/";
 
-// TODO(content): add `video: "/videos/reels/reel-N.mp4"` and `poster` for each once Pankaaj sends the original MP4s;
-// those then play in the popup. Without one, the card shows the Instagram cover and links to the reel.
-const REELS: Reel[] = [
-  { id: "Dg-p8n0zfX4" },
-  { id: "DecCezzzY7f" },
-  { id: "DewfkyrzlXU" },
-  { id: "Dbx9wzuTeGB" },
-  { id: "DeBNsI5zGgh" },
-  { id: "DaxR4-qzdKF" },
-];
+// MP4 and cover frame for each: public/videos/reels/<id>.mp4 and .jpg.
+const REELS: Reel[] = ["Dg-p8n0zfX4", "DecCezzzY7f", "DewfkyrzlXU", "Dbx9wzuTeGB", "DeBNsI5zGgh", "DaxR4-qzdKF"].map((id) => ({
+  id,
+  video: `/videos/reels/${id}.mp4`,
+  poster: `/videos/reels/${id}.jpg`,
+}));
 
 export default function StoriesCarousel() {
   const sectionRef = useRef<HTMLElement>(null);

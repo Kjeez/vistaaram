@@ -40,12 +40,12 @@ export default function ReelCard({ reel, index, onOpen }: { reel: Reel; index: n
               poster={reel.poster}
               playsInline
               muted
-              preload="metadata"
+              preload={reel.poster ? "none" : "metadata"}
               tabIndex={-1}
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover"
             />
-            <button type="button" onClick={onOpen} aria-label={`Play ${label}`} className="group absolute inset-0 flex items-center justify-center">
+            <button type="button" onClick={onOpen} aria-label={`Play ${label}`} className="group absolute inset-0 flex items-end justify-center pb-[36%]">
               <PlayIcon />
             </button>
           </>

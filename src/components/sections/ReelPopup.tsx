@@ -43,7 +43,7 @@ export default function ReelPopup({ reel, onClose, onPrev, onNext }: { reel: Ree
       }}
       className="fixed inset-0 m-0 w-screen h-[100dvh] max-w-none max-h-none bg-transparent backdrop:bg-black/80 open:flex items-center justify-center p-4"
     >
-      <div className="relative h-full max-h-[820px] max-w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-black">
+      <div className="relative w-[min(100%,460px,calc((100dvh-2rem)*9/16))] aspect-[9/16] rounded-[20px] overflow-hidden bg-black">
         <video key={reel.id} src={reel.video} poster={reel.poster} controls autoPlay playsInline loop className="w-full h-full object-contain" />
         <button type="button" onClick={onClose} aria-label="Close video" className={`absolute top-3 right-3 ${roundButton}`}>
           <Chevron d="M6 6l12 12M18 6L6 18" />
