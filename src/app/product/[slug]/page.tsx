@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <Navbar />
       <PageTransition>
         <main className="bg-[#FAF6EE] text-[#2A1B18]">
-          <section className="mx-auto max-w-[1200px] px-5 sm:px-[clamp(20px,5vw,48px)] pt-6 pb-[clamp(64px,8vw,104px)]">
+          <section className="site-container pt-6 pb-[clamp(64px,8vw,104px)]">
             <nav aria-label="Breadcrumb" className="text-[13px] text-[#66544D] flex flex-wrap gap-2">
               <Link href="/" className="hover:text-[#7A1F2B]">Home</Link>
               <span>/</span>

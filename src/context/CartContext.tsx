@@ -34,6 +34,14 @@ function knownProduct(variantId?: string | null): Omit<CartItem, "id" | "quantit
   return other && simpleCartFields(other);
 }
 
+/** Photo for an ordered item: the storefront's own, else the one stored in Medusa. */
+export function itemPhoto(item: { variant_id?: string | null; thumbnail?: string | null }) {
+  return (
+    knownProduct(item.variant_id)?.image ??
+    (item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || productContent.images[0].src)
+  );
+}
+
 export function packCartFields(pack: ProductPackOption): Omit<CartItem, "id" | "quantity"> {
   return {
     variantId: pack.variantId,
@@ -79,6 +87,8 @@ interface CartContextType {
   resetCart: () => void;
   count: number;
   isLoading: boolean;
+  /** Why the last change was undone (e.g. out of stock); empty when all is well. */
+  cartError: string;
   /** The slide-in cart (CartDrawer). */
   cartOpen: boolean;
   openCart: () => void;
@@ -110,6 +120,7 @@ const CartContext = createContext<CartContextType>({
   removeCoupon: async () => {},
   resetCart: () => {},
   count: 0,
+  cartError: "",
   cartOpen: false,
   openCart: () => {},
   closeCart: () => {},
@@ -126,6 +137,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [shipping, setShipping] = useState(49);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
+  const [cartError, setCartError] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const openCart = useCallback(() => setCartOpen(true), []);
   const closeCart = useCallback(() => setCartOpen(false), []);
@@ -179,7 +191,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           originalPrice: known?.originalPrice ?? (Number(lineItem.unit_price) || 0),
           quantity: lineItem.quantity || 1,
           image:
-            known?.image ?? lineItem.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") ?? productContent.images[0].src,
+            itemPhoto(lineItem),
           subtitle: known?.subtitle ?? lineItem.subtitle ?? "",
         };
       });
@@ -312,6 +324,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const saveToMedusa = (save: (cartId: string) => Promise<MedusaCart>) => {
     savesWaiting.current++;
     setIsLoading(true);
+    setCartError("");
     const run = saveQueue.current.then(async () => {
       try {
         const activeCartId = await getOrCreateCartId();
@@ -321,6 +334,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         console.warn("Cart change was not saved:", err);
         await reloadCart();
+        setCartError(
+          err instanceof Error && /inventory/i.test(err.message)
+            ? "Sorry, we don't have that many in stock right now."
+            : "Sorry, that change couldn't be saved. Please try again."
+        );
       } finally {
         savesWaiting.current--;
         if (savesWaiting.current === 0) setIsLoading(false);
@@ -500,10 +518,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!cart.promotions?.some((p) => p.code === cleanCode)) {
           return {
             success: false,
-            message:
-              cleanCode === "WELCOME8" && subtotal < 999
-                ? "Add items worth ₹999 to use this coupon."
-                : "This coupon doesn't apply to your cart.",
+            message: "This coupon doesn't apply to your cart. It may need a higher order value.",
           };
         }
         const disc = Number(cart.discount_total) || 0;
@@ -514,21 +529,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return { success: false, message: "Invalid coupon code." };
     } catch (err: unknown) {
-      // Local fallback for WELCOME8 (8% above ₹999) if backend offline
-      if (cleanCode === "WELCOME8") {
-        if (subtotal >= 999) {
-          const disc = Math.round(subtotal * 0.08);
-          setCoupon("WELCOME8");
-          setDiscount(disc);
-          recalcTotals(items, disc);
-          return { success: true, message: "Coupon applied! 8% off." };
-        } else {
-          return {
-            success: false,
-            message: "Add items worth ₹999 to use this coupon.",
-          };
-        }
-      }
       const errorMsg =
         (err instanceof Error && err.message) ||
         "Could not apply coupon. Check minimum order requirements.";
@@ -598,6 +598,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         resetCart,
         count,
         isLoading,
+        cartError,
         cartOpen,
         openCart,
         closeCart,

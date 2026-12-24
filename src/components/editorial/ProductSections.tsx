@@ -156,7 +156,7 @@ export function ProcessSection() {
             </li>
           ))}
         </ol>
-        <Link href="/story#made" className="inline-block mt-9 text-[15px] font-medium text-[#E2BE72] border-b border-[#E2BE72]/60 pb-0.5 hover:text-[#F1D48F]">
+        <Link href="/story" className="inline-block mt-9 text-[15px] font-medium text-[#E2BE72] border-b border-[#E2BE72]/60 pb-0.5 hover:text-[#F1D48F]">
           Read the full story →
         </Link>
       </div>

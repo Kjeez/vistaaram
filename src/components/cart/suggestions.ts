@@ -44,3 +44,8 @@ const SUGGESTIONS: Suggestion[] = [
 export function suggestionsFor(items: CartItem[]) {
   return SUGGESTIONS.filter((s) => !items.some((i) => i.variantId && s.variantIds.includes(i.variantId)));
 }
+
+/** One of the product at this address, ready to add; undefined if it can't be bought yet. */
+export function cartItemFor(href: string) {
+  return SUGGESTIONS.find((s) => s.href === href)?.item;
+}

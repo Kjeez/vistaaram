@@ -1,5 +1,6 @@
 "use client";
 
+import { itemPhoto } from "@/context/CartContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -97,7 +98,7 @@ export default function OrderConfirmation({ orderId }: { orderId: string }) {
             <li key={item.id} className="flex items-center gap-4">
               <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
                 <Image
-                  src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
+                  src={itemPhoto(item)}
                   alt={item.title}
                   fill
                   className="object-cover"

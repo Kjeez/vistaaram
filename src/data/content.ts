@@ -453,7 +453,7 @@ export const faqContent = {
     },
     {
       question: "Do I need an account to order?",
-      answer: "No, you can check out as a guest. With a free account (email or Google sign-in) you can track orders, save addresses, keep a wishlist and check out faster.",
+      answer: "No, you can check out as a guest. With a free account you can track orders, save addresses, keep a wishlist and check out faster.",
     },
     {
       question: "How do I track my order?",
@@ -461,7 +461,7 @@ export const faqContent = {
     },
     {
       question: "I ordered as a guest. Can I see that order in my account?",
-      answer: "Yes. Sign up with the same email you used at checkout and tap “Find my past orders” under My Orders. With Google sign-in it is added instantly; otherwise we email you a link to confirm.",
+      answer: "Yes. Sign up with the same email you used at checkout and tap “Find my past orders” under My Orders. We email you a link to confirm.",
     },
     {
       question: "Do you take bulk orders for temples or events?",
@@ -786,7 +786,7 @@ export const privacyContent: PolicyPageContent = {
     {
       heading: "Payment information",
       body: [
-        "Online payments (UPI, cards, net banking, wallets) are processed securely by Razorpay. Your card, UPI or bank details are entered on Razorpay's secure checkout and are never stored on our servers. We only receive a payment reference and status to confirm your order.",
+        "Online payments (UPI, cards, net banking, wallets) are processed securely by PhonePe. Your card, UPI or bank details are entered on PhonePe's secure checkout and are never stored on our servers. We only receive a payment reference and status to confirm your order.",
       ],
     },
     {
@@ -805,7 +805,7 @@ export const privacyContent: PolicyPageContent = {
         "We do not sell or rent your personal information. We share only what is needed to complete your order with:",
       ],
       bullets: [
-        "Razorpay, our payment gateway, for online payments.",
+        "PhonePe, our payment gateway, for online payments.",
         "Courier and logistics partners, who need your name, address and phone number to deliver.",
         "Our e-commerce and hosting providers, who store order data on our behalf.",
         "Government or law enforcement authorities, when required by law.",
@@ -874,7 +874,7 @@ export const termsContent: PolicyPageContent = {
     {
       heading: "Payment",
       bullets: [
-        "All orders are prepaid. Payments by UPI, cards, net banking and wallets are processed securely by Razorpay.",
+        "All orders are prepaid. Payments by UPI, cards, net banking and wallets are processed securely by PhonePe.",
         "We do not offer Cash on Delivery (COD).",
       ],
     },

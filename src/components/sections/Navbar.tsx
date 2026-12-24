@@ -142,7 +142,7 @@ export default function Navbar() {
       <Ticker />
       <nav
         ref={navRef}
-        className={`sticky top-0 z-50 w-full bg-cream h-[64px] sm:h-[72px] px-4 sm:px-8 lg:px-12 xl:px-[96px] transition-shadow duration-300 ${scrolled ? "shadow-[0_2px_15px_rgba(43,15,20,0.06)]" : ""
+        className={`sticky top-0 z-50 w-full bg-cream h-[64px] sm:h-[72px] site-bar transition-shadow duration-300 ${scrolled ? "shadow-[0_2px_15px_rgba(43,15,20,0.06)]" : ""
           }`}
       >
         <div className="w-full h-full mx-auto flex items-center justify-between">

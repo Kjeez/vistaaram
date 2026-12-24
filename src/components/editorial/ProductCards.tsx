@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { businessDetails, comingSoonContent } from "@/data/content";
 import { homeProducts } from "@/data/editorial";
+import ProductCard from "./ProductCard";
 import { Eyebrow, Title, containerClass, textLinkClass } from "./ui";
 
 /** Homepage "Our Products": one simple card per product; full details live on each product page. */
@@ -21,6 +22,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
           {homeProducts.map((p) => {
+            if (p.href) return <ProductCard key={p.name} product={p} href={p.href} />;
             const card = (
               <>
                 <div className="relative aspect-square rounded-xl overflow-hidden bg-[#EFE5D3]">
@@ -40,9 +42,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
                     </div>
                   )}
                   <span
-                    className={`absolute top-3.5 left-3.5 text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px] ${
-                      p.href ? "bg-[#7A1F2B] text-[#FAF1E4]" : "bg-[#FAF6EE]/95 text-[#7A1F2B]"
-                    }`}
+                    className="absolute top-3.5 left-3.5 text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px] bg-[#FAF6EE]/95 text-[#7A1F2B]"
                   >
                     {p.badge}
                   </span>
@@ -62,17 +62,7 @@ export default function ProductCards({ id = "products" }: { id?: string }) {
               </span>
             );
 
-            return p.href ? (
-              <Link key={p.name} href={p.href} className="group flex flex-col">
-                {card}
-                <div className="mt-4 flex flex-col items-start gap-3">
-                  {price}
-                  <span className="h-[46px] px-6 whitespace-nowrap rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
-                    View product
-                  </span>
-                </div>
-              </Link>
-            ) : (
+            return (
               <article key={p.name} className="flex flex-col">
                 {card}
                 {price && <div className="mt-4">{price}</div>}

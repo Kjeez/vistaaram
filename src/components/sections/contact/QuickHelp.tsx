@@ -55,7 +55,7 @@ export default function QuickHelp() {
       </div>
 
       {/* Cards */}
-      <div className="max-w-[1100px] mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="site-container grid grid-cols-1 md:grid-cols-3 gap-5">
         {cards.map((card) => (
           <div
             key={card.type}

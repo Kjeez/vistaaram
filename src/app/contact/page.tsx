@@ -55,7 +55,7 @@ export default function ContactPage() {
           />
 
           {/* Main 2-col grid: Info (40%) + Form (60%) */}
-          <section className="relative overflow-hidden max-w-[1200px] mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-14">
+          <section className="relative overflow-hidden site-container py-10 md:py-14">
             <Mandala className="absolute -left-48 top-10 w-[480px] h-[480px]" opacity={0.06} />
             <Mandala className="absolute -right-48 bottom-0 w-[480px] h-[480px]" opacity={0.06} />
             <FlowerSpray variant={2} className="hidden xl:block absolute -right-24 top-0 w-[140px] h-[200px]" opacity={0.4} />

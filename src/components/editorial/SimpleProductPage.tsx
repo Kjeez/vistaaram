@@ -43,7 +43,7 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
               <span className="text-[#2A1B18]">{product.name}</span>
             </nav>
 
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
               <SimpleGallery images={product.gallery} badge="New" />
 
               <div className="md:pt-4">

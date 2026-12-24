@@ -123,10 +123,7 @@ export default function WhyVistaaram() {
         className="
           relative
           z-20
-          mx-auto
-          max-w-[1280px]
-          px-6
-          lg:px-10
+          site-container
           pt-4
           md:pt-6
           lg:pt-8
@@ -141,8 +138,7 @@ export default function WhyVistaaram() {
         <div
           className="
             absolute
-            right-6
-            lg:right-10
+            right-[var(--site-gutter)]
             top-[48px]
             lg:top-[56px]
             hidden
@@ -350,9 +346,7 @@ export default function WhyVistaaram() {
         className="
           relative
           z-20
-          max-w-[1180px]
-          mx-auto
-          px-6
+          site-container
           mt-[-18px]
           md:mt-[-25px]
           pb-10

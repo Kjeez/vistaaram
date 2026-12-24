@@ -397,7 +397,8 @@ export default function HeroSlider() {
               w-full
               px-[42px]
               lg:px-[58px]
-              xl:px-[72px]
+              xl:pl-[72px]
+              lg:pr-[100px]
               pt-[10px]
               pb-[115px]
             "

@@ -13,7 +13,7 @@ export default function CheckoutPage() {
     <>
       <Navbar />
       <main className="bg-[#FAF6EE] min-h-screen py-10 md:py-16">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="site-container">
           <CheckoutClient />
         </div>
       </main>

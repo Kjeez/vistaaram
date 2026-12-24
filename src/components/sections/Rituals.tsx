@@ -132,7 +132,7 @@ export default function Rituals() {
   return (
     <section id="rituals" ref={sectionRef} className="relative w-full pt-10 md:pt-12 pb-20 md:pb-24 bg-[#FAF6EE] overflow-hidden">
       
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-8">
+      <div className="relative z-10 site-container">
         
         {/* Header */}
         <div className="ritual-header flex flex-col items-center text-center mb-16">

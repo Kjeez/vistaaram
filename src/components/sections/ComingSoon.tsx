@@ -52,7 +52,7 @@ export default function ComingSoon() {
   return (
     <section id="coming-soon" ref={sectionRef} className="relative w-full pt-6 pb-20 md:pt-8 md:pb-24 bg-[#FAF6EE] overflow-hidden">
       
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-8">
+      <div className="relative z-10 site-container">
         
         {/* Header */}
         <div className="animate-in flex flex-col items-center text-center mb-16">
@@ -65,7 +65,7 @@ export default function ComingSoon() {
         </div>
 
         {/* Cards */}
-        <div className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 max-w-[1320px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-auto md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-auto md:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item, i) => (
             <div
               key={i}

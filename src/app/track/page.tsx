@@ -25,7 +25,7 @@ export default function TrackPage() {
         <main className="bg-[#FAF6EE]">
           <PolicyHeader eyebrow={trackContent.eyebrow} headline={trackContent.headline} subline={trackContent.subline} />
 
-          <section className="relative overflow-hidden max-w-[1060px] mx-auto px-4 md:px-8 pt-4 pb-16 md:pb-20">
+          <section className="relative overflow-hidden site-container pt-4 pb-16 md:pb-20">
             <Mandala className="absolute -left-56 top-0 w-[480px] h-[480px]" opacity={0.06} />
             <Mandala className="absolute -right-56 bottom-0 w-[480px] h-[480px]" opacity={0.06} />
             <div className="relative flex flex-col lg:flex-row gap-8 items-start">

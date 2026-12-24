@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/context/CartContext";
+import { itemPhoto, useCart } from "@/context/CartContext";
 import { trackItems } from "@/lib/analytics";
 import { useCustomer } from "@/context/CustomerContext";
 import { INDIA_REGION_ID } from "@/lib/medusa";
@@ -500,7 +500,7 @@ export default function CheckoutClient() {
               <li key={item.id} className="flex items-center gap-4">
                 <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
                   <Image
-                    src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
+                    src={itemPhoto(item)}
                     alt={item.title}
                     fill
                     className="object-cover"

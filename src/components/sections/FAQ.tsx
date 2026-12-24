@@ -124,7 +124,7 @@ export default function FAQ() {
           />
         </div>
 
-        <div className="relative z-10 max-w-[860px] mx-auto px-5 md:px-10">
+        <div className="relative z-10 max-w-[1180px] mx-auto px-5 md:px-10">
 
           {/* Header */}
           <div className="faq-animate flex flex-col items-center text-center mb-8 md:mb-14">
@@ -152,7 +152,9 @@ export default function FAQ() {
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => toggleFAQ(index)}
+                    aria-expanded={isOpen}
                     className="w-full flex items-center justify-between px-5 py-5 md:px-9 md:py-8 text-left group"
                   >
                     {/* Number + Question */}

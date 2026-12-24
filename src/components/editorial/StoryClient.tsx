@@ -33,7 +33,7 @@ export function MadeCarousel({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-[clamp(20px,5vw,48px)] flex flex-wrap justify-between items-end gap-7">
+      <div className="site-container flex flex-wrap justify-between items-end gap-7">
         {children}
         <div className="flex gap-2.5">
           <button type="button" onClick={() => scroll(-1)} aria-label="Previous step" className={arrowClass}>

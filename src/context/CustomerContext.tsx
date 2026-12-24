@@ -22,7 +22,6 @@ interface CustomerContextType {
   refresh: () => Promise<Customer | null>;
   login: (email: string, password: string) => Promise<void>;
   register: (input: { email: string; password: string; firstName: string; lastName: string; phone?: string }) => Promise<void>;
-  startGoogleLogin: () => Promise<void>;
   completeGoogleLogin: (query: Record<string, string>) => Promise<{ claimed: number; emailed: number }>;
   logout: () => Promise<void>;
   wishlist: Set<string>;
@@ -111,19 +110,6 @@ export function CustomerProvider({ children }: { children: ReactNode }) {
     [afterLogin]
   );
 
-  const startGoogleLogin = useCallback(async () => {
-    // Return to whichever address the shopper is on (Vercel URL, store domain, localhost).
-    // Each one must be listed under "Authorized redirect URIs" on the Google OAuth client.
-    const result = await medusa.auth.login("customer", "google", {
-      callback_url: `${window.location.origin}/auth/google/callback`,
-    });
-    if (typeof result === "object" && "location" in result && result.location) {
-      window.location.href = result.location;
-      return;
-    }
-    throw new Error("Google sign-in is unavailable right now.");
-  }, []);
-
   const completeGoogleLogin = useCallback(
     async (query: Record<string, string>) => {
       const token = await medusa.auth.callback("customer", "google", query);
@@ -190,7 +176,6 @@ export function CustomerProvider({ children }: { children: ReactNode }) {
         refresh,
         login,
         register,
-        startGoogleLogin,
         completeGoogleLogin,
         logout,
         wishlist,

@@ -10,7 +10,6 @@ import { trackItems } from "@/lib/analytics";
 import { suggestionsFor, type Suggestion } from "./suggestions";
 
 const MAX_QUANTITY = 20;
-const COUPON = { code: "WELCOME8", label: "8% off", from: 999 };
 
 /** ₹1,200, or ₹1,048.80 when a coupon leaves paise. */
 const inr = (n: number) =>
@@ -18,7 +17,7 @@ const inr = (n: number) =>
 
 /** Slide-in cart. Opens after "Add to cart" and from the header icon; /cart stays as the full page. */
 export default function CartDrawer() {
-  const { items, count, cartOpen, closeCart } = useCart();
+  const { items, count, cartError, cartOpen, closeCart } = useCart();
   const pathname = usePathname();
   const ref = useRef<HTMLDialogElement>(null);
   const onCartPages = pathname === "/cart" || pathname.startsWith("/checkout");
@@ -81,6 +80,9 @@ export default function CartDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-5 flex flex-col gap-4 [&>*]:shrink-0">
+          {cartError && (
+            <p role="alert" className="rounded-xl bg-[#FBEDEA] px-4 py-3 text-[14px] text-[#9B2C2C]">{cartError}</p>
+          )}
           {items.length === 0 ? (
             <div className="text-center py-10">
               <p className="font-display text-[#7A1F2B] text-[22px] mb-2">Your cart is empty</p>
@@ -95,7 +97,7 @@ export default function CartDrawer() {
             </div>
           ) : (
             <>
-              <Offers />
+              <FreeShipping />
               <ul className="flex flex-col gap-3">
                 {items.map((item) => (
                   <DrawerItem key={item.variantId ?? item.id} item={item} />
@@ -113,52 +115,21 @@ export default function CartDrawer() {
   );
 }
 
-/** Progress towards the offers the shop really has: free shipping, then the coupon. */
-function Offers() {
+/** Progress towards free shipping. */
+function FreeShipping() {
   const { subtotal, shipping } = useCart();
-  const freeFrom = storePolicy.freeShippingThreshold;
-  const freeShipping = subtotal > 0 && shipping === 0;
-  const steps = [
-    { at: freeFrom, label: "Free shipping", done: freeShipping, icon: <path d="M2 6h11v10H2zM13 9h4l3 3v4h-7zM6 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" /> },
-    { at: COUPON.from, label: COUPON.label, done: subtotal >= COUPON.from, icon: <path d="M6 18L18 6M8 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16 17.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" /> },
-  ];
-  // The steps sit at half and full width, so fill each half on its own scale.
-  const toFree = freeShipping ? 1 : Math.min(1, subtotal / freeFrom);
-  const toCoupon = Math.min(1, Math.max(0, (subtotal - freeFrom) / (COUPON.from - freeFrom)));
-  const percent = toFree * 50 + (toFree === 1 ? toCoupon * 50 : 0);
-
+  const from = storePolicy.freeShippingThreshold;
+  const free = shipping === 0;
   return (
     <div>
-      <p className="text-center text-[15px] font-semibold">
-        {!freeShipping ? (
-          <>Add {inr(freeFrom - subtotal)} more for free shipping</>
-        ) : subtotal < COUPON.from ? (
-          <>Free shipping unlocked. Add {inr(COUPON.from - subtotal)} more for {COUPON.label}</>
-        ) : (
-          <>Free shipping and {COUPON.label} unlocked</>
-        )}
+      <p className={`text-center text-[15px] font-semibold ${free ? "text-[#23613B]" : ""}`}>
+        {free ? "✓ Your order ships free" : `Add ${inr(from - subtotal)} more for free shipping`}
       </p>
-      <div className="relative mt-4 pr-10 sm:pr-12">
-        <div className="absolute left-0 right-10 sm:right-12 top-[41px] h-[6px] rounded-full bg-[#EADFCB]">
-          <div className="h-full rounded-full bg-[#C9A24B] transition-[width] duration-300" style={{ width: `${percent}%` }} />
-        </div>
-        <ol className="relative h-[86px]">
-          {steps.map((s, i) => (
-            <li key={s.at} className="absolute top-0 -translate-x-1/2 w-[90px] text-center" style={{ left: i === 0 ? "50%" : "100%" }}>
-              <span className="block text-[12px] font-semibold">{inr(s.at)}</span>
-              <span
-                className={`mx-auto mt-[7px] flex w-9 h-9 items-center justify-center rounded-full border ${
-                  s.done ? "bg-[#2F7A4B] border-[#2F7A4B] text-white" : "bg-[#FFFDF8] border-[#C9A24B] text-[#78591A]"
-                }`}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {s.done ? <path d="M5 12l5 5L20 7" /> : s.icon}
-                </svg>
-              </span>
-              <span className="block mt-1.5 text-[12px] text-[#4A3A34]">{s.label}</span>
-            </li>
-          ))}
-        </ol>
+      <div className="mt-3 h-[6px] rounded-full bg-[#EADFCB] overflow-hidden">
+        <div
+          className={`h-full rounded-full transition-[width] duration-300 ${free ? "bg-[#2F7A4B]" : "bg-[#C9A24B]"}`}
+          style={{ width: `${free ? 100 : Math.min(100, (subtotal / from) * 100)}%` }}
+        />
       </div>
     </div>
   );
@@ -232,10 +203,10 @@ function Coupon() {
     );
   }
 
-  const apply = async (value: string) => {
-    if (busy || !value.trim()) return;
+  const apply = async () => {
+    if (busy || !code.trim()) return;
     setBusy(true);
-    const res = await applyCoupon(value);
+    const res = await applyCoupon(code);
     setRefused(res.success ? null : { text: res.message, subtotal });
     if (res.success) setCode("");
     setBusy(false);
@@ -246,7 +217,7 @@ function Coupon() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          apply(code);
+          apply();
         }}
         className="flex items-center rounded-2xl border border-[#D9C49A] h-[54px] pl-4 pr-2 focus-within:border-[#7A1F2B]"
       >
@@ -266,19 +237,13 @@ function Coupon() {
           {busy ? "Applying…" : "Apply"}
         </button>
       </form>
-      {error ? (
-        <p role="alert" className="mt-1.5 px-1 text-[13px] text-[#9B2C2C]">{error}</p>
-      ) : (
-        <button type="button" onClick={() => apply(COUPON.code)} disabled={busy} className="mt-1.5 px-1 text-left text-[13px] text-[#66544D] hover:text-[#7A1F2B]">
-          Use <strong className="text-[#7A1F2B] underline underline-offset-2">{COUPON.code}</strong> for {COUPON.label} from {inr(COUPON.from)}
-        </button>
-      )}
+      {error && <p role="alert" className="mt-1.5 px-1 text-[13px] text-[#9B2C2C]">{error}</p>}
     </div>
   );
 }
 
 function Suggestions() {
-  const { items, addItem } = useCart();
+  const { items, addItem, closeCart } = useCart();
   const [adding, setAdding] = useState<string | null>(null);
   const suggestions = suggestionsFor(items);
   if (suggestions.length === 0) return null;
@@ -291,33 +256,31 @@ function Suggestions() {
   };
 
   return (
-    <section aria-labelledby="drawer-also-like" className="rounded-2xl border border-[#E6D9C2] pt-4 pb-4 overflow-hidden">
-      <h3 id="drawer-also-like" className="mx-4 inline-block border-b-2 border-[#7A1F2B] pb-1.5 text-[15px] font-semibold text-[#7A1F2B]">
+    <section aria-labelledby="drawer-also-like" className="rounded-2xl border border-[#E6D9C2] px-4 pt-4 pb-1">
+      <h3 id="drawer-also-like" className="inline-block border-b-2 border-[#7A1F2B] pb-1.5 text-[15px] font-semibold text-[#7A1F2B]">
         You might also like
       </h3>
-      <ul className="mt-4 px-4 flex gap-3 overflow-x-auto snap-x scroll-px-4 [scrollbar-width:thin]">
+      <ul className="mt-1 divide-y divide-[#EFE5D3]">
         {suggestions.map((s) => (
-          <li key={s.item.id} className={`snap-start shrink-0 flex flex-col gap-3 ${suggestions.length > 1 ? "w-[78%]" : "w-full"}`}>
-            <div className="flex gap-3">
-              <Link href={s.href} aria-label={s.title} className="relative w-[76px] h-[76px] shrink-0 rounded-xl overflow-hidden bg-[#F6EEDD]">
-                <Image src={s.item.image} alt="" fill sizes="76px" className="object-cover" />
-              </Link>
-              <div className="min-w-0">
-                <Link href={s.href} className="text-[14px] leading-snug line-clamp-2 hover:underline">{s.title}</Link>
-                <p className="mt-1 text-[15px] font-semibold">
-                  {inr(s.item.price)}{" "}
-                  {s.item.originalPrice > s.item.price && (
-                    <s className="text-[13px] font-normal text-[#66544D]">{inr(s.item.originalPrice)}</s>
-                  )}
-                </p>
-              </div>
+          <li key={s.item.id} className="flex items-center gap-3 py-3">
+            <Link href={s.href} onClick={closeCart} aria-label={s.title} className="relative w-[68px] h-[68px] shrink-0 rounded-xl overflow-hidden bg-[#F6EEDD]">
+              <Image src={s.item.image} alt="" fill sizes="68px" className="object-cover" />
+            </Link>
+            <div className="flex-1 min-w-0">
+              <Link href={s.href} onClick={closeCart} className="text-[14px] leading-snug line-clamp-2 hover:underline">{s.title}</Link>
+              <p className="mt-1 text-[15px] font-semibold">
+                {inr(s.item.price)}{" "}
+                {s.item.originalPrice > s.item.price && (
+                  <s className="text-[13px] font-normal text-[#66544D]">{inr(s.item.originalPrice)}</s>
+                )}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => add(s)}
               disabled={adding !== null}
               aria-label={`Add ${s.title} to cart`}
-              className="h-11 rounded-xl border-[1.5px] border-[#7A1F2B] text-[#7A1F2B] text-[14px] font-semibold hover:bg-[#F6EEDD] disabled:opacity-60"
+              className="h-11 w-[84px] shrink-0 rounded-xl border-[1.5px] border-[#7A1F2B] text-[#7A1F2B] text-[14px] font-semibold hover:bg-[#F6EEDD] disabled:opacity-60"
             >
               {adding === s.item.id ? "Adding…" : "+ Add"}
             </button>

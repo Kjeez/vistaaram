@@ -43,8 +43,8 @@ export function Title({
 export const textLinkClass =
   "inline-block text-[15px] font-medium text-[#7A1F2B] border-b border-[#C6A15B] pb-0.5 hover:text-[#561520] transition-colors";
 
-/** Standard page container: 1200px wide with fluid side padding. */
-export const containerClass = "mx-auto max-w-[1200px] px-5 sm:px-[clamp(20px,5vw,48px)]";
+/** Standard page container (see .site-container in globals.css); lines up with the header. */
+export const containerClass = "site-container";
 
 /** Numbered item with a gold top rule (ingredients, promises, process steps). */
 export function RuledItem({ n, title, text, dark = false, titleClass = "text-[24px]" }: { n: string; title: string; text: string; dark?: boolean; titleClass?: string }) {

@@ -168,7 +168,7 @@ export function GoldLineIcon({ name, className = "w-7 h-7" }: { name: TrustIcon;
 export function TrustBand({ items }: { items: { icon: TrustIcon; title: string; text: string }[] }) {
   return (
     <MaroonBand>
-      <div className="mx-auto max-w-[1200px] px-5 py-12 md:py-14">
+      <div className="site-container py-12 md:py-14">
         <OrnamentDivider light className="mb-10" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6">
           {items.map((item) => (

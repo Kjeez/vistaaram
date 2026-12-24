@@ -81,6 +81,16 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
     toastTimer.current = setTimeout(() => setToast(null), 3200);
   };
 
+  // The fixed phone bar repeats the main button, so it only shows while that one is off screen.
+  const buyButton = useRef<HTMLButtonElement>(null);
+  const [buyButtonVisible, setBuyButtonVisible] = useState(false);
+  useEffect(() => {
+    if (!buyButton.current) return;
+    const observer = new IntersectionObserver(([entry]) => setBuyButtonVisible(entry.isIntersecting));
+    observer.observe(buyButton.current);
+    return () => observer.disconnect();
+  }, []);
+
   const addToCart = async () => {
     if (adding) return;
     setAdding(true);
@@ -168,7 +178,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
 
   return (
     <>
-      <div className="grid grid-cols-1 min-[860px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
+      <div className="grid grid-cols-1 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
         {/* Photos stay in view while the buying details scroll past (wide screens). */}
         <div className="min-[860px]:sticky min-[860px]:top-[150px]">{gallery}</div>
 
@@ -216,9 +226,9 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
           <p className="font-display italic text-[16px] text-[#66544D] mt-1.5">{pack.tagline}</p>
 
           {isProduct && (
-            <div className="grid grid-cols-3 mt-6 border-y border-[#E6D9C2]">
+            <div className="grid grid-cols-3 mt-4 sm:mt-6 border-y border-[#E6D9C2]">
               {productHighlights.map((h, i) => (
-                <div key={h} className={`px-2 py-4 text-center text-[13px] sm:text-[14px] font-medium text-[#2A1B18] ${i === 1 ? "border-x border-[#E6D9C2]" : ""}`}>
+                <div key={h} className={`px-1.5 sm:px-2 py-2.5 sm:py-4 flex items-center justify-center text-center text-[12px] sm:text-[14px] leading-tight font-medium text-[#2A1B18] ${i === 1 ? "border-x border-[#E6D9C2]" : ""}`}>
                   {h}
                 </div>
               ))}
@@ -243,12 +253,13 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
               </button>
             </div>
             <button
+              ref={buyButton}
               type="button"
               onClick={addToCart}
               disabled={adding}
-              className="flex-1 min-w-0 h-[56px] rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] sm:text-[14px] font-semibold tracking-[0.12em] uppercase hover:bg-[#561520] transition-colors disabled:opacity-70"
+              className="flex-1 min-w-0 h-[56px] rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[14px] max-[359px]:text-[12px] whitespace-nowrap font-semibold tracking-[0.06em] max-[359px]:tracking-normal sm:tracking-[0.12em] uppercase hover:bg-[#561520] transition-colors disabled:opacity-70"
             >
-              {adding ? "Adding…" : `Add to cart — ₹${fmt(total)}`}
+              {adding ? "Adding…" : <>Add to cart<span className="hidden sm:inline"> — ₹{fmt(total)}</span></>}
             </button>
             {isProduct && <WishlistButton className="!h-[56px] !w-[56px] !border-[#D9C49A] !bg-transparent" />}
           </div>
@@ -335,7 +346,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
         </div>
       )}
 
-      {mobileBar && (
+      {mobileBar && !buyButtonVisible && (
         <>
           <div className="min-[860px]:hidden fixed inset-x-0 bottom-0 z-40 bg-[#FFFDF8] border-t border-[#E6D9C2] px-4 py-3 flex items-center gap-3.5 shadow-[0_-8px_24px_rgba(42,27,24,0.08)]">
             <div className="flex flex-col">

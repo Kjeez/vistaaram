@@ -1,5 +1,6 @@
 "use client";
 
+import { itemPhoto } from "@/context/CartContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -216,7 +217,7 @@ function OrderDetail({ orderId }: { orderId: string }) {
           {order.items?.map((item) => (
             <li key={item.id} className="flex items-center gap-4">
               <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
-                <Image src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"} alt={item.title} fill className="object-cover" />
+                <Image src={itemPhoto(item)} alt={item.title} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[14px] text-[#4A423C] font-medium">{item.product_title || item.title}</p>

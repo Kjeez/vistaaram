@@ -73,7 +73,7 @@ export default function PolicyPage({ content, currentHref }: { content: PolicyPa
             lastUpdated={content.lastUpdated}
           />
 
-          <section className="max-w-[860px] mx-auto px-4 md:px-8 pb-16 md:pb-20">
+          <section className="max-w-[1100px] mx-auto px-4 md:px-8 pb-16 md:pb-20">
             {/* Related policies */}
             <nav aria-label="Store policies" className="flex flex-wrap justify-center gap-2 mb-10">
               {policyLinks.map((link) => {

@@ -3,8 +3,6 @@ import { medusa } from "@/lib/medusa";
 export type Customer = Awaited<ReturnType<typeof medusa.store.customer.retrieve>>["customer"];
 export type CustomerAddress = NonNullable<Customer["addresses"]>[number];
 
-export const GOOGLE_LOGIN_ENABLED = process.env.NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED === "true";
-
 export const CUSTOMER_FIELDS = "id,email,first_name,last_name,phone,has_account,metadata,*addresses";
 
 /** Reads a JWT payload without verifying it (the server does that); used to check actor_id. */

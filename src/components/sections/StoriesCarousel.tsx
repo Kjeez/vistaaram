@@ -71,7 +71,7 @@ export default function StoriesCarousel() {
   return (
     <section id="stories" ref={sectionRef} className="relative w-full pt-16 pb-6 md:pt-24 md:pb-8 bg-[#FAF6EE] overflow-hidden">
       
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-8 flex flex-col items-center">
+      <div className="relative z-10 site-container flex flex-col items-center">
         
         {/* Header */}
         <div className="animate-in flex flex-row items-center justify-center w-full gap-4 md:gap-8 mb-12">
@@ -89,7 +89,7 @@ export default function StoriesCarousel() {
         </div>
 
         {/* Carousel Area */}
-        <div className="animate-in relative w-full max-w-[1300px]">
+        <div className="animate-in relative w-full">
           
           {/* Nav Buttons */}
           <button 

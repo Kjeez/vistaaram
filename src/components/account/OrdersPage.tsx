@@ -1,5 +1,6 @@
 "use client";
 
+import { itemPhoto } from "@/context/CartContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -111,7 +112,7 @@ function Orders({ linked }: { linked: boolean }) {
                   {order.items?.slice(0, 3).map((item) => (
                     <div key={item.id} className="relative w-12 h-12 rounded-lg overflow-hidden bg-white border-2 border-[#FAF6EE]">
                       <Image
-                        src={item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
+                        src={itemPhoto(item)}
                         alt={item.title}
                         fill
                         className="object-cover"

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { businessDetails, comingSoonContent } from "@/data/content";
 import { homeProducts, simpleProducts } from "@/data/editorial";
 import PackPurchase from "./PackPurchase";
+import ProductCard from "./ProductCard";
 import { Eyebrow, Title, containerClass } from "./ui";
 
 const FILTERS = [
@@ -64,37 +64,7 @@ export default function ShopCatalog() {
           <Title id="all-products-title" size="md" className="mt-3">Our products</Title>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
             {homeProducts.map((p) => (
-              <Link key={p.name} href={p.href ?? "/shop"} className="group flex flex-col">
-                <div className="relative aspect-square rounded-xl overflow-hidden bg-[#EFE5D3]">
-                  {p.image && (
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className={`${p.fullImage ? "object-contain" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.03]`}
-                    />
-                  )}
-                  <span className="absolute top-3.5 left-3.5 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-[11px] py-1.5 rounded-[13px]">
-                    {p.badge}
-                  </span>
-                </div>
-                <h3 className="font-display font-medium text-[24px] text-[#2A1B18] mt-5">{p.name}</h3>
-                <p className="text-[15px] leading-relaxed text-[#66544D] mt-1.5 flex-1">{p.description}</p>
-                <div className="mt-4 flex flex-col items-start gap-3">
-                  <span className="flex items-baseline gap-2 whitespace-nowrap">
-                    <span className="text-[20px] font-semibold text-[#2A1B18]">{p.price}</span>
-                    {p.mrp && (
-                      <span className="text-[14px] text-[#8C7E76]">
-                        MRP <s>{p.mrp}</s>
-                      </span>
-                    )}
-                  </span>
-                  <span className="h-[46px] px-6 whitespace-nowrap rounded-full bg-[#7A1F2B] text-[#FAF1E4] text-[13px] font-semibold tracking-[0.1em] uppercase flex items-center group-hover:bg-[#561520] transition-colors">
-                    View product
-                  </span>
-                </div>
-              </Link>
+              <ProductCard key={p.name} product={p} href={p.href ?? "/shop"} />
             ))}
           </div>
         </section>

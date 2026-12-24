@@ -152,7 +152,7 @@ export default function Process() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-8">
+      <div className="relative z-10 site-container">
         
         {/* Header */}
         <div className="process-header flex flex-col items-center text-center mb-10 md:mb-20 pt-4">

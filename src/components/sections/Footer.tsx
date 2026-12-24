@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="h-px bg-[#C9A24B]/40 flex-1 max-w-[400px]"></div>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16 pb-8">
+      <div className="relative z-10 site-container pb-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           
           {/* Brand Column (Left) */}

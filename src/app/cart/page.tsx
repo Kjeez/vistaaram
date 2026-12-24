@@ -14,7 +14,7 @@ import { trackItems } from "@/lib/analytics";
 import { storePolicy } from "@/data/content";
 
 export default function CartPage() {
-  const { items, subtotal, count, shipping } = useCart();
+  const { items, subtotal, count, shipping, cartError } = useCart();
   // The cart lives in localStorage, so render only on the client to avoid a hydration mismatch.
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -43,7 +43,7 @@ export default function CartPage() {
       <Navbar />
       <PageTransition>
         <main className="bg-[#FAF6EE] min-h-screen py-10 md:py-16">
-        <div className="mx-auto max-w-[1200px] px-6">
+        <div className="site-container">
           
           {/* HEADER */}
           <div className="flex flex-col items-center text-center mb-3">
@@ -59,6 +59,9 @@ export default function CartPage() {
             <PahadiDivider className="py-1 bg-transparent" />
           </div>
 
+          {cartError && (
+            <p role="alert" className="max-w-[860px] mx-auto mb-6 rounded-xl bg-[#FBEDEA] px-4 py-3 text-center text-[14px] text-[#9B2C2C]">{cartError}</p>
+          )}
           {items.length === 0 ? (
             <CartEmptyState />
           ) : (

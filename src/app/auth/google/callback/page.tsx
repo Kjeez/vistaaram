@@ -13,7 +13,7 @@ export default function GoogleCallbackPage() {
     <>
       <Navbar />
       <main className="bg-[#FAF6EE] min-h-screen py-16">
-        <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
+        <div className="site-container">
           <GoogleCallback />
         </div>
       </main>
