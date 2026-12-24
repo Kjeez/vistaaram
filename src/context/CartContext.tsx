@@ -63,7 +63,8 @@ export function toAnalyticsItem(item: CartItem, quantity = item.quantity): Analy
 interface CartContextType {
   cartId: string | null;
   items: CartItem[];
-  addItem: (item: CartItem) => Promise<void>;
+  /** Adds the item and opens the slide-in cart, unless `openCart` is false (e.g. "Buy now", which leaves the page). */
+  addItem: (item: CartItem, options?: { openCart?: boolean }) => Promise<void>;
   updateQuantity: (id: string, qty: number) => Promise<void>;
   removeItem: (id: string) => Promise<void>;
   addBundle: () => Promise<void>;
@@ -78,9 +79,10 @@ interface CartContextType {
   resetCart: () => void;
   count: number;
   isLoading: boolean;
-  /** The item most recently added (drives the bottom "added to cart" bar); null once dismissed. */
-  lastAdded: (CartItem & { addedAt: number }) | null;
-  dismissLastAdded: () => void;
+  /** The slide-in cart (CartDrawer). */
+  cartOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
 }
 
 type MedusaCart = Awaited<ReturnType<typeof medusa.store.cart.retrieve>>["cart"];
@@ -108,8 +110,9 @@ const CartContext = createContext<CartContextType>({
   removeCoupon: async () => {},
   resetCart: () => {},
   count: 0,
-  lastAdded: null,
-  dismissLastAdded: () => {},
+  cartOpen: false,
+  openCart: () => {},
+  closeCart: () => {},
   isLoading: false,
 });
 
@@ -123,8 +126,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [shipping, setShipping] = useState(49);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
-  const [lastAdded, setLastAdded] = useState<(CartItem & { addedAt: number }) | null>(null);
-  const dismissLastAdded = useCallback(() => setLastAdded(null), []);
+  const [cartOpen, setCartOpen] = useState(false);
+  const openCart = useCallback(() => setCartOpen(true), []);
+  const closeCart = useCallback(() => setCartOpen(false), []);
   const qtyTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   // Cart changes are saved one at a time, in the order they were made.
   const saveQueue = useRef<Promise<unknown>>(Promise.resolve());
@@ -327,7 +331,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   // Add Item
-  const addItem = async (item: CartItem) => {
+  const addItem = async (item: CartItem, options?: { openCart?: boolean }) => {
     // 1. Optimistic instant state update
     const optimisticItem: CartItem = {
       ...item,
@@ -355,7 +359,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return updated;
     });
 
-    setLastAdded({ ...item, addedAt: Date.now() });
+    if (options?.openCart !== false) setCartOpen(true);
     trackItems("add_to_cart", [toAnalyticsItem(item)]);
 
     // 2. Medusa backend persistence
@@ -594,8 +598,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         resetCart,
         count,
         isLoading,
-        lastAdded,
-        dismissLastAdded,
+        cartOpen,
+        openCart,
+        closeCart,
       }}
     >
       {children}

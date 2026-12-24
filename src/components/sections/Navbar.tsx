@@ -8,6 +8,7 @@ import { navbarContent } from "@/data/content";
 import { useCart } from "@/context/CartContext";
 import { useCustomer } from "@/context/CustomerContext";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Ticker from "@/components/sections/Ticker";
 
 /* ── SVG Icon Components ────────────────────────────── */
@@ -99,7 +100,10 @@ function HamburgerIcon({ open }: { open: boolean }) {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { count } = useCart();
+  const { count, openCart } = useCart();
+  const pathname = usePathname();
+  // On the cart and checkout pages the icon is a plain link to /cart.
+  const opensDrawer = pathname !== "/cart" && !pathname.startsWith("/checkout");
   const { customer } = useCustomer();
   const accountHref = customer ? "/account" : "/account/login";
   const navRef = useRef<HTMLElement>(null);
@@ -184,6 +188,11 @@ export default function Navbar() {
             {/* Cart */}
             <Link
               href="/cart"
+              onClick={(e) => {
+                if (!opensDrawer || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                openCart();
+              }}
               className="relative flex items-center justify-center w-10 h-10 rounded-full hover:text-maroon hover:bg-maroon/5 transition-colors duration-200 cursor-pointer text-maroon-dark"
               aria-label={`Cart (${count} items)`}
             >

@@ -169,7 +169,7 @@ export default function ProductDetail({
       quantity: qty,
       image: productContent.images[0].src,
       subtitle: `${selectedPack.cups} Cups · ${selectedPack.shortTitle}`,
-    });
+    }, { openCart: false });
     router.push("/cart");
   };
 

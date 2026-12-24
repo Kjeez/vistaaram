@@ -29,7 +29,7 @@ export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
         id: product.slug,
         ...simpleCartFields(product),
         quantity: qty,
-      });
+      }, { openCart: !buyNow });
       if (buyNow) router.push("/cart");
     } catch {
       setError("Couldn't add to cart. Please try again.");

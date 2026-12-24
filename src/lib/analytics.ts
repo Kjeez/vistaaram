@@ -36,6 +36,16 @@ export function trackItems(event: string, items: AnalyticsItem[], params: Record
 /** Query parameters worth keeping: campaign tags and ad click IDs. Everything else (reset tokens, emails) is dropped. */
 const KEPT_PARAMS = /^(utm_[a-z_]+|gclid|gbraid|wbraid|fbclid)$/;
 
+/** Addresses that carry an order ID, a login code or a password-reset link. */
+export function isPrivatePage(href: string) {
+  const url = new URL(href);
+  return (
+    url.pathname.startsWith("/auth/") ||
+    new URL(cleanUrl(href)).pathname !== url.pathname ||
+    ["token", "email", "code", "state"].some((k) => url.searchParams.has(k))
+  );
+}
+
 /** A page address with order IDs and private query parameters taken out. */
 export function cleanUrl(href: string) {
   const url = new URL(href);

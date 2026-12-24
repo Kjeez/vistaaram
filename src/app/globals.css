@@ -186,8 +186,20 @@ h1, h2, h3, h4, h5, h6 {
 .animate-hero-progress {
   animation: heroProgress 5s linear forwards;
 }
-/* Bottom "added to cart" bar slides up from the screen edge */
-@keyframes cartBarIn {
-  from { transform: translateY(110%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+/* Slide-in cart (CartDrawer), a native <dialog> */
+.cart-drawer,
+.cart-drawer::backdrop {
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.cart-drawer { transform: translateX(100%); }
+.cart-drawer[open] { transform: none; }
+.cart-drawer::backdrop { background: rgba(42, 27, 24, 0.5); opacity: 0; }
+.cart-drawer[open]::backdrop { opacity: 1; }
+@starting-style {
+  .cart-drawer[open] { transform: translateX(100%); }
+  .cart-drawer[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer,
+  .cart-drawer::backdrop { transition: none; }
 }

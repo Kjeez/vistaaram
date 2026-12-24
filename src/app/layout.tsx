@@ -4,7 +4,7 @@ import "./globals.css";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import ScrollTriggerRefresh from "@/components/ui/ScrollTriggerRefresh";
 import Analytics from "@/components/ui/Analytics";
-import CartAddedBar from "@/components/cart/CartAddedBar";
+import CartDrawer from "@/components/cart/CartDrawer";
 import { IS_STAGING, SITE_URL } from "@/lib/site";
 
 const playfairDisplay = Playfair_Display({
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ScrollToTop />
             <ScrollTriggerRefresh />
             {children}
-            <CartAddedBar />
+            <CartDrawer />
           </CustomerProvider>
         </CartProvider>
       </body>
