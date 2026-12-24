@@ -3,81 +3,62 @@
 import { PACK_OPTIONS, VISTAARAM_VARIANTS } from "@/lib/medusa";
 import Image from "next/image";
 import { useCart, CartItem } from "@/context/CartContext";
-import { useState } from "react";
+
+/** Same limit as the product pages. */
+const MAX_QUANTITY = 20;
+
+const stepClass =
+  "w-8 h-8 flex items-center justify-center text-[18px] text-[#4A423C] hover:text-black disabled:opacity-30 transition-colors";
 
 export default function CartLineItem({ item }: { item: CartItem }) {
   const { updateQuantity, removeItem, addBundle } = useCart();
-  const [toastMessage, setToastMessage] = useState("");
-
-  const handleRemove = () => {
-    removeItem(item.id);
-    // Simple toast simulation
-    setToastMessage("Removed — Undo");
-    setTimeout(() => setToastMessage(""), 3000);
-  };
 
   const lineTotal = item.price * item.quantity;
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col sm:flex-row gap-6 py-6 items-start sm:items-center">
-        
-        {/* Thumbnail */}
-        <div className="relative w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-white border border-[#E6DED2]">
-          <Image 
-            src={item.image?.startsWith("http://localhost") ? item.image.replace(/^http:\/\/localhost(:\d+)?/, "") : (item.image || "/images/product/sambrani-box-ritual.jpg")} 
-            alt={item.name} 
-            fill 
-            className="object-cover" 
-          />
+      {/* Columns match the Product / Quantity / Total header on the cart page (hidden on phones). */}
+      <div className="grid grid-cols-[80px_1fr_auto] sm:grid-cols-[96px_1fr_120px_80px] gap-x-4 sm:gap-x-6 gap-y-3 py-6 items-center">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 row-span-2 sm:row-span-1 self-start sm:self-center rounded-xl overflow-hidden bg-white border border-[#E6DED2]">
+          <Image src={item.image || "/images/product/sambrani-box-ritual.jpg"} alt={item.name} fill sizes="96px" className="object-cover" />
         </div>
 
-        {/* Info */}
-        <div className="flex flex-col flex-1 min-w-0">
-          <h3 className="font-display text-[#751E29] text-[18px] md:text-[20px] font-medium leading-tight mb-1 truncate">
-            {item.name}
-          </h3>
-          <p className="text-[#8E8783] text-[13px] mb-4">
-            {item.subtitle}
-          </p>
-
-          <div className="flex items-center justify-between mt-auto">
-            
-            {/* Qty Stepper & Remove */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center justify-between border border-[#C9A24B]/40 bg-white rounded-[6px] h-9 w-[100px] px-1">
-                <button 
-                  onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
-                  className="w-7 h-7 flex items-center justify-center text-[#756A63] hover:text-black transition-colors"
-                >
-                  −
-                </button>
-                <span className="text-[14px] font-medium text-[#4A423C]">{item.quantity}</span>
-                <button 
-                  onClick={() => updateQuantity(item.id, Math.min(10, item.quantity + 1))}
-                  className="w-7 h-7 flex items-center justify-center text-[#756A63] hover:text-black transition-colors"
-                >
-                  +
-                </button>
-              </div>
-              
-              <button 
-                onClick={handleRemove}
-                className="text-[#A79C91] text-[13px] underline underline-offset-2 hover:text-[#751E29] transition-colors"
-              >
-                Remove
-              </button>
-            </div>
-
-            {/* Line Total */}
-            <div className="text-right">
-              <p className="font-display text-[#751E29] text-[18px] md:text-[20px] font-medium">
-                ₹{lineTotal}
-              </p>
-            </div>
-
-          </div>
+        <div className="min-w-0 col-span-2 sm:col-span-1">
+          <h3 className="font-display text-[#751E29] text-[18px] md:text-[20px] font-medium leading-tight">{item.name}</h3>
+          <p className="text-[#66544D] text-[13px] mt-1">{item.subtitle}</p>
+          <button
+            type="button"
+            onClick={() => removeItem(item.id)}
+            aria-label={`Remove ${item.name}`}
+            className="mt-2 text-[#66544D] text-[13px] underline underline-offset-2 hover:text-[#751E29] transition-colors"
+          >
+            Remove
+          </button>
         </div>
+
+        <div className="flex items-center justify-between border border-[#C9A24B]/40 bg-white rounded-[6px] h-10 w-[112px] px-1 sm:justify-self-center">
+          <button
+            type="button"
+            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+            disabled={item.quantity <= 1}
+            aria-label="Decrease quantity"
+            className={stepClass}
+          >
+            −
+          </button>
+          <span className="text-[14px] font-medium text-[#4A423C]" aria-live="polite">{item.quantity}</span>
+          <button
+            type="button"
+            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+            disabled={item.quantity >= MAX_QUANTITY}
+            aria-label="Increase quantity"
+            className={stepClass}
+          >
+            +
+          </button>
+        </div>
+
+        <p className="text-right font-display text-[#751E29] text-[18px] md:text-[20px] font-medium">₹{lineTotal.toLocaleString("en-IN")}</p>
       </div>
 
       {/* Upsell Row (only show if 1-box item) */}
@@ -105,13 +86,6 @@ export default function CartLineItem({ item }: { item: CartItem }) {
 
       {/* Divider */}
       <div className="w-full h-[1px] bg-[#C9A24B]/30" />
-
-      {/* Toast Overlay */}
-      {toastMessage && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#3A0F14] text-white px-6 py-3 rounded-full text-[13px] font-medium shadow-xl z-50 animate-in fade-in slide-in-from-bottom-4">
-          {toastMessage}
-        </div>
-      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { medusa } from "@/lib/medusa";
+import { gaEnabled, trackItems } from "@/lib/analytics";
 import { COD_PROVIDER_ID, formatINR } from "@/lib/checkout";
 
 type Order = Awaited<ReturnType<typeof medusa.store.order.retrieve>>["order"];
@@ -13,6 +14,26 @@ const ORDER_FIELDS =
   "*payment_collections,*payment_collections.payment_sessions," +
   "+item_subtotal,+shipping_total,+discount_total,+total";
 
+/** Reports the sale once per order, so refreshing or reopening this page doesn't count it again. */
+function trackPurchase(order: Order) {
+  if (!gaEnabled()) return;
+  const key = `vistaaram_ga_purchase_${order.id}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
+  } catch {}
+  trackItems(
+    "purchase",
+    (order.items ?? []).map((i) => ({
+      item_id: i.variant_id ?? i.id,
+      item_name: i.product_title || i.title,
+      price: Number(i.unit_price),
+      quantity: i.quantity,
+    })),
+    { transaction_id: String(order.display_id), value: Number(order.total), shipping: Number(order.shipping_total) },
+  );
+}
+
 export default function OrderConfirmation({ orderId }: { orderId: string }) {
   const [order, setOrder] = useState<Order | null>(null);
   const [failed, setFailed] = useState(false);
@@ -20,7 +41,10 @@ export default function OrderConfirmation({ orderId }: { orderId: string }) {
   useEffect(() => {
     medusa.store.order
       .retrieve(orderId, { fields: ORDER_FIELDS })
-      .then(({ order }) => setOrder(order))
+      .then(({ order }) => {
+        setOrder(order);
+        trackPurchase(order);
+      })
       .catch(() => setFailed(true));
   }, [orderId]);
 

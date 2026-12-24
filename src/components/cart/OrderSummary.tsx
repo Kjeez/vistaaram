@@ -135,7 +135,7 @@ export default function OrderSummary() {
             </button>
           </div>
         )}
-        {couponMsg && (
+        {couponMsg && (couponMsg.isError || coupon) && (
           <span className={`text-[12px] ${couponMsg.isError ? 'text-red-500' : 'text-[#228B22]'}`}>
             {couponMsg.text}
           </span>

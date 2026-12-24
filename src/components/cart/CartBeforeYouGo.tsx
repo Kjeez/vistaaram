@@ -1,75 +1,98 @@
 "use client";
 
 import Image from "next/image";
-import { comingSoonContent } from "@/data/content";
+import Link from "next/link";
+import { useState } from "react";
+import { packCartFields, simpleCartFields, useCart, type CartItem } from "@/context/CartContext";
+import { productContent } from "@/data/content";
+import { simpleProducts } from "@/data/editorial";
+import { PACK_OPTIONS } from "@/lib/medusa";
+import { PRODUCT_PATH } from "@/lib/site";
 
-function BellIcon() {
-  return (
-    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-    </svg>
-  );
-}
+type Suggestion = Omit<CartItem, "quantity"> & { href: string; description: string; inCart: (items: CartItem[]) => boolean };
 
+const pack = PACK_OPTIONS[0];
+
+/** Everything that can be bought today. A product without its Medusa variant can't be charged, so it is left out. */
+const SUGGESTIONS: Suggestion[] = [
+  {
+    ...packCartFields(pack),
+    id: `sambrani-cup-${pack.id}`,
+    name: productContent.name,
+    href: PRODUCT_PATH,
+    description: `${pack.cups} charcoal-free cups made with temple flowers.`,
+    inCart: (items) => items.some((i) => PACK_OPTIONS.some((p) => p.variantId === i.variantId)),
+  },
+  ...simpleProducts
+    .filter((p) => p.variantId)
+    .map((p) => ({
+      ...simpleCartFields(p),
+      id: p.slug,
+      href: `/product/${p.slug}`,
+      description: p.description,
+      inCart: (items: CartItem[]) => items.some((i) => i.variantId === p.variantId),
+    })),
+];
+
+/** Products not in the cart yet, each with an Add to cart button. */
 export default function CartBeforeYouGo() {
-  // Grab Daily Puja Kit and Gifting Pack
-  const items = [
-    comingSoonContent.items.find(i => i.name === "Daily Puja Kit"),
-    comingSoonContent.items.find(i => i.name === "Devotional Gifting Pack")
-  ].filter(Boolean) as any[];
+  const { items, addItem } = useCart();
+  const [adding, setAdding] = useState<string | null>(null);
+  const suggestions = SUGGESTIONS.filter((s) => !s.inCart(items));
+
+  if (suggestions.length === 0) return null;
+
+  const add = async ({ id, variantId, price, originalPrice, image, subtitle, name }: Suggestion) => {
+    if (adding) return;
+    setAdding(id);
+    const fullName = id.startsWith("sambrani") ? packCartFields(pack).name : name;
+    await addItem({ id, variantId, price, originalPrice, image, subtitle, name: fullName, quantity: 1 });
+    setAdding(null);
+  };
 
   return (
-    <div className="flex flex-col items-center mt-12 md:mt-20">
-      
+    <section className="flex flex-col items-center mt-12 md:mt-20" aria-labelledby="also-buy">
       <div className="text-center mb-8">
-        <h2 className="font-display font-medium text-[#7A1F2B] text-[24px] md:text-[28px] mb-2">
-          Before You Go
+        <h2 id="also-buy" className="font-display font-medium text-[#7A1F2B] text-[24px] md:text-[28px] mb-2">
+          {items.length > 0 ? "You Can Also Buy" : "Our Products"}
         </h2>
-        <p className="text-[#8E8783] text-[14px]">
-          Complete your ritual with these essentials
-        </p>
+        <p className="text-[#66544D] text-[14px]">Complete your ritual with these essentials</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
-        {items.map((item, idx) => (
-          <div key={idx} className="flex flex-col sm:flex-row bg-white border border-[#E6DED2] rounded-xl overflow-hidden shadow-sm group hover:border-[#C9A24B]/40 hover:shadow-md transition-all duration-300">
-            
-            {/* Image Side */}
-            <div className="relative w-full sm:w-[200px] h-[180px] sm:h-auto shrink-0 bg-[#FAF6EE] overflow-hidden">
-              <Image 
-                src={item.image} 
-                alt={item.name} 
-                fill 
-                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-            </div>
-
-            {/* Content Side */}
-            <div className="flex flex-col p-5 md:p-6 flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <h3 className="font-display font-medium text-[#751E29] text-[18px]">
-                  {item.name}
-                </h3>
-                <span className="bg-[#FAF6EE] border border-[#C9A24B]/40 text-[#78591A] text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                  Launching Soon
-                </span>
-              </div>
-              <p className="text-[#5A4F46] text-[13px] leading-relaxed mb-6">
-                {item.description}
+      <div className="flex flex-wrap justify-center gap-6 w-full">
+        {suggestions.map((s) => (
+          <article
+            key={s.id}
+            className="flex w-full sm:w-[calc(50%-12px)] max-w-[560px] bg-white border border-[#E6DED2] rounded-xl overflow-hidden shadow-sm hover:border-[#C9A24B]/40 hover:shadow-md transition-all duration-300"
+          >
+            <Link href={s.href} aria-label={s.name} className="relative w-[120px] md:w-[190px] shrink-0 bg-[#FAF6EE]">
+              <Image src={s.image} alt="" fill sizes="190px" className="object-cover" />
+            </Link>
+            <div className="flex flex-col p-4 md:p-6 flex-1 min-w-0">
+              <h3 className="font-display font-medium text-[#751E29] text-[18px] leading-tight">
+                <Link href={s.href} className="hover:underline underline-offset-4">{s.name}</Link>
+              </h3>
+              <p className="text-[#5A4F46] text-[13px] leading-relaxed mt-2">{s.description}</p>
+              <p className="flex items-baseline gap-2 mt-3 mb-4">
+                <span className="text-[18px] font-semibold text-[#2A1B18]">₹{s.price}</span>
+                {s.originalPrice > s.price && (
+                  <span className="text-[13px] text-[#756A63]">
+                    MRP <s>₹{s.originalPrice}</s>
+                  </span>
+                )}
               </p>
-              
-              <div className="mt-auto">
-                <button className="w-full h-10 rounded-full bg-[#751E29] text-[#FAF6EE] text-[12px] font-semibold tracking-wide flex items-center justify-center gap-2 hover:bg-[#5E1620] transition-colors">
-                  <BellIcon />
-                  Notify Me
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => add(s)}
+                disabled={adding !== null}
+                className="mt-auto w-full h-11 rounded-full bg-[#751E29] text-[#FAF6EE] text-[13px] font-semibold tracking-wide hover:bg-[#5E1620] disabled:opacity-70 transition-colors"
+              >
+                {adding === s.id ? "Adding…" : "Add to cart"}
+              </button>
             </div>
-
-          </div>
+          </article>
         ))}
       </div>
-
-    </div>
+    </section>
   );
 }

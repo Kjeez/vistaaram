@@ -6,6 +6,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { trackItems } from "@/lib/analytics";
 import { useCustomer } from "@/context/CustomerContext";
 import { INDIA_REGION_ID } from "@/lib/medusa";
 import {
@@ -131,6 +132,10 @@ export default function CheckoutClient() {
         setCartId(id);
         setCart(c);
         setProviders(p);
+        trackItems(
+          "begin_checkout",
+          (c.items ?? []).map((i) => ({ item_id: i.variant_id ?? i.id, item_name: i.product_title || i.title, price: Number(i.unit_price), quantity: i.quantity })),
+        );
         setMethod(
           p.includes(PHONEPE_PROVIDER_ID) ? "phonepe" : p.includes(RAZORPAY_PROVIDER_ID) ? "razorpay" : "cod"
         );

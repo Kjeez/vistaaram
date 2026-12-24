@@ -8,8 +8,9 @@ import CartLineItem from "@/components/cart/CartLineItem";
 import OrderSummary from "@/components/cart/OrderSummary";
 import CartEmptyState from "@/components/cart/CartEmptyState";
 import CartBeforeYouGo from "@/components/cart/CartBeforeYouGo";
-import { useCart } from "@/context/CartContext";
-import { useSyncExternalStore } from "react";
+import { toAnalyticsItem, useCart } from "@/context/CartContext";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { trackItems } from "@/lib/analytics";
 import { storePolicy } from "@/data/content";
 
 export default function CartPage() {
@@ -20,6 +21,14 @@ export default function CartPage() {
     () => true,
     () => false
   );
+
+  // Once per visit to the page, when the cart has loaded.
+  const viewTracked = useRef(false);
+  useEffect(() => {
+    if (viewTracked.current || items.length === 0) return;
+    viewTracked.current = true;
+    trackItems("view_cart", items.map((i) => toAnalyticsItem(i)));
+  }, [items]);
 
   const FREE_SHIPPING_THRESHOLD = storePolicy.freeShippingThreshold;
   // Sambrani packs always ship free, so trust the cart's own shipping charge.
@@ -84,12 +93,10 @@ export default function CartPage() {
                 
                 {/* Left Column: Items */}
                 <div className="w-full lg:w-[60%] flex flex-col gap-2">
-                  <div className="flex justify-between text-[#8E8783] text-[11px] font-semibold tracking-widest uppercase border-b border-[#E6DED2] pb-3 mb-2 px-2">
+                  <div className="hidden sm:grid grid-cols-[1fr_120px_80px] gap-x-6 text-[#66544D] text-[11px] font-semibold tracking-widest uppercase border-b border-[#E6DED2] pb-3 mb-2">
                     <span>Product</span>
-                    <div className="flex gap-[40px] md:gap-[90px] mr-2 md:mr-4">
-                      <span>Quantity</span>
-                      <span>Total</span>
-                    </div>
+                    <span className="text-center">Quantity</span>
+                    <span className="text-right">Total</span>
                   </div>
                   
                   <div className="flex flex-col">

@@ -815,6 +815,7 @@ export const privacyContent: PolicyPageContent = {
       heading: "Cookies and local storage",
       body: [
         "We use your browser's local storage and essential cookies to remember your cart and keep checkout working. You can clear these from your browser settings at any time; your cart will be emptied if you do.",
+        "We also use Google Analytics, which sets cookies, to see which pages and products visitors look at and how they reach the website. We do not send Google your name, phone number, email or address.",
       ],
     },
     {

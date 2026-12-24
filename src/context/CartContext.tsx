@@ -2,8 +2,9 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
 import { productContent, storePolicy } from "@/data/content";
-import { simpleProducts } from "@/data/editorial";
-import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS, PACK_OPTIONS } from "@/lib/medusa";
+import { simpleProducts, type SimpleProduct } from "@/data/editorial";
+import { trackItems, type AnalyticsItem } from "@/lib/analytics";
+import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS, PACK_OPTIONS, type ProductPackOption } from "@/lib/medusa";
 
 /** Sambrani packs always ship free (Dec 20); other orders ship free above the threshold. */
 // Packs that always ship free (Pack of 1 pays shipping unless the order reaches the free-shipping threshold).
@@ -19,6 +20,44 @@ export interface CartItem {
   quantity: number;
   image: string;
   subtitle: string;
+}
+
+/**
+ * Name, subtitle and photo for the products this site sells. Rows always use these rather than Medusa's
+ * wording, which differs between its replies and made the text flicker when the quantity changed.
+ */
+function knownProduct(variantId?: string | null): Omit<CartItem, "id" | "quantity"> | undefined {
+  if (!variantId) return undefined;
+  const pack = PACK_OPTIONS.find((p) => p.variantId === variantId);
+  if (pack) return packCartFields(pack);
+  const other = simpleProducts.find((p) => p.variantId === variantId);
+  return other && simpleCartFields(other);
+}
+
+export function packCartFields(pack: ProductPackOption): Omit<CartItem, "id" | "quantity"> {
+  return {
+    variantId: pack.variantId,
+    name: `${productContent.name} — ${pack.name}`,
+    price: pack.price,
+    originalPrice: pack.mrp,
+    image: productContent.images[0].src,
+    subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
+  };
+}
+
+export function simpleCartFields(product: SimpleProduct): Omit<CartItem, "id" | "quantity"> {
+  return {
+    variantId: product.variantId,
+    name: product.name,
+    price: product.price,
+    originalPrice: product.mrp ?? product.price,
+    image: product.image,
+    subtitle: product.packLabel ?? product.category,
+  };
+}
+
+export function toAnalyticsItem(item: CartItem, quantity = item.quantity): AnalyticsItem {
+  return { item_id: item.variantId ?? item.id, item_name: item.name, price: item.price, quantity };
 }
 
 interface CartContextType {
@@ -49,6 +88,8 @@ type MedusaLineItem = NonNullable<MedusaCart["items"]>[number];
 
 const LOCAL_STORAGE_CART_ID = "vistaaram_medusa_cart_id";
 const LOCAL_STORAGE_CART_ITEMS = "vistaaram_cart_items_cache";
+
+const CART_FIELDS = "*items,*items.variant,*promotions";
 
 const CartContext = createContext<CartContextType>({
   cartId: null,
@@ -85,7 +126,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lastAdded, setLastAdded] = useState<(CartItem & { addedAt: number }) | null>(null);
   const dismissLastAdded = useCallback(() => setLastAdded(null), []);
   const qtyTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
-  const qtySeq = useRef(0);
+  // Cart changes are saved one at a time, in the order they were made.
+  const saveQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const savesWaiting = useRef(0);
 
   // Save to local cache helper
   const saveLocalCache = useCallback((newItems: CartItem[], newCoupon = coupon, disc = discount) => {
@@ -121,38 +164,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
         (a, b) => new Date(a.created_at ?? 0).getTime() - new Date(b.created_at ?? 0).getTime()
       );
       const mappedItems: CartItem[] = ordered.map((lineItem: MedusaLineItem) => {
-        const isBox4 =
-          lineItem.variant_id === VISTAARAM_VARIANTS.BOX_4 ||
-          lineItem.title?.includes("4 Boxes") ||
-          lineItem.title?.includes("Pack of 4");
-        const isBox2 =
-          lineItem.variant_id === VISTAARAM_VARIANTS.BOX_2 ||
-          lineItem.title?.includes("2 Boxes") ||
-          lineItem.title?.includes("Pack of 2");
-
-        // Other products (Dhuni, Cotton Wick) keep their own price and subtitle.
-        const other = simpleProducts.find((p) => p.variantId && p.variantId === lineItem.variant_id);
-        const originalPrice = other ? other.mrp ?? other.price : isBox4 ? 1600 : isBox2 ? PACK_OPTIONS[1].mrp : PACK_OPTIONS[0].mrp;
-        const defaultSubtitle = other
-          ? other.category
-          : isBox4
-          ? "Pack of 4 · 48 Cups"
-          : isBox2
-          ? "Pack of 2 · 24 Cups"
-          : "1 Box · 12 Cups";
+        const known = knownProduct(lineItem.variant_id);
 
         return {
           id: lineItem.id,
           lineItemId: lineItem.id,
           variantId: lineItem.variant_id,
-          name: lineItem.title || productContent.name,
-          price: Number(lineItem.unit_price) || productContent.price,
-          originalPrice,
+          name: known?.name ?? lineItem.title ?? productContent.name,
+          price: Number(lineItem.unit_price) || known?.price || productContent.price,
+          originalPrice: known?.originalPrice ?? (Number(lineItem.unit_price) || 0),
           quantity: lineItem.quantity || 1,
-          image: lineItem.thumbnail
-            ? lineItem.thumbnail.replace(/^http:\/\/localhost(:\d+)?/, "")
-            : other?.image ?? productContent.images[0].src,
-          subtitle: lineItem.subtitle || defaultSubtitle,
+          image:
+            known?.image ?? lineItem.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") ?? productContent.images[0].src,
+          subtitle: known?.subtitle ?? lineItem.subtitle ?? "",
         };
       });
       setItems(mappedItems);
@@ -182,7 +206,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setTotal(calcTotal);
   }, [saveLocalCache]);
 
-  // Helper: Retrieve existing or create new Medusa Cart
+  // The current cart's ID, creating a cart if there is none. It must not write the fetched cart to the
+  // screen: callers have already shown the shopper's change, and the server's copy is still the old one.
   const getOrCreateCartId = useCallback(async (): Promise<string | null> => {
     let currentId = cartId;
 
@@ -192,13 +217,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     if (currentId) {
       try {
-        const { cart } = await medusa.store.cart.retrieve(currentId, {
-          fields: "*items,*items.variant,*promotions",
-        });
-        if (cart && !cart.completed_at) {
-          syncWithMedusaCart(cart);
-          return cart.id;
-        }
+        const { cart } = await medusa.store.cart.retrieve(currentId, { fields: "id,completed_at" });
+        if (cart && !cart.completed_at) return cart.id;
       } catch (err) {
         console.warn("Could not retrieve existing Medusa cart, creating new one:", err);
       }
@@ -214,7 +234,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (typeof window !== "undefined") {
           localStorage.setItem(LOCAL_STORAGE_CART_ID, cart.id);
         }
-        syncWithMedusaCart(cart);
         return cart.id;
       }
     } catch (err) {
@@ -222,7 +241,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
 
     return null;
-  }, [cartId, syncWithMedusaCart]);
+  }, [cartId]);
 
   // Initial cart hydration on mount
   useEffect(() => {
@@ -269,6 +288,44 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
   }, [syncWithMedusaCart, recalcTotals]);
 
+  // Replace what is on screen with the cart saved in Medusa.
+  const reloadCart = async () => {
+    const id = localStorage.getItem(LOCAL_STORAGE_CART_ID);
+    if (!id) return;
+    try {
+      const { cart } = await medusa.store.cart.retrieve(id, { fields: CART_FIELDS });
+      if (cart && !cart.completed_at && savesWaiting.current === 1 && qtyTimers.current.size === 0) {
+        syncWithMedusaCart(cart);
+      }
+    } catch {}
+  };
+
+  /**
+   * Save a change to Medusa after any earlier ones. The reply is shown only when nothing else is waiting,
+   * so a half-finished cart can't replace taps already on screen. If the save fails, the saved cart is
+   * shown again: checkout charges that one.
+   */
+  const saveToMedusa = (save: (cartId: string) => Promise<MedusaCart>) => {
+    savesWaiting.current++;
+    setIsLoading(true);
+    const run = saveQueue.current.then(async () => {
+      try {
+        const activeCartId = await getOrCreateCartId();
+        if (!activeCartId) throw new Error("No cart ID available");
+        const cart = await save(activeCartId);
+        if (savesWaiting.current === 1 && qtyTimers.current.size === 0) syncWithMedusaCart(cart);
+      } catch (err) {
+        console.warn("Cart change was not saved:", err);
+        await reloadCart();
+      } finally {
+        savesWaiting.current--;
+        if (savesWaiting.current === 0) setIsLoading(false);
+      }
+    });
+    saveQueue.current = run;
+    return run;
+  };
+
   // Add Item
   const addItem = async (item: CartItem) => {
     // 1. Optimistic instant state update
@@ -299,16 +356,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
 
     setLastAdded({ ...item, addedAt: Date.now() });
+    trackItems("add_to_cart", [toAnalyticsItem(item)]);
 
     // 2. Medusa backend persistence
-    setIsLoading(true);
-    try {
-      const activeCartId = await getOrCreateCartId();
-      if (!activeCartId) throw new Error("No cart ID available");
-
+    await saveToMedusa(async (activeCartId) => {
       let variantId = item.variantId;
       // Only Sambrani items may fall back to a box variant; any other product without its own
-      // Medusa variant stays in the local cart rather than being charged as a Sambrani box.
+      // Medusa variant must not be charged as a Sambrani box.
       if (!variantId && !item.id.startsWith("sambrani")) throw new Error(`No Medusa variant for ${item.id}`);
       if (!variantId) {
         if (item.quantity >= 4) {
@@ -324,13 +378,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         variant_id: variantId,
         quantity: item.quantity,
       });
-
-      syncWithMedusaCart(cart);
-    } catch (err) {
-      console.warn("Medusa line item create fallback to local cache:", err);
-    } finally {
-      setIsLoading(false);
-    }
+      return cart;
+    });
   };
 
   // Update Quantity
@@ -357,8 +406,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
 
     // 2. Medusa sync, debounced per line so rapid +/- taps send only the final quantity.
-    // Only the newest response is applied, so a slow earlier reply can't roll the number back.
     const target = items.find((i) => i.id === id || i.lineItemId === id);
+    if (target && qty !== target.quantity) {
+      const change = qty - target.quantity;
+      trackItems(change > 0 ? "add_to_cart" : "remove_from_cart", [toAnalyticsItem(target, Math.abs(change))]);
+    }
     const lineItemId = target?.lineItemId || target?.id;
     if (!lineItemId || !lineItemId.startsWith("cali_")) return;
 
@@ -367,22 +419,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (pending) clearTimeout(pending);
     timers.set(
       lineItemId,
-      setTimeout(async () => {
+      setTimeout(() => {
         timers.delete(lineItemId);
-        const seq = ++qtySeq.current;
-        setIsLoading(true);
-        try {
-          const activeCartId = await getOrCreateCartId();
-          if (!activeCartId) return;
-          const { cart } = await medusa.store.cart.updateLineItem(activeCartId, lineItemId, {
-            quantity: qty,
-          });
-          if (seq === qtySeq.current && timers.size === 0) syncWithMedusaCart(cart);
-        } catch (err) {
-          console.warn("Medusa update line item fallback to local:", err);
-        } finally {
-          if (seq === qtySeq.current) setIsLoading(false);
-        }
+        void saveToMedusa(async (activeCartId) => {
+          const { cart } = await medusa.store.cart.updateLineItem(activeCartId, lineItemId, { quantity: qty });
+          return cart;
+        });
       }, 350)
     );
   };
@@ -397,27 +439,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return updated;
     });
 
-    // 2. Medusa sync
-    setIsLoading(true);
-    try {
-      const activeCartId = await getOrCreateCartId();
-      if (!activeCartId) return;
-
-      const target = items.find((i) => i.id === id || i.lineItemId === id);
-      const lineItemId = target?.lineItemId || target?.id;
-
-      if (lineItemId && lineItemId.startsWith("cali_")) {
-        await medusa.store.cart.deleteLineItem(activeCartId, lineItemId);
-        const { cart } = await medusa.store.cart.retrieve(activeCartId, {
-          fields: "*items,*items.variant,*promotions",
-        });
-        syncWithMedusaCart(cart);
-      }
-    } catch (err) {
-      console.warn("Medusa delete line item fallback:", err);
-    } finally {
-      setIsLoading(false);
+    const target = items.find((i) => i.id === id || i.lineItemId === id);
+    const lineItemId = target?.lineItemId || target?.id;
+    if (target) trackItems("remove_from_cart", [toAnalyticsItem(target)]);
+    // Drop a quantity change still waiting to be sent.
+    if (lineItemId) {
+      clearTimeout(qtyTimers.current.get(lineItemId));
+      qtyTimers.current.delete(lineItemId);
     }
+
+    // 2. Medusa sync
+    if (!lineItemId?.startsWith("cali_")) return;
+    await saveToMedusa(async (activeCartId) => {
+      await medusa.store.cart.deleteLineItem(activeCartId, lineItemId);
+      const { cart } = await medusa.store.cart.retrieve(activeCartId, { fields: CART_FIELDS });
+      return cart;
+    });
   };
 
   // Add Bundle
@@ -430,13 +467,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     await addItem({
       id: "sambrani-cup-pack-2",
-      name: `${productContent.name} — Pack of 2 (24 Cups)`,
-      variantId: VISTAARAM_VARIANTS.BOX_2,
-      price: PACK_OPTIONS[1].price,
-      originalPrice: PACK_OPTIONS[1].mrp,
+      ...packCartFields(PACK_OPTIONS[1]),
       quantity: 1,
-      image: productContent.images[0].src,
-      subtitle: "Pack of 2 · 24 Cups",
     });
   };
 
@@ -460,6 +492,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       if (cart) {
         syncWithMedusaCart(cart);
+        // Medusa accepts a real code the cart doesn't qualify for without an error; it just doesn't attach it.
+        if (!cart.promotions?.some((p) => p.code === cleanCode)) {
+          return {
+            success: false,
+            message:
+              cleanCode === "WELCOME8" && subtotal < 999
+                ? "Add items worth ₹999 to use this coupon."
+                : "This coupon doesn't apply to your cart.",
+          };
+        }
         const disc = Number(cart.discount_total) || 0;
         return {
           success: true,

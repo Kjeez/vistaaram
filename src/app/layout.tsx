@@ -3,6 +3,7 @@ import { Playfair_Display, Inter, Tiro_Devanagari_Hindi } from "next/font/google
 import "./globals.css";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import ScrollTriggerRefresh from "@/components/ui/ScrollTriggerRefresh";
+import Analytics from "@/components/ui/Analytics";
 import CartAddedBar from "@/components/cart/CartAddedBar";
 import { IS_STAGING, SITE_URL } from "@/lib/site";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${playfairDisplay.variable} ${inter.variable} ${tiroHindi.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink font-body">
+        <Analytics />
         <CartProvider>
           <CustomerProvider>
             <ScrollToTop />

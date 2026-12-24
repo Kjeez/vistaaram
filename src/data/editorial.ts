@@ -282,6 +282,8 @@ export type SimpleProduct = {
   slug: string;
   name: string;
   category: string;
+  /** What one unit contains, shown under the name in the cart. Falls back to the category. */
+  packLabel?: string;
   price: number;
   /** Struck-through MRP, when there is one. */
   mrp?: number;
@@ -346,6 +348,7 @@ export const simpleProducts: SimpleProduct[] = [
     slug: "natural-cotton-wick",
     name: "Natural Cotton Wick (No Black Smoke)",
     category: "Puja Essentials",
+    packLabel: "300 pieces in 1 pack",
     price: 180,
     mrp: 250,
     image: "/images/product/wick-diya.jpg",

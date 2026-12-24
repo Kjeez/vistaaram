@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/context/CartContext";
+import { simpleCartFields, useCart } from "@/context/CartContext";
 import { storePolicy } from "@/data/content";
 import type { SimpleProduct } from "@/data/editorial";
 
@@ -27,13 +27,8 @@ export default function SimpleBuyBox({ product }: { product: SimpleProduct }) {
     try {
       await addItem({
         id: product.slug,
-        name: product.name,
-        variantId: product.variantId,
-        price: product.price,
-        originalPrice: product.mrp ?? product.price,
+        ...simpleCartFields(product),
         quantity: qty,
-        image: product.image,
-        subtitle: product.category,
       });
       if (buyNow) router.push("/cart");
     } catch {
