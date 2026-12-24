@@ -85,8 +85,10 @@ function ArrowButton({
       }
       className="
         group
-        w-[58px]
-        h-[58px]
+        w-10
+        h-10
+        lg:w-[58px]
+        lg:h-[58px]
         rounded-full
         bg-[#FAF6EE]
         border
@@ -238,6 +240,36 @@ export default function HeroSlider() {
      RENDER
   ======================================================= */
 
+  const dots = (
+    <div className="flex items-center gap-[11px]">
+      {heroSlides.map(
+        (_, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() =>
+              goTo(index)
+            }
+            aria-label={`Go to slide ${index + 1
+              }`}
+            className={`
+              rounded-full
+              border
+              border-[#C9A24B]
+              transition-all
+              duration-300
+              cursor-pointer
+              ${index === current
+                ? "w-[13px] h-[13px] bg-[#C9A24B]"
+                : "w-[9px] h-[9px] bg-transparent"
+              }
+            `}
+          />
+        )
+      )}
+    </div>
+  );
+
   return (
     <section
       id="hero"
@@ -306,10 +338,11 @@ export default function HeroSlider() {
                   )}
                   fill
                   priority={index === 0}
+                  style={{ "--phone-focus": item.phoneFocus ?? "30%" } as React.CSSProperties}
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className={`
                     object-cover
-                    object-[30%_center]
+                    object-[var(--phone-focus)_center] lg:object-[30%_center]
                     ${index === current ? "motion-safe:animate-[heroDrift_9s_ease-out_forwards]" : ""}
                   `}
                 />
@@ -665,7 +698,8 @@ export default function HeroSlider() {
             right-[35px]
             top-[25px]
             z-[30]
-            flex
+            hidden
+            lg:flex
             items-center
             gap-[9px]
             text-[#765D4A]
@@ -700,7 +734,8 @@ export default function HeroSlider() {
         <div
           className="
             absolute
-            left-[21px]
+            left-3
+            lg:left-[21px]
             top-1/2
             -translate-y-1/2
             z-[30]
@@ -719,7 +754,8 @@ export default function HeroSlider() {
         <div
           className="
             absolute
-            right-[21px]
+            right-3
+            lg:right-[21px]
             top-1/2
             -translate-y-1/2
             z-[30]
@@ -729,6 +765,25 @@ export default function HeroSlider() {
             direction="right"
             onClick={next}
           />
+        </div>
+
+        {/* Phones and tablets: line, dots and pause along the bottom edge of the photo */}
+        <div className="lg:hidden absolute inset-x-0 bottom-0 z-[30] pt-10 pb-3 flex flex-col items-center gap-2 bg-gradient-to-t from-black/65 to-transparent">
+          <div className="relative w-[140px] h-[2px] rounded-full bg-white/45 overflow-hidden">
+            <div
+              key={`phone-progress-${current}`}
+              className={`absolute left-0 top-0 h-full bg-white ${paused ? "w-0" : "animate-hero-progress"}`}
+            />
+          </div>
+          {dots}
+          <button
+            type="button"
+            onClick={() => setPaused((value) => !value)}
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            className="absolute right-1 bottom-0 w-11 h-11 flex items-center justify-center text-white"
+          >
+            <PauseIcon paused={paused} />
+          </button>
         </div>
 
         {/* ==================================================
@@ -742,7 +797,8 @@ export default function HeroSlider() {
             left-[40%]
             bottom-[48px]
             -translate-x-1/2
-            flex
+            hidden
+            lg:flex
             flex-col
             items-center
             gap-[11px]
@@ -776,35 +832,7 @@ export default function HeroSlider() {
             />
           </div>
 
-          {/* Dots */}
-
-          <div className="flex items-center gap-[11px]">
-            {heroSlides.map(
-              (_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() =>
-                    goTo(index)
-                  }
-                  aria-label={`Go to slide ${index + 1
-                    }`}
-                  className={`
-                    rounded-full
-                    border
-                    border-[#C9A24B]
-                    transition-all
-                    duration-300
-                    cursor-pointer
-                    ${index === current
-                      ? "w-[13px] h-[13px] bg-[#C9A24B]"
-                      : "w-[9px] h-[9px] bg-transparent"
-                    }
-                  `}
-                />
-              )
-            )}
-          </div>
+          {dots}
         </div>
       </div>
 

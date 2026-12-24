@@ -326,9 +326,6 @@ export const simpleProducts: SimpleProduct[] = [
       { src: "/images/product/dhuni-table.jpg", alt: "Vistaaram Dhuni with sambrani smoke on a wooden table" },
       { src: "/images/product/dhuni-angle.jpg", alt: "Dhuni with lattice lid and wooden handle, side angle" },
       { src: "/images/product/dhuni-flat.jpg", alt: "Dhuni seen from above with its turned wooden handle" },
-      { src: "/images/product/dhuni-real-open.jpg", alt: "Dhuni with its lattice lid open" },
-      { src: "/images/product/dhuni-real-closed.jpg", alt: "Dhuni with the lid closed" },
-      { src: "/images/product/dhuni-real-top.jpg", alt: "Dhuni seen from above with its wooden handle" },
     ],
     specs: [
       { label: "Body", value: "Black metal bowl on three small feet" },

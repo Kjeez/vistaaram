@@ -130,6 +130,8 @@ export interface HeroSlide {
   stats: { icon: string; value: string; label: string }[];
   bottomLeft: { line1: string; line2: string };
   bottomRight: { line1: string; line2: string; line3: string };
+  /** Which part of the photo (left to right) to centre on phones, where its sides are cropped. Default 30%. */
+  phoneFocus?: string;
   /** Optional trust strip under the buttons. */
   trust?: string[];
 }
@@ -139,6 +141,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: 1,
     image: "/images/hero-kedarnath-golden.jpg",
+    phoneFocus: "14%",
     label: "FROM THE LAND OF THE GODS TO YOUR HOME",
     headline: "Devotion from\nDevbhoomi",
     subheadline:
@@ -155,6 +158,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: 2,
     image: "/images/hero-sambrani-ritual-clean.jpg",
+    phoneFocus: "56%",
     label: "AUTHENTIC · NATURAL · CHEMICAL FREE",
     headline: "The Fragrance\nof Tradition",
     subheadline:

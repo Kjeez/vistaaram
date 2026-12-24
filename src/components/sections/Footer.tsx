@@ -187,6 +187,18 @@ export default function Footer() {
           </svg>
         </div>
         <p>© 2026 Sati Enterprises · Har Har Mahadev 🙏</p>
+        <p className="text-[#FAF6EE]/75">
+          Website by{" "}
+          {/* No "noreferrer": webalchemy's analytics should see visits coming from here. */}
+          <a
+            href="https://www.webalchemy.in/"
+            target="_blank"
+            rel="noopener"
+            className="inline-block py-1 font-medium text-[#FAF6EE] underline underline-offset-4 decoration-[#C9A24B] hover:text-[#C9A24B] transition-colors"
+          >
+            WebAlchemy
+          </a>
+        </p>
       </div>
 
     </footer>
