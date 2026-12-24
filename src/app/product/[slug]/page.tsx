@@ -7,6 +7,7 @@ import ProductReviews from "@/components/sections/ProductReviews";
 import PageTransition from "@/components/ui/PageTransition";
 import PackPurchase from "@/components/editorial/PackPurchase";
 import FaqList from "@/components/editorial/FaqList";
+import ProductCards from "@/components/editorial/ProductCards";
 import {
   ComingSoonStrip,
   DetailsSection,
@@ -119,6 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Real customer reviews (approved in the admin) and the write-a-review form. */}
           <ProductReviews />
           <FaqList id="faq" eyebrow="Common questions" faqs={shortFaqs} moreHref="/#faq" />
+          <ProductCards id="more-products" title="You might also like" exclude={PRODUCT_PATH} />
           <ComingSoonStrip />
         </main>
       </PageTransition>

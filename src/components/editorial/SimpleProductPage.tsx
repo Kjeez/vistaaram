@@ -3,13 +3,23 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ProductCards from "./ProductCards";
-import SimpleBuyBox from "./SimpleBuyBox";
-import SimpleGallery from "./SimpleGallery";
-import { Eyebrow, containerClass } from "./ui";
-import { shopTrust, type SimpleProduct } from "@/data/editorial";
+import FaqList from "./FaqList";
+import PackPurchase from "./PackPurchase";
+import { ComingSoonStrip, DetailsSection, HowToUseSection, InsideSection, ProductSubNav, VoicesSection } from "./ProductSections";
+import ProductReviews from "@/components/sections/ProductReviews";
+import { containerClass } from "./ui";
+import { orderFaqs, type SimpleProduct } from "@/data/editorial";
 import { SITE_URL } from "@/lib/site";
 
-/** Product page for a single-price product (Dhuni, Cotton Wick): gallery, price, buy box, details, specs, FAQs. */
+const SECTIONS = [
+  { href: "#details", label: "Details" },
+  { href: "#inside", label: "About" },
+  { href: "#how", label: "How to use" },
+  { href: "#reviews", label: "Reviews" },
+  { href: "#faq", label: "FAQ" },
+];
+
+/** Product page for a single-price product (Dhuni, Cotton Wick), built from the same sections as the Sambrani page. */
 export default function SimpleProductPage({ product }: { product: SimpleProduct }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -43,105 +53,37 @@ export default function SimpleProductPage({ product }: { product: SimpleProduct 
               <span className="text-[#2A1B18]">{product.name}</span>
             </nav>
 
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[clamp(32px,4.5vw,64px)] items-start">
-              <SimpleGallery images={product.gallery} badge="New" />
-
-              <div className="md:pt-4">
-                <Eyebrow>{product.category}</Eyebrow>
-                <h1 className="font-display font-medium text-[clamp(34px,4.4vw,52px)] leading-[1.08] text-[#2A1B18] mt-3">{product.name}</h1>
-                <p className="mt-4 flex items-baseline gap-3">
-                  <span className="text-[30px] font-semibold text-[#2A1B18]">₹{product.price}</span>
-                  {product.mrp && <span className="text-[18px] text-[#8E8783] line-through">₹{product.mrp}</span>}
-                </p>
-                <p className="text-[13px] text-[#66544D]">Inclusive of all taxes</p>
-                <p className="text-[17px] leading-relaxed text-[#4A3A34] mt-5">{product.description}</p>
-
-                <div className="mt-8 rounded-xl border border-[#E6D9C2] bg-[#FFFDF8] p-6">
-                  <SimpleBuyBox product={product} />
-                </div>
-
-                <ul className="mt-7 grid grid-cols-2 gap-x-5 gap-y-3">
-                  {product.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-[15px] text-[#2A1B18]">
-                      <span className="text-[#C6A15B] mt-0.5" aria-hidden="true">✦</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 pt-7 border-t border-[#E6D9C2] grid grid-cols-2 gap-x-5 gap-y-5">
-                  {shopTrust.map((t) => (
-                    <div key={t.title}>
-                      <p className="text-[15px] font-semibold text-[#2A1B18]">{t.title}</p>
-                      <p className="text-[13px] text-[#66544D] mt-0.5">{t.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="mt-6">
+              <PackPurchase variant="product" product={product} />
             </div>
           </section>
 
-          <section className="bg-[#FFFDF8] border-t border-[#EFE5D3]">
-            <div className={`${containerClass} py-[clamp(56px,7vw,96px)] grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,6vw,88px)]`}>
-              <div>
-                <Eyebrow>About</Eyebrow>
-                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Made for your daily puja</h2>
-                {product.about.map((para) => (
-                  <p key={para} className="text-[16px] leading-relaxed text-[#4A3A34] mt-4">{para}</p>
-                ))}
-              </div>
-              <div>
-                <Eyebrow>How to use</Eyebrow>
-                <ol className="mt-5 space-y-4">
-                  {product.howToUse.map((step, i) => (
-                    <li key={step} className="flex gap-4">
-                      <span className="shrink-0 w-8 h-8 rounded-full bg-[#7A1F2B] text-[#FAF1E4] font-display text-[15px] flex items-center justify-center">
-                        {i + 1}
-                      </span>
-                      <span className="text-[16px] leading-relaxed text-[#2A1B18] pt-0.5">{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </section>
-
-          <section className="border-t border-[#EFE5D3]">
-            <div className={`${containerClass} py-[clamp(56px,7vw,96px)] grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,6vw,88px)]`}>
-              <div>
-                <Eyebrow>Specifications</Eyebrow>
-                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Product details</h2>
-                <dl className="mt-6 border-t border-[#E6D9C2]">
-                  {product.specs.map((sp) => (
-                    <div key={sp.label} className="grid grid-cols-[120px_1fr] gap-4 py-3.5 border-b border-[#E6D9C2]">
-                      <dt className="text-[14px] font-semibold text-[#7A1F2B]">{sp.label}</dt>
-                      <dd className="text-[15px] text-[#2A1B18]">{sp.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div>
-                <Eyebrow>Questions</Eyebrow>
-                <h2 className="font-display font-medium text-[32px] text-[#2A1B18] mt-3">Good to know</h2>
-                <div className="mt-6 border-t border-[#E6D9C2]">
-                  {product.faqs.map((f) => (
-                    <details key={f.q} className="group border-b border-[#E6D9C2] py-4">
-                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[16px] font-medium text-[#2A1B18]">
-                        {f.q}
-                        <span className="text-[#7A1F2B] text-[20px] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                      </summary>
-                      <p className="text-[15px] leading-relaxed text-[#4A3A34] mt-3">{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <ProductCards id="more-products" />
+          <ProductSubNav links={SECTIONS} />
+          <DetailsSection details={product.specs} />
+          <InsideSection
+            content={{
+              eyebrow: "About",
+              title: ["Made for", "your daily puja"],
+              intro: product.about.join(" "),
+              items: product.highlights.map((title, i) => ({ n: String(i + 1).padStart(2, "0"), title })),
+            }}
+          />
+          <HowToUseSection title="How to use it" steps={product.howToUse.map((title) => ({ title }))} image={product.howToUseImage} />
+          {/* Google reviews are about Vistaaram as a whole; this product's own reviews follow. */}
+          <VoicesSection title="What Customers Say About Vistaaram" />
+          <ProductReviews
+            handle={product.slug}
+            emptyText={`Bought the ${product.name}? Tell other devotees what you thought.`}
+            placeholder={product.reviewPlaceholder}
+          />
+          <FaqList id="faq" eyebrow="Common questions" faqs={[...product.faqs, ...orderFaqs]} moreHref="/#faq" />
+          <ProductCards id="more-products" title="You might also like" exclude={`/product/${product.slug}`} />
+          <ComingSoonStrip />
         </main>
       </PageTransition>
       <Footer />
+      {/* Room for the fixed add-to-cart bar on phones. */}
+      <div className="min-[860px]:hidden h-[76px] bg-[#5A1520]" aria-hidden="true" />
     </>
   );
 }

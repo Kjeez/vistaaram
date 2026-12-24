@@ -6,7 +6,7 @@ import { useCustomer } from "@/context/CustomerContext";
 import { getProductId } from "@/lib/medusa";
 
 /** Heart toggle for the product page; sends guests to login and back. */
-export default function WishlistButton({ className = "" }: { className?: string }) {
+export default function WishlistButton({ className = "", handle }: { className?: string; /** Medusa product handle; defaults to the Sambrani cups. */ handle?: string }) {
   const { customer, wishlist, toggleWishlist } = useCustomer();
   const router = useRouter();
   const pathname = usePathname();
@@ -14,8 +14,8 @@ export default function WishlistButton({ className = "" }: { className?: string 
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    getProductId().then(setProductId);
-  }, []);
+    getProductId(handle).then(setProductId);
+  }, [handle]);
 
   const saved = productId ? wishlist.has(productId) : false;
 

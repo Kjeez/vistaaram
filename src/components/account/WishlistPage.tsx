@@ -6,11 +6,19 @@ import Link from "next/link";
 import { useCustomer } from "@/context/CustomerContext";
 import { errorMessage, fetchWishlist, WishlistEntry } from "@/lib/account";
 import { PRODUCT_HANDLE } from "@/lib/medusa";
+import { productContent } from "@/data/content";
+import { getSimpleProduct } from "@/data/editorial";
 import { AccountShell, Card, Loading, Notice, PageTitle, primaryButtonClass } from "./ui";
 
 /** Storefront URL for a Medusa product handle (the site uses its own SEO slug). */
 function productPath(handle: string) {
   return handle === PRODUCT_HANDLE ? "/product/natural-sambrani-hawan-cup" : `/product/${handle}`;
+}
+
+/** The photo used on the product's own page, else the one stored in Medusa. */
+function productPhoto(handle: string, thumbnail?: string | null) {
+  if (handle === PRODUCT_HANDLE) return productContent.images[0].src;
+  return getSimpleProduct(handle)?.image ?? (thumbnail || productContent.images[0].src);
 }
 
 function Wishlist() {
@@ -57,9 +65,10 @@ function Wishlist() {
               <Card key={product_id} className="!p-4 flex gap-4 items-center">
                 <Link href={productPath(product!.handle)} className="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-white border border-[#E6DED2]">
                   <Image
-                    src={product!.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || "/images/product/sambrani-box-ritual.jpg"}
+                    src={productPhoto(product!.handle, product!.thumbnail)}
                     alt={product!.title}
                     fill
+                    sizes="80px"
                     className="object-cover"
                   />
                 </Link>

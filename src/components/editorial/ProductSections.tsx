@@ -7,7 +7,7 @@ import { Eyebrow, RuledItem, Title, containerClass, textLinkClass } from "./ui";
 
 const SECTION_PAD = "py-[clamp(72px,9vw,128px)]";
 
-const SUB_NAV = [
+const SAMBRANI_NAV = [
   { href: "#details", label: "Details" },
   { href: "#inside", label: "What's inside" },
   { href: "#how", label: "How to use" },
@@ -18,11 +18,11 @@ const SUB_NAV = [
 ];
 
 /** In-page section links; sticks under the main navbar. */
-export function ProductSubNav() {
+export function ProductSubNav({ links = SAMBRANI_NAV }: { links?: { href: string; label: string }[] }) {
   return (
     <nav aria-label="Product sections" className="sticky top-[64px] sm:top-[72px] z-30 bg-[#FAF6EE] border-y border-[#E6D9C2]">
       <div className={`${containerClass} flex gap-7 overflow-x-auto whitespace-nowrap text-[14px] font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
-        {SUB_NAV.map((l) => (
+        {links.map((l) => (
           <a key={l.href} href={l.href} className="py-4 text-[#2A1B18] hover:text-[#7A1F2B] transition-colors">
             {l.label}
           </a>
@@ -32,15 +32,15 @@ export function ProductSubNav() {
   );
 }
 
-/** Ingredients and pack facts, as printed on the back of the box. */
-export function DetailsSection() {
+/** Product facts table. Defaults to the Sambrani ingredients and pack facts, as printed on the back of the box. */
+export function DetailsSection({ details = sambraniDetails }: { details?: { label: string; value: string }[] }) {
   return (
     <section id="details" className="scroll-mt-[130px]">
       <div className={`${containerClass} py-[clamp(56px,7vw,96px)]`}>
         <Eyebrow>Details</Eyebrow>
         <Title size="sm" className="mt-3">Product details</Title>
         <dl className="mt-6 border-t border-[#E6D9C2]">
-          {sambraniDetails.map((d) => (
+          {details.map((d) => (
             <div key={d.label} className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-x-6 gap-y-1 py-4 border-b border-[#E6D9C2]">
               <dt className="text-[14px] font-semibold text-[#7A1F2B] sm:pt-0.5">{d.label}</dt>
               <dd className="text-[16px] leading-relaxed text-[#2A1B18]">{d.value}</dd>
@@ -52,19 +52,21 @@ export function DetailsSection() {
   );
 }
 
-export function InsideSection() {
+type InsideContent = { eyebrow: string; title: string[]; intro: string; items: { n: string; title: string; text?: string }[] };
+
+export function InsideSection({ content = insideContent }: { content?: InsideContent }) {
   return (
     <section id="inside" className="bg-[#FFFDF8] scroll-mt-[130px]">
       <div className={`${containerClass} ${SECTION_PAD}`}>
-        <Eyebrow>{insideContent.eyebrow}</Eyebrow>
+        <Eyebrow>{content.eyebrow}</Eyebrow>
         <Title size="xl" className="mt-3.5">
-          {insideContent.title[0]}
+          {content.title[0]}
           <br />
-          {insideContent.title[1]}
+          {content.title[1]}
         </Title>
-        <p className="text-[18px] leading-[1.65] text-[#4A3A34] mt-5 max-w-[560px]">{insideContent.intro}</p>
+        <p className="text-[18px] leading-[1.65] text-[#4A3A34] mt-5 max-w-[560px]">{content.intro}</p>
         <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-9">
-          {insideContent.items.map((it) => (
+          {content.items.map((it) => (
             <RuledItem key={it.title} n={it.n} title={it.title} text={it.text} />
           ))}
         </div>
@@ -85,21 +87,29 @@ export function ArchImage({ src, alt, maxW = "max-w-[400px]", dark = false, prio
   );
 }
 
-export function HowToUseSection() {
+export function HowToUseSection({
+  steps = howToUseSteps,
+  title = "Three steps to a fragrant puja",
+  image = { src: "/images/how-to-use-altar.jpg", alt: "Sambrani Hawan Cup smoking on a puja thali beside the Vistaaram box" },
+}: {
+  steps?: { title: string; text?: string }[];
+  title?: string;
+  image?: { src: string; alt: string };
+}) {
   return (
     <section id="how" className="bg-[#FAF6EE] scroll-mt-[130px]">
       <div className={`${containerClass} ${SECTION_PAD} grid grid-cols-1 min-[860px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}>
-        <ArchImage src="/images/how-to-use-altar.jpg" alt="Sambrani Hawan Cup smoking on a puja thali beside the Vistaaram box" />
+        <ArchImage src={image.src} alt={image.alt} />
         <div>
           <Eyebrow>How to use</Eyebrow>
-          <Title className="mt-3.5">Three steps to a fragrant puja</Title>
+          <Title className="mt-3.5">{title}</Title>
           <ol className="mt-10 flex flex-col">
-            {howToUseSteps.map((s, i) => (
-              <li key={s.title} className={`flex gap-6 py-[22px] border-t border-[#D9C49A] ${i === howToUseSteps.length - 1 ? "border-b" : ""}`}>
+            {steps.map((s, i) => (
+              <li key={s.title} className={`flex gap-6 py-[22px] border-t border-[#D9C49A] ${i === steps.length - 1 ? "border-b" : ""}`}>
                 <span className="font-display italic text-[34px] leading-none text-[#8A6526] w-10 shrink-0">{i + 1}</span>
                 <div>
                   <div className="font-display text-[22px] text-[#2A1B18]">{s.title}</div>
-                  <div className="text-[15px] text-[#66544D] mt-1">{s.text}</div>
+                  {s.text && <div className="text-[15px] text-[#66544D] mt-1">{s.text}</div>}
                 </div>
               </li>
             ))}
@@ -175,7 +185,7 @@ function GoogleG() {
   );
 }
 
-export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
+export function VoicesSection({ id = "voices", title = "What Our Customers Say" }: { id?: string; title?: string } = {}) {
   const stats = [
     { value: socialProof.homes, label: "homes worldwide" },
     { value: socialProof.rating, star: true, label: `from ${socialProof.googleReviewCount} Google reviews` },
@@ -186,7 +196,7 @@ export function VoicesSection({ id = "voices" }: { id?: string } = {}) {
         <div className="flex flex-wrap justify-between items-end gap-x-12 gap-y-7">
           <div>
             <Eyebrow>Real reviews from across the world</Eyebrow>
-            <Title className="mt-3.5">What Our Customers Say</Title>
+            <Title className="mt-3.5">{title}</Title>
           </div>
           <div className="flex flex-wrap gap-x-10 gap-y-5">
             {stats.map((s) => (

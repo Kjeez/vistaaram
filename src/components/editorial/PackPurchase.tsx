@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCart } from "@/context/CartContext";
+import { packCartFields, simpleCartFields, useCart } from "@/context/CartContext";
 import { PACK_OPTIONS, ProductPackOption } from "@/lib/medusa";
 import { PRODUCT_PATH } from "@/lib/site";
 import { pincodeCheckContent, productContent, storePolicy } from "@/data/content";
-import { productHighlights, shopTrust, socialProof } from "@/data/editorial";
+import { productHighlights, shopTrust, socialProof, type SimpleProduct } from "@/data/editorial";
 import WishlistButton from "@/components/ui/WishlistButton";
 
 const fmt = (n: number) => n.toLocaleString("en-IN");
@@ -55,10 +55,14 @@ function PackOption({ pack, selected, onSelect }: { pack: ProductPackOption; sel
 /**
  * Product gallery + pack picker + add to cart, as drawn in the design.
  * "product" is the full product page buy box; "shop" is the spotlight card on /shop.
+ * Sells the Sambrani packs unless given a single-price `product` (Dhuni, Cotton Wick).
  */
-export default function PackPurchase({ variant, mobileBar = true }: { variant: Variant; mobileBar?: boolean }) {
+export default function PackPurchase({ variant, mobileBar = true, product }: { variant: Variant; mobileBar?: boolean; product?: SimpleProduct }) {
   const isProduct = variant === "product";
-  const images = isProduct ? productContent.images : productContent.images.slice(0, 4);
+  const name = product?.name ?? productContent.name;
+  const badge = product ? "New" : "Bestseller";
+  const highlights = product ? product.highlights.slice(0, 3) : productHighlights;
+  const images = product?.gallery ?? (isProduct ? productContent.images : productContent.images.slice(0, 4));
   const [packIndex, setPackIndex] = useState(isProduct ? 0 : 1);
   const [qty, setQty] = useState(1);
   const [img, setImg] = useState(0);
@@ -71,7 +75,17 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
-  const pack = PACK_OPTIONS[packIndex];
+  const sambraniPack = PACK_OPTIONS[packIndex];
+  const pack = product
+    ? {
+        name: product.packLabel ?? "1 piece",
+        price: product.price,
+        mrp: product.mrp ?? product.price,
+        savingsPercent: product.mrp ? Math.round((1 - product.price / product.mrp) * 100) : 0,
+        tagline: product.description,
+        freeShipping: false,
+      }
+    : sambraniPack;
   const total = pack.price * qty;
   const freeShip = pack.freeShipping || total >= storePolicy.freeShippingThreshold;
 
@@ -95,16 +109,11 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
     if (adding) return;
     setAdding(true);
     try {
-      await addItem({
-        id: `sambrani-cup-${pack.id}`,
-        name: `${productContent.name} — ${pack.name}`,
-        variantId: pack.variantId,
-        price: pack.price,
-        originalPrice: pack.mrp,
-        quantity: qty,
-        image: productContent.images[0].src,
-        subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
-      });
+      await addItem(
+        product
+          ? { id: product.slug, ...simpleCartFields(product), quantity: qty }
+          : { id: `sambrani-cup-${sambraniPack.id}`, ...packCartFields(sambraniPack), quantity: qty },
+      );
     } catch {
       showToast(false, "Couldn't add to cart. Please try again.");
     } finally {
@@ -118,7 +127,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
       <div className="relative aspect-square rounded-lg overflow-hidden bg-[#EFE5D3]">
         <Image src={images[img].src} alt={images[img].alt} fill priority sizes="(max-width: 860px) 100vw, 55vw" className="object-cover" />
         <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-3 py-[7px] rounded-[14px]">
-          Bestseller
+          {badge}
         </span>
       </div>
       <div className={images.length < 2 ? "hidden" : "grid grid-cols-6 gap-2"}>
@@ -142,7 +151,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
       <div className="relative aspect-square rounded-lg overflow-hidden bg-[#EFE5D3]">
         <Image src={images[img].src} alt={images[img].alt} fill sizes="(max-width: 860px) 100vw, 50vw" className="object-cover" />
         <span className="absolute top-4 left-4 bg-[#7A1F2B] text-[#FAF1E4] text-[11px] font-semibold tracking-[0.14em] uppercase px-3 py-[7px] rounded-[14px]">
-          Bestseller
+          {badge}
         </span>
       </div>
       <div className={images.length < 2 ? "hidden" : "grid grid-cols-4 gap-3"}>
@@ -166,10 +175,14 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
   const priceRow = (
     <div className={`flex items-baseline flex-wrap gap-3 ${isProduct ? "mt-6" : "mt-7 pt-6 border-t border-[#E6D9C2]"}`}>
       <span className={`${isProduct ? "text-[42px]" : "text-[40px]"} font-semibold text-[#2A1B18] tracking-[-0.01em] leading-none`}>₹{fmt(pack.price)}</span>
-      <span className="text-[18px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
-      <span className="text-[13px] font-semibold bg-[#F1E2BF] text-[#5E4313] px-2.5 py-1 rounded-xl">
-        {isProduct ? `You save ₹${fmt(pack.mrp - pack.price)} (${pack.savingsPercent}% off)` : `${pack.savingsPercent}% off`}
-      </span>
+      {pack.mrp > pack.price && (
+        <>
+          <span className="text-[18px] text-[#8C7B73] line-through">₹{fmt(pack.mrp)}</span>
+          <span className="text-[13px] font-semibold bg-[#F1E2BF] text-[#5E4313] px-2.5 py-1 rounded-xl">
+            {isProduct ? `You save ₹${fmt(pack.mrp - pack.price)} (${pack.savingsPercent}% off)` : `${pack.savingsPercent}% off`}
+          </span>
+        </>
+      )}
     </div>
   );
 
@@ -185,13 +198,20 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
         <div>
           {isProduct ? (
             <>
-              <p className="text-[12px] tracking-[0.24em] uppercase text-[#8A6526] font-semibold">From the sacred valley</p>
-              <h1 className="font-display font-medium text-[clamp(38px,4.2vw,56px)] leading-[1.04] text-[#7A1F2B] mt-3">{productContent.name}</h1>
-              <a href="#voices" className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3.5 text-[14px] text-[#4A3A34]">
-                <Stars />
-                <span className="font-semibold">{socialProof.rating}</span>
-                <span className="border-b border-[#D9C49A]">from {socialProof.homes} homes</span>
-              </a>
+              <p className="text-[12px] tracking-[0.24em] uppercase text-[#8A6526] font-semibold">{product?.category ?? "From the sacred valley"}</p>
+              <h1 className="font-display font-medium text-[clamp(38px,4.2vw,56px)] leading-[1.04] text-[#7A1F2B] mt-3">{name}</h1>
+              {product ? (
+                // The 5-star Google rating is for the Sambrani cups and the brand, so it isn't claimed here.
+                <a href="#reviews" className="inline-block mt-3.5 text-[14px] text-[#4A3A34] border-b border-[#D9C49A]">
+                  Read or write a review
+                </a>
+              ) : (
+                <a href="#voices" className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3.5 text-[14px] text-[#4A3A34]">
+                  <Stars />
+                  <span className="font-semibold">{socialProof.rating}</span>
+                  <span className="border-b border-[#D9C49A]">from {socialProof.homes} homes</span>
+                </a>
+              )}
             </>
           ) : (
             <>
@@ -227,7 +247,7 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
 
           {isProduct && (
             <div className="grid grid-cols-3 mt-4 sm:mt-6 border-y border-[#E6D9C2]">
-              {productHighlights.map((h, i) => (
+              {highlights.map((h, i) => (
                 <div key={h} className={`px-1.5 sm:px-2 py-2.5 sm:py-4 flex items-center justify-center text-center text-[12px] sm:text-[14px] leading-tight font-medium text-[#2A1B18] ${i === 1 ? "border-x border-[#E6D9C2]" : ""}`}>
                   {h}
                 </div>
@@ -235,12 +255,16 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
             </div>
           )}
 
-          <p className="text-[12px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-7">Choose your pack</p>
-          <div role="radiogroup" aria-label="Pack size" className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-4">
-            {PACK_OPTIONS.map((p, i) => (
-              <PackOption key={p.id} pack={p} selected={i === packIndex} onSelect={() => setPackIndex(i)} />
-            ))}
-          </div>
+          {!product && (
+            <>
+              <p className="text-[12px] tracking-[0.2em] uppercase text-[#8A6526] font-semibold mt-7">Choose your pack</p>
+              <div role="radiogroup" aria-label="Pack size" className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-4">
+                {PACK_OPTIONS.map((p, i) => (
+                  <PackOption key={p.id} pack={p} selected={i === packIndex} onSelect={() => setPackIndex(i)} />
+                ))}
+              </div>
+            </>
+          )}
 
           <div className="flex gap-2.5 mt-5">
             <div className="flex items-center h-[56px] border border-[#D9C49A] rounded-full shrink-0">
@@ -261,10 +285,12 @@ export default function PackPurchase({ variant, mobileBar = true }: { variant: V
             >
               {adding ? "Adding…" : <>Add to cart<span className="hidden sm:inline"> — ₹{fmt(total)}</span></>}
             </button>
-            {isProduct && <WishlistButton className="!h-[56px] !w-[56px] !border-[#D9C49A] !bg-transparent" />}
+            {isProduct && <WishlistButton handle={product?.slug} className="!h-[56px] !w-[56px] !border-[#D9C49A] !bg-transparent" />}
           </div>
           <p className={`text-[14px] mt-3 text-center ${freeShip ? "text-[#3F6B47]" : "text-[#66544D]"}`}>
-            {freeShip ? "✓ Free shipping on this order" : "+ Shipping · Free shipping with Pack of 2"}
+            {freeShip ? "✓ Free shipping on this order" : product
+                ? `+ Shipping · Free shipping on orders above ₹${storePolicy.freeShippingThreshold}`
+                : "+ Shipping · Free shipping with Pack of 2"}
           </p>
 
           {isProduct ? (

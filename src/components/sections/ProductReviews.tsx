@@ -46,7 +46,7 @@ function DiyaIcon() {
 const inputClass =
   "w-full rounded-lg border border-[#E5DCC8] bg-white px-4 py-3 text-[15px] text-[#4A3728] placeholder:text-[#B0A090] outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20";
 
-function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted: () => void }) {
+function ReviewForm({ productId, placeholder, onSubmitted }: { productId: string; placeholder: string; onSubmitted: () => void }) {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [title, setTitle] = useState("");
@@ -99,7 +99,7 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
           value={content}
           maxLength={2000}
           onChange={(e) => setContent(e.target.value)}
-          placeholder="How was the fragrance, the smoke, the burn time?"
+          placeholder={placeholder}
         />
       </label>
       {error && <p className="text-[13px] text-red-600">{error}</p>}
@@ -114,7 +114,17 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
   );
 }
 
-export default function ProductReviews() {
+/** Approved reviews of one product, with the write-a-review form. Defaults to the Sambrani cups. */
+export default function ProductReviews({
+  handle,
+  emptyText = "Tried our Sambrani cups? Tell other devotees what you thought.",
+  placeholder = "How was the fragrance, the smoke, the burn time?",
+}: {
+  /** Medusa product handle. */
+  handle?: string;
+  emptyText?: string;
+  placeholder?: string;
+}) {
   const { customer } = useCustomer();
   const pathname = usePathname();
   const [productId, setProductId] = useState<string | null>(null);
@@ -127,7 +137,7 @@ export default function ProductReviews() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const id = await getProductId();
+      const id = await getProductId(handle);
       if (!id || cancelled) return;
       setProductId(id);
       try {
@@ -142,7 +152,7 @@ export default function ProductReviews() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [handle]);
 
   useEffect(() => {
     if (!customer || !productId) return;
@@ -168,6 +178,7 @@ export default function ProductReviews() {
     <div className="w-full max-w-[560px] mx-auto bg-white border border-[#E6DED2] rounded-[12px] p-6">
       <ReviewForm
         productId={productId}
+        placeholder={placeholder}
         onSubmitted={() => {
           setWriting(false);
           setSubmitted(true);
@@ -232,7 +243,7 @@ export default function ProductReviews() {
               <DiyaIcon />
             </div>
             <h3 className="font-display text-[#751E29] text-[22px] font-medium mb-3">Be one of our first reviewers</h3>
-            <p className="text-[#5A4F46] text-[15px] mb-6">Tried our Sambrani cups? Tell other devotees what you thought.</p>
+            <p className="text-[#5A4F46] text-[15px] mb-6">{emptyText}</p>
             {writeAction}
           </div>
         )}

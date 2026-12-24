@@ -47,12 +47,12 @@ export const textLinkClass =
 export const containerClass = "site-container";
 
 /** Numbered item with a gold top rule (ingredients, promises, process steps). */
-export function RuledItem({ n, title, text, dark = false, titleClass = "text-[24px]" }: { n: string; title: string; text: string; dark?: boolean; titleClass?: string }) {
+export function RuledItem({ n, title, text, dark = false, titleClass = "text-[24px]" }: { n: string; title: string; text?: string; dark?: boolean; titleClass?: string }) {
   return (
     <div className={`border-t pt-5 ${dark ? "border-[#E2BE72]/35" : "border-[#D9C49A]"}`}>
       <span className={`font-display italic ${dark ? "text-[#E2BE72]" : "text-[#8A6526]"}`}>{n}</span>
       <h3 className={`font-display font-medium mt-2 ${titleClass} ${dark ? "text-[#FAF1E4]" : "text-[#2A1B18]"}`}>{title}</h3>
-      <p className={`text-[15px] leading-relaxed mt-1.5 ${dark ? "text-[#EAD8C8]" : "text-[#66544D]"}`}>{text}</p>
+      {text && <p className={`text-[15px] leading-relaxed mt-1.5 ${dark ? "text-[#EAD8C8]" : "text-[#66544D]"}`}>{text}</p>}
     </div>
   );
 }

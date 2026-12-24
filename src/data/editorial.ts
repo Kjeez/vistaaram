@@ -109,6 +109,12 @@ export const madeSteps = [
   { caption: "Ready for your evening puja", image: "/images/process_step_6.jpg" },
 ];
 
+/** Payment and delivery answers for products other than the Sambrani packs. */
+export const orderFaqs = [
+  { q: "How do I pay?", a: "All orders are paid online in advance by UPI, card or net banking." },
+  { q: "How long does shipping take?", a: `Dispatch in 24 hours; delivered in ${deliveryTime}. Shipping is free on orders above ₹${freeShippingThreshold}.` },
+];
+
 export const shortFaqs = [
   {
     q: "How long does one cup burn?",
@@ -294,6 +300,10 @@ export type SimpleProduct = {
   about: string[];
   highlights: string[];
   howToUse: string[];
+  /** Photo beside the how-to-use steps. */
+  howToUseImage: { src: string; alt: string };
+  /** Hint inside the review box. */
+  reviewPlaceholder: string;
   /** Product photos for the gallery; the first is the main photo. */
   gallery: { src: string; alt: string }[];
   specs: { label: string; value: string }[];
@@ -322,6 +332,8 @@ export const simpleProducts: SimpleProduct[] = [
       "Close the lid and let the fragrance fill the room.",
       "Let it cool fully before emptying the ash.",
     ],
+    howToUseImage: { src: "/images/product/dhuni-lifestyle-v2.jpg", alt: "Vistaaram Dhuni smoking on a wooden board beside sambrani" },
+    reviewPlaceholder: "How is the build, the handle, the way the smoke spreads?",
     gallery: [
       { src: "/images/product/dhuni-table.jpg", alt: "Vistaaram Dhuni with sambrani smoke on a wooden table" },
       { src: "/images/product/dhuni-angle.jpg", alt: "Dhuni with lattice lid and wooden handle, side angle" },
@@ -360,6 +372,8 @@ export const simpleProducts: SimpleProduct[] = [
       "Set it in your diya — the round base keeps it standing straight, no pressing or propping needed.",
       "Light the tip and enjoy a calm, clean flame.",
     ],
+    howToUseImage: { src: "/images/product/cotton-wick-lifestyle.jpg", alt: "Vistaaram Cotton Wick pack beside a lit brass diya" },
+    reviewPlaceholder: "How steady was the flame? Did the wicks stand upright?",
     gallery: [
       { src: "/images/product/wick-diya.jpg", alt: "Vistaaram Natural Cotton Wick pack beside a lit brass diya with a wick standing upright" },
       { src: "/images/product/cotton-wick-lifestyle.jpg", alt: "Vistaaram Cotton Wick pack beside a lit brass diya" },

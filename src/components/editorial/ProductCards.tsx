@@ -5,23 +5,24 @@ import { homeProducts } from "@/data/editorial";
 import ProductCard from "./ProductCard";
 import { Eyebrow, Title, containerClass, textLinkClass } from "./ui";
 
-/** Homepage "Our Products": one simple card per product; full details live on each product page. */
-export default function ProductCards({ id = "products" }: { id?: string }) {
+/** "Our Products": one simple card per product. Product pages pass their own path as `exclude`. */
+export default function ProductCards({ id = "products", title = "Sacred essentials", exclude }: { id?: string; title?: string; exclude?: string }) {
+  const products = homeProducts.filter((p) => !exclude || p.href !== exclude);
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="bg-[#FAF6EE] scroll-mt-20">
       <div className={`${containerClass} pt-[clamp(48px,7vw,96px)] pb-[clamp(56px,8vw,104px)]`}>
         <div className="flex flex-wrap justify-between items-end gap-4">
           <div>
             <Eyebrow>Our products</Eyebrow>
-            <Title id={`${id}-title`} size="md" className="mt-3">Sacred essentials</Title>
+            <Title id={`${id}-title`} size="md" className="mt-3">{title}</Title>
           </div>
           <Link href="/shop" className={textLinkClass}>
             View all products →
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
-          {homeProducts.map((p) => {
+        <div className={`mt-10 grid grid-cols-1 sm:grid-cols-2 ${exclude ? "" : "lg:grid-cols-3"} gap-x-7 gap-y-10`}>
+          {products.map((p) => {
             if (p.href) return <ProductCard key={p.name} product={p} href={p.href} />;
             const card = (
               <>

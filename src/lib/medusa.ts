@@ -102,18 +102,22 @@ export const medusa = new Medusa({
 /** Medusa handle of the sambrani cup product (see backend seed-vistaaram.ts). */
 export const PRODUCT_HANDLE = "sambrani-cup"
 
-let productIdPromise: Promise<string | null> | null = null
+const productIds = new Map<string, Promise<string | null>>()
 
-/** Resolves the Medusa product id behind the storefront's single product page. */
-export function getProductId(): Promise<string | null> {
-  productIdPromise ??= medusa.store.product
-    .list({ handle: PRODUCT_HANDLE, fields: "id" })
-    .then(({ products }) => products[0]?.id ?? null)
-    .catch(() => {
-      productIdPromise = null;
-      return null;
-    });
-  return productIdPromise;
+/** Resolves a product's Medusa id from its handle (IDs differ per database). */
+export function getProductId(handle: string = PRODUCT_HANDLE): Promise<string | null> {
+  let id = productIds.get(handle)
+  if (!id) {
+    id = medusa.store.product
+      .list({ handle, fields: "id" })
+      .then(({ products }) => products[0]?.id ?? null)
+      .catch(() => {
+        productIds.delete(handle)
+        return null
+      })
+    productIds.set(handle, id)
+  }
+  return id
 }
 
 export default medusa
