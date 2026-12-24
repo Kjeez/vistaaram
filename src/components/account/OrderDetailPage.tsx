@@ -1,6 +1,6 @@
 "use client";
 
-import { itemPhoto } from "@/context/CartContext";
+import { useItemPhoto } from "@/context/CatalogContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,6 +123,7 @@ function ReturnRequest({ order, onDone }: { order: Order; onDone: () => void }) 
 }
 
 function OrderDetail({ orderId }: { orderId: string }) {
+  const itemPhoto = useItemPhoto();
   const [order, setOrder] = useState<Order | null>(null);
   // When the order was fetched; the return window is measured from here, not during render.
   const [loadedAt, setLoadedAt] = useState(0);

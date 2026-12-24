@@ -4,7 +4,6 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 const VARIANT_SKUS: Record<string, string> = {
   NEXT_PUBLIC_VARIANT_BOX_1: "VIST-SAMB-1",
   NEXT_PUBLIC_VARIANT_BOX_2: "VIST-SAMB-2",
-  NEXT_PUBLIC_VARIANT_BOX_4: "VIST-SAMB-4",
   NEXT_PUBLIC_VARIANT_DHUNI: "VIST-DHUNI-1",
   NEXT_PUBLIC_VARIANT_COTTON_WICK: "VIST-WICK-300",
 }

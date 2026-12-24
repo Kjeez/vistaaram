@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Vistaaram — Natural Sambrani Hawan Cup from Devbhoomi, Uttarakhand",
   description:
-    "Experience divine fragrance with Vistaaram's 100% natural Sambrani Hawan Cup. Handcrafted in Uttarakhand with temple flowers, cow dung, and sacred herbs. Charcoal-free, chemical-free. ₹300 with free shipping.",
+    "Experience divine fragrance with Vistaaram's 100% natural Sambrani Hawan Cup. Handcrafted in Uttarakhand with temple flowers, cow dung, and sacred herbs. Charcoal-free, chemical-free.",
   keywords: [
     "sambrani",
     "hawan cup",
@@ -66,9 +66,11 @@ export const metadata: Metadata = {
 };
 
 import { CartProvider } from "@/context/CartContext";
+import { CatalogProvider } from "@/context/CatalogContext";
+import { getCatalog } from "@/lib/catalog-server";
 import { CustomerProvider } from "@/context/CustomerContext";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -76,14 +78,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col bg-cream text-ink font-body">
         <Analytics />
-        <CartProvider>
-          <CustomerProvider>
-            <ScrollToTop />
-            <ScrollTriggerRefresh />
-            {children}
-            <CartDrawer />
-          </CustomerProvider>
-        </CartProvider>
+        <CatalogProvider products={await getCatalog()}>
+          <CartProvider>
+            <CustomerProvider>
+              <ScrollToTop />
+              <ScrollTriggerRefresh />
+              {children}
+              <CartDrawer />
+            </CustomerProvider>
+          </CartProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

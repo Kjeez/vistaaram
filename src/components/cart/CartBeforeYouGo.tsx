@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
+import { useCatalog } from "@/context/CatalogContext";
 import { suggestionsFor, type Suggestion } from "./suggestions";
 
 /** Products not in the cart yet, each with an Add to cart button. */
 export default function CartBeforeYouGo() {
   const { items, addItem } = useCart();
   const [adding, setAdding] = useState<string | null>(null);
-  const suggestions = suggestionsFor(items);
+  const suggestions = suggestionsFor(useCatalog(), items);
 
   if (suggestions.length === 0) return null;
 

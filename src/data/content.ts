@@ -207,37 +207,6 @@ export const whyVistaaramContent = {
   ] as USP[],
 };
 
-/* ────────────── Product PDP ────────────── */
-
-export const productContent: Product = {
-  name: "Natural Sambrani Hawan Cup",
-  tagline: "Sacred Fragrance for Your Daily Rituals",
-  description:
-    "Handcrafted in Devbhoomi Uttarakhand using temple flowers, cow dung, and natural herbs. Each cup burns for 20-25 minutes, releasing a divine fragrance that purifies your home and elevates your spiritual practice. Completely free from charcoal, chemicals, and synthetic additives.",
-  price: 300,
-  mrp: 400,
-  discount: "25% OFF",
-  images: [
-    { src: "/images/product/sambrani-box-ritual.jpg", alt: "Vistaaram Natural Sambrani Hawan Cup box of 12 cups with a lit hawan cup and puja samagri" },
-    { src: "/images/product/sambrani-usp.jpg", alt: "Why Vistaaram: temple flowers, Badri cow dung, 12+ natural ingredients, charcoal free, chemical free, made in Uttarakhand" },
-    { src: "/images/product/sambrani-how-v2.jpg", alt: "How to use: tilt the cup and light it, blow out the flame, let it fill your home" },
-    { src: "/images/product/sambrani-inside.jpg", alt: "What's inside: temple flowers, Badri cow dung, Bhimseni camphor, sacred herbs and resins" },
-    { src: "/images/product/sambrani-compare.jpg", alt: "Vistaaram Hawan Cup compared with low-quality hawan cups" },
-    { src: "/images/product/sambrani-altar.jpg", alt: "Sambrani Hawan Cup box with a smoking cup and brass diya in a home temple" },
-  ],
-  features: [
-    "12 cups per pack",
-    "20-25 min burn time",
-    "100% charcoal-free",
-    "Chemical-free formula",
-    "Temple flowers & cow dung",
-    "Handcrafted in Uttarakhand",
-  ],
-  cta: "Add to Cart — ₹300",
-  ctaLink: "#",
-  badge: "Best Seller",
-};
-
 /* ────────────── How to Use ────────────── */
 
 export const howToUseContent = {

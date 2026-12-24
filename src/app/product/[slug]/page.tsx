@@ -18,81 +18,88 @@ import {
   RitualsSection,
   VoicesSection,
 } from "@/components/editorial/ProductSections";
-import { getSimpleProduct, shortFaqs, simpleProducts } from "@/data/editorial";
-import SimpleProductPage from "@/components/editorial/SimpleProductPage";
-import { productContent } from "@/data/content";
-import { PACK_OPTIONS } from "@/lib/medusa";
-import { PRODUCT_PATH, SITE_URL } from "@/lib/site";
+import { productPath, type CatalogProduct } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-server";
+import { SITE_URL } from "@/lib/site";
 
-const PRODUCT_SLUG = PRODUCT_PATH.split("/").pop()!;
+type Props = { params: Promise<{ slug: string }> };
 
-const sambraniMetadata: Metadata = {
-  title: `${productContent.name} | Vistaaram`,
-  description: productContent.description,
-  alternates: { canonical: PRODUCT_PATH },
-  openGraph: {
-    type: "website",
-    url: PRODUCT_PATH,
-    title: `${productContent.name} | Vistaaram`,
-    description: productContent.description,
-    images: [{ url: productContent.images[0].src, alt: productContent.name }],
-  },
-};
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+async function getProduct({ params }: Props) {
   const { slug } = await params;
-  const simple = getSimpleProduct(slug);
-  if (!simple) return sambraniMetadata;
-  const path = `/product/${simple.slug}`;
+  return (await getCatalog()).find((p) => p.slug === slug) ?? notFound();
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const product = await getProduct(props);
+  const title = `${product.title} | Vistaaram`;
+  const description = product.page.searchText || product.page.cardText;
   return {
-    title: `${simple.name} | Vistaaram`,
-    description: simple.description,
-    alternates: { canonical: path },
+    title,
+    description,
+    alternates: { canonical: productPath(product) },
     openGraph: {
       type: "website",
-      url: path,
-      title: `${simple.name} | Vistaaram`,
-      description: simple.description,
-      images: [{ url: simple.image, alt: simple.name }],
+      url: productPath(product),
+      title,
+      description,
+      images: [{ url: product.images[0].url, alt: product.title }],
     },
   };
 }
 
-export function generateStaticParams() {
-  return [{ slug: PRODUCT_SLUG }, ...simpleProducts.map((p) => ({ slug: p.slug }))];
+export async function generateStaticParams() {
+  return (await getCatalog()).map(({ slug }) => ({ slug }));
 }
 
-// Structured data for Google Shopping / rich results, rendered into the server HTML.
-const productJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: productContent.name,
-  description: productContent.description,
-  image: productContent.images.map((img) => `${SITE_URL}${img.src}`),
-  brand: { "@type": "Brand", name: "Vistaaram" },
-  offers: {
-    "@type": "AggregateOffer",
-    url: `${SITE_URL}${PRODUCT_PATH}`,
-    priceCurrency: "INR",
-    lowPrice: Math.min(...PACK_OPTIONS.map((p) => p.price)),
-    highPrice: Math.max(...PACK_OPTIONS.map((p) => p.price)),
-    offerCount: PACK_OPTIONS.length,
-    availability: "https://schema.org/InStock",
-    itemCondition: "https://schema.org/NewCondition",
-  },
-};
+/** Structured data for Google Shopping / rich results. */
+function productJsonLd(product: CatalogProduct) {
+  const prices = product.variants.map((v) => v.price);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.page.searchText || product.page.cardText,
+    image: product.images.map((img) => new URL(img.url, SITE_URL).href),
+    brand: { "@type": "Brand", name: "Vistaaram" },
+    offers: {
+      ...(prices.length > 1
+        ? { "@type": "AggregateOffer", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length }
+        : { "@type": "Offer", price: prices[0] }),
+      url: `${SITE_URL}${productPath(product)}`,
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+}
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const simple = getSimpleProduct(slug);
-  if (simple) return <SimpleProductPage product={simple} />;
-  if (slug !== PRODUCT_SLUG) notFound();
+/** Every product's page. The text comes from its "Website page" form in Medusa; empty sections are left out. */
+export default async function ProductPage(props: Props) {
+  const product = await getProduct(props);
+  const { page } = product;
+  const show = {
+    details: page.details.length > 0,
+    inside: Boolean(page.about.title || page.about.items.length),
+    how: page.howToUse.steps.length > 0,
+    rituals: page.rituals.cards.length > 0,
+    process: page.process.steps.length > 0,
+    faq: page.faqs.length > 0,
+  };
+  const links = [
+    show.details && { href: "#details", label: "Details" },
+    show.inside && { href: "#inside", label: page.about.menuLabel || "About" },
+    show.how && { href: "#how", label: "How to use" },
+    show.rituals && { href: "#rituals", label: "Rituals" },
+    show.process && { href: "#process", label: "How it's made" },
+    { href: page.google ? "#voices" : "#reviews", label: "Reviews" },
+    show.faq && { href: "#faq", label: "FAQ" },
+  ].filter((l) => l !== false);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)).replace(/</g, "\\u003c") }}
       />
       <Navbar />
       <PageTransition>
@@ -103,24 +110,28 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <span>/</span>
               <Link href="/shop" className="hover:text-[#7A1F2B]">Products</Link>
               <span>/</span>
-              <span className="text-[#2A1B18]">{productContent.name}</span>
+              <span className="text-[#2A1B18]">{product.title}</span>
             </nav>
             <div className="mt-6">
-              <PackPurchase variant="product" />
+              <PackPurchase variant="product" product={product} />
             </div>
           </section>
 
-          <ProductSubNav />
-          <DetailsSection />
-          <InsideSection />
-          <HowToUseSection />
-          <RitualsSection />
-          <ProcessSection />
-          <VoicesSection />
-          {/* Real customer reviews (approved in the admin) and the write-a-review form. */}
-          <ProductReviews />
-          <FaqList id="faq" eyebrow="Common questions" faqs={shortFaqs} moreHref="/#faq" />
-          <ProductCards id="more-products" title="You might also like" exclude={PRODUCT_PATH} />
+          <ProductSubNav links={links} />
+          {show.details && <DetailsSection details={page.details} />}
+          {show.inside && <InsideSection content={page.about} />}
+          {show.how && <HowToUseSection content={page.howToUse} />}
+          {show.rituals && <RitualsSection content={page.rituals} />}
+          {show.process && <ProcessSection content={page.process} />}
+          {/* Google reviews are about Vistaaram as a whole; this product's own reviews follow. */}
+          <VoicesSection title={page.google ? undefined : "What Customers Say About Vistaaram"} />
+          <ProductReviews
+            handle={product.handle}
+            emptyText={`Bought the ${product.title}? Tell other devotees what you thought.`}
+            placeholder={page.reviewHint || undefined}
+          />
+          {show.faq && <FaqList id="faq" eyebrow="Common questions" faqs={page.faqs} moreHref="/#faq" />}
+          <ProductCards id="more-products" title="You might also like" exclude={product.handle} />
           <ComingSoonStrip />
         </main>
       </PageTransition>

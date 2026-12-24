@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { toAnalyticsItem, useCart, type CartItem } from "@/context/CartContext";
 import { storePolicy } from "@/data/content";
 import { trackItems } from "@/lib/analytics";
+import { useCatalog } from "@/context/CatalogContext";
 import { suggestionsFor, type Suggestion } from "./suggestions";
 
 const MAX_QUANTITY = 20;
@@ -245,7 +246,7 @@ function Coupon() {
 function Suggestions() {
   const { items, addItem, closeCart } = useCart();
   const [adding, setAdding] = useState<string | null>(null);
-  const suggestions = suggestionsFor(items);
+  const suggestions = suggestionsFor(useCatalog(), items);
   if (suggestions.length === 0) return null;
 
   const add = async (s: Suggestion) => {

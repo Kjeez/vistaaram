@@ -8,16 +8,21 @@ import ShopCatalog from "@/components/editorial/ShopCatalog";
 import FaqList from "@/components/editorial/FaqList";
 import { RuledItem, Title, containerClass, textLinkClass, Eyebrow } from "@/components/editorial/ui";
 import { storePolicy } from "@/data/content";
-import { HINDI_TAGLINE, shopPromises, shortFaqs } from "@/data/editorial";
-import { PACK_OPTIONS } from "@/lib/medusa";
+import { HINDI_TAGLINE, shopPromises } from "@/data/editorial";
+import { mainProduct } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-server";
 
-export const metadata: Metadata = {
-  title: "Shop Natural Sambrani Hawan Cups | Vistaaram",
-  description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups in packs of 1 or 2 boxes. From ₹${PACK_OPTIONS[0].price}. Free shipping above ₹${storePolicy.freeShippingThreshold}.`,
-  alternates: { canonical: "/shop" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { variants } = mainProduct(await getCatalog());
+  return {
+    title: "Shop Natural Sambrani Hawan Cups | Vistaaram",
+    description: `Buy Vistaaram's 100% natural, charcoal-free sambrani hawan cups. From ₹${variants[0].price}. Free shipping above ₹${storePolicy.freeShippingThreshold}.`,
+    alternates: { canonical: "/shop" },
+  };
+}
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const { faqs } = mainProduct(await getCatalog()).page;
   return (
     <>
       <Navbar />
@@ -69,7 +74,7 @@ export default function ShopPage() {
             />
           </section>
 
-          <FaqList eyebrow="Before you order" faqs={shortFaqs} moreHref="/#faq" />
+          {faqs.length > 0 && <FaqList eyebrow="Before you order" faqs={faqs} moreHref="/#faq" />}
         </main>
       </PageTransition>
       <Footer />

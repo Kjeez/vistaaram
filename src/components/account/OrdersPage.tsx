@@ -1,6 +1,6 @@
 "use client";
 
-import { itemPhoto } from "@/context/CartContext";
+import { useItemPhoto } from "@/context/CatalogContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,6 +20,7 @@ export function orderStatusLabel(order: { status: string; fulfillment_status?: s
 }
 
 function Orders({ linked }: { linked: boolean }) {
+  const itemPhoto = useItemPhoto();
   const { customer } = useCustomer();
   const [orders, setOrders] = useState<OrderList | null>(null);
   const [error, setError] = useState("");

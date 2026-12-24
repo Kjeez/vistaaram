@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { businessDetails, comingSoonContent } from "@/data/content";
-import { homeProducts, simpleProducts } from "@/data/editorial";
+import { useCatalog } from "@/context/CatalogContext";
+import { mainProduct } from "@/lib/catalog";
 import PackPurchase from "./PackPurchase";
 import ProductCard from "./ProductCard";
 import { Eyebrow, Title, containerClass } from "./ui";
@@ -28,6 +29,8 @@ const SOON_CATEGORIES: { cat: FilterKey; label: string }[] = [
 
 /** Filter chips, the hawan cup spotlight and the coming-soon grid on /shop. */
 export default function ShopCatalog() {
+  const catalog = useCatalog();
+  const featured = mainProduct(catalog);
   const [filter, setFilter] = useState<FilterKey>("all");
   const all = comingSoonContent.items.map((item, i) => ({ ...item, ...SOON_CATEGORIES[i] }));
   const soon = all.filter((item) => filter === "all" || filter === item.cat);
@@ -55,7 +58,7 @@ export default function ShopCatalog() {
             );
           })}
         </div>
-        <span className="text-[13px] text-[#66544D]">{1 + simpleProducts.length} available · {all.length} launching soon</span>
+        <span className="text-[13px] text-[#66544D]">{catalog.length} available · {all.length} launching soon</span>
       </div>
 
       {showSpotlight && (
@@ -63,16 +66,16 @@ export default function ShopCatalog() {
           <Eyebrow>Available now</Eyebrow>
           <Title id="all-products-title" size="md" className="mt-3">Our products</Title>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
-            {homeProducts.map((p) => (
-              <ProductCard key={p.name} product={p} href={p.href ?? "/shop"} />
+            {catalog.map((p) => (
+              <ProductCard key={p.handle} product={p} />
             ))}
           </div>
         </section>
       )}
 
       {showSpotlight && (
-        <section aria-label="Natural Sambrani Hawan Cup" className={`${containerClass} pt-2 pb-[clamp(72px,9vw,112px)]`}>
-          <PackPurchase variant="shop" />
+        <section aria-label={featured.title} className={`${containerClass} pt-2 pb-[clamp(72px,9vw,112px)]`}>
+          <PackPurchase variant="shop" product={featured} />
         </section>
       )}
 

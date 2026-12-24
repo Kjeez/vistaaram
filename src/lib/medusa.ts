@@ -30,66 +30,13 @@ export const MEDUSA_PUBLISHABLE_KEY =
 export const INDIA_REGION_ID =
   process.env.NEXT_PUBLIC_MEDUSA_REGION_ID || "reg_01M4T777DJJSBC5PNVXPDK98WN"
 
-export const VISTAARAM_VARIANTS = {
-  // 1 Box (12 Cups) - ₹300
-  BOX_1: process.env.NEXT_PUBLIC_VARIANT_BOX_1 || "variant_01M4T777QKQ3M2B6CBFYQR1MZK",
-  // 2 Boxes (24 Cups) - ₹600
-  BOX_2: process.env.NEXT_PUBLIC_VARIANT_BOX_2 || "variant_01M4T777QK8YW12QB6JAGDBBF0",
-  // 4 Boxes (48 Cups) - ₹948
-  BOX_4: process.env.NEXT_PUBLIC_VARIANT_BOX_4 || "variant_01M4T777QK0ECHA4RV5YJ2B1GQ",
-} as const
-
-export interface ProductPackOption {
-  id: string;
-  name: string;
-  shortTitle: string;
-  boxes: number;
-  cups: number;
-  price: number;
-  mrp: number;
-  savings: number;
-  savingsPercent: number;
-  tagline: string;
-  badge?: string;
-  badgeType?: "gold" | "green";
-  variantId: string;
-  freeShipping: boolean;
-}
-
-// Pack of 4 removed and no per-cup prices anywhere (Pankaaj, "Our Story - 1" notes).
-export const PACK_OPTIONS: ProductPackOption[] = [
-  {
-    id: "pack-1",
-    name: "Pack of 1",
-    shortTitle: "1 Box",
-    boxes: 1,
-    cups: 12,
-    // Dec 20: ₹300 (MRP ₹400) plus shipping; Pack of 2 ships free. Checkout charges the Medusa admin price, so change it there too.
-    price: 300,
-    mrp: 400,
-    savings: 100,
-    savingsPercent: 25,
-    tagline: "12 natural cups in one box",
-    variantId: VISTAARAM_VARIANTS.BOX_1,
-    freeShipping: false,
-  },
-  {
-    id: "pack-2",
-    name: "Pack of 2",
-    shortTitle: "2 Boxes",
-    boxes: 2,
-    cups: 24,
-    price: 600,
-    mrp: 800,
-    savings: 200,
-    savingsPercent: 25,
-    tagline: "24 cups — our most popular pack",
-    badge: "MOST POPULAR",
-    badgeType: "gold",
-    variantId: VISTAARAM_VARIANTS.BOX_2,
-    freeShipping: true,
-  },
-];
+/** Variant IDs for the products saved in the code (src/data/products.json), by SKU. Live ones come from Medusa. */
+export const VARIANT_IDS: Record<string, string | undefined> = {
+  "VIST-SAMB-1": process.env.NEXT_PUBLIC_VARIANT_BOX_1,
+  "VIST-SAMB-2": process.env.NEXT_PUBLIC_VARIANT_BOX_2,
+  "VIST-DHUNI-1": process.env.NEXT_PUBLIC_VARIANT_DHUNI,
+  "VIST-WICK-300": process.env.NEXT_PUBLIC_VARIANT_COTTON_WICK,
+};
 
 export const medusa = new Medusa({
   baseUrl: MEDUSA_BACKEND_URL,

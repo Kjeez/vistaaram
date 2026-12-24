@@ -1,6 +1,7 @@
 "use client";
 
-import { PACK_OPTIONS, VISTAARAM_VARIANTS } from "@/lib/medusa";
+import { useCatalog } from "@/context/CatalogContext";
+import { findVariant } from "@/lib/catalog";
 import Image from "next/image";
 import { useCart, CartItem } from "@/context/CartContext";
 
@@ -11,7 +12,10 @@ const stepClass =
   "w-8 h-8 flex items-center justify-center text-[18px] text-[#4A423C] hover:text-black disabled:opacity-30 transition-colors";
 
 export default function CartLineItem({ item }: { item: CartItem }) {
-  const { updateQuantity, removeItem, addBundle } = useCart();
+  const { updateQuantity, removeItem, upgradePack } = useCart();
+  const match = findVariant(useCatalog(), item.variantId);
+  // One of the smallest pack: offer the next one up.
+  const bigger = item.quantity === 1 && match?.product.variants[0] === match?.variant ? match?.product.variants[1] : undefined;
 
   const lineTotal = item.price * item.quantity;
 
@@ -61,8 +65,8 @@ export default function CartLineItem({ item }: { item: CartItem }) {
         <p className="text-right font-display text-[#751E29] text-[18px] md:text-[20px] font-medium">₹{lineTotal.toLocaleString("en-IN")}</p>
       </div>
 
-      {/* Upsell Row (only show if 1-box item) */}
-      {item.quantity === 1 && (item.variantId === VISTAARAM_VARIANTS.BOX_1 || item.name?.includes("Pack of 1") || item.name?.includes("1 Box") || item.id === 'sambrani-cup' || item.id === 'sambrani-cup-pack-1') && (
+      {/* Upsell row for one of the smallest pack */}
+      {bigger && (
         <div className="flex items-center justify-between bg-[#FAF6EE] border border-[#C9A24B]/40 rounded-lg p-3 sm:px-4 sm:py-3 mt-2 mb-4">
           <div className="flex items-center gap-3">
             {/* Simple diya icon */}
@@ -72,14 +76,14 @@ export default function CartLineItem({ item }: { item: CartItem }) {
               <path d="M12 20s-6-3-6-8c0-3.3 2.7-6 6-9 3.3 3 6 5.7 6 9 0 5-6 8-6 8z" fill="none" />
             </svg>
             <p className="text-[#5A4F46] text-[13px] md:text-[14px]">
-              <span className="font-medium">Complete your ritual</span> — make it 2 boxes, 24 cups
+              <span className="font-medium">Complete your ritual</span> — make it {(bigger.contents || bigger.label).split(" · ").reverse().join(", ").toLowerCase()}
             </p>
           </div>
           <button 
-            onClick={addBundle}
+            onClick={() => upgradePack(item)}
             className="shrink-0 ml-4 h-8 px-4 border border-[#C9A24B] rounded-full text-[#78591A] text-[12px] font-semibold tracking-wide bg-white hover:bg-[#EADAB8] transition-colors whitespace-nowrap"
           >
-            Upgrade — ₹{PACK_OPTIONS[1].price} total
+            Upgrade — ₹{bigger.price.toLocaleString("en-IN")} total
           </button>
         </div>
       )}

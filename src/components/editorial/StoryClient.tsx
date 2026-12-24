@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
-import { PACK_OPTIONS } from "@/lib/medusa";
-import { productContent } from "@/data/content";
+import { useCatalog } from "@/context/CatalogContext";
+import { cartFields, mainProduct } from "@/lib/catalog";
 import { madeSteps } from "@/data/editorial";
 
 /** Section header (passed as children) with prev/next buttons, over a full-bleed snap-scrolling photo strip. */
@@ -66,26 +66,18 @@ export function MadeCarousel({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Gold "Add to cart — ₹279" button on the story CTA; adds one Pack of 1 and offers the cart. */
+/** Gold "Add to cart — ₹…" button on the story CTA; adds one box of the hawan cups and offers the cart. */
 export function StoryAddToCart() {
   const { addItem } = useCart();
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
-  const pack = PACK_OPTIONS[0];
+  const product = mainProduct(useCatalog());
+  const pack = product.variants[0];
 
   const add = async () => {
     if (state === "busy") return;
     setState("busy");
     try {
-      await addItem({
-        id: `sambrani-cup-${pack.id}`,
-        name: `${productContent.name} — ${pack.name}`,
-        variantId: pack.variantId,
-        price: pack.price,
-        originalPrice: pack.mrp,
-        quantity: 1,
-        image: productContent.images[0].src,
-        subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
-      });
+      await addItem({ ...cartFields(product, pack), quantity: 1 });
       setState("done");
     } catch {
       setState("error");

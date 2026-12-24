@@ -1,14 +1,11 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
-import { productContent, storePolicy } from "@/data/content";
-import { simpleProducts, type SimpleProduct } from "@/data/editorial";
+import { useCatalog, useItemPhoto } from "@/context/CatalogContext";
+import { storePolicy } from "@/data/content";
+import { cartFields, findVariant, shipsFree } from "@/lib/catalog";
 import { trackItems, type AnalyticsItem } from "@/lib/analytics";
-import { medusa, INDIA_REGION_ID, VISTAARAM_VARIANTS, PACK_OPTIONS, type ProductPackOption } from "@/lib/medusa";
-
-/** Sambrani packs always ship free (Dec 20); other orders ship free above the threshold. */
-// Packs that always ship free (Pack of 1 pays shipping unless the order reaches the free-shipping threshold).
-const SAMBRANI_VARIANTS: string[] = [VISTAARAM_VARIANTS.BOX_2, VISTAARAM_VARIANTS.BOX_4];
+import { medusa, INDIA_REGION_ID } from "@/lib/medusa";
 
 export interface CartItem {
   id: string;
@@ -22,48 +19,6 @@ export interface CartItem {
   subtitle: string;
 }
 
-/**
- * Name, subtitle and photo for the products this site sells. Rows always use these rather than Medusa's
- * wording, which differs between its replies and made the text flicker when the quantity changed.
- */
-function knownProduct(variantId?: string | null): Omit<CartItem, "id" | "quantity"> | undefined {
-  if (!variantId) return undefined;
-  const pack = PACK_OPTIONS.find((p) => p.variantId === variantId);
-  if (pack) return packCartFields(pack);
-  const other = simpleProducts.find((p) => p.variantId === variantId);
-  return other && simpleCartFields(other);
-}
-
-/** Photo for an ordered item: the storefront's own, else the one stored in Medusa. */
-export function itemPhoto(item: { variant_id?: string | null; thumbnail?: string | null }) {
-  return (
-    knownProduct(item.variant_id)?.image ??
-    (item.thumbnail?.replace(/^http:\/\/localhost(:\d+)?/, "") || productContent.images[0].src)
-  );
-}
-
-export function packCartFields(pack: ProductPackOption): Omit<CartItem, "id" | "quantity"> {
-  return {
-    variantId: pack.variantId,
-    name: `${productContent.name} — ${pack.name}`,
-    price: pack.price,
-    originalPrice: pack.mrp,
-    image: productContent.images[0].src,
-    subtitle: `${pack.cups} Cups · ${pack.shortTitle}`,
-  };
-}
-
-export function simpleCartFields(product: SimpleProduct): Omit<CartItem, "id" | "quantity"> {
-  return {
-    variantId: product.variantId,
-    name: product.name,
-    price: product.price,
-    originalPrice: product.mrp ?? product.price,
-    image: product.image,
-    subtitle: product.packLabel ?? product.category,
-  };
-}
-
 export function toAnalyticsItem(item: CartItem, quantity = item.quantity): AnalyticsItem {
   return { item_id: item.variantId ?? item.id, item_name: item.name, price: item.price, quantity };
 }
@@ -75,7 +30,8 @@ interface CartContextType {
   addItem: (item: CartItem, options?: { openCart?: boolean }) => Promise<void>;
   updateQuantity: (id: string, qty: number) => Promise<void>;
   removeItem: (id: string) => Promise<void>;
-  addBundle: () => Promise<void>;
+  /** Swaps a small pack for the next bigger one of the same product. */
+  upgradePack: (item: CartItem) => Promise<void>;
   subtotal: number;
   total: number;
   shipping: number;
@@ -109,7 +65,7 @@ const CartContext = createContext<CartContextType>({
   addItem: async () => {},
   updateQuantity: async () => {},
   removeItem: async () => {},
-  addBundle: async () => {},
+  upgradePack: async () => {},
   subtotal: 0,
   total: 0,
   shipping: 49,
@@ -128,6 +84,8 @@ const CartContext = createContext<CartContextType>({
 });
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const catalog = useCatalog();
+  const itemPhoto = useItemPhoto();
   const [cartId, setCartId] = useState<string | null>(null);
   const [items, setItems] = useState<CartItem[]>([]);
   const [coupon, setCoupon] = useState("");
@@ -157,8 +115,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Recalculate totals from items
   const recalcTotals = useCallback((currItems: CartItem[], disc = discount) => {
     const sTotal = currItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
-    const hasPack = currItems.some((i) => i.variantId && SAMBRANI_VARIANTS.includes(i.variantId));
-    const ship = hasPack || sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
+    const ship = shipsFree(sTotal) || sTotal === 0 ? 0 : storePolicy.shippingFee;
     const finalTotal = sTotal > 0 ? Math.max(0, sTotal + ship - disc) : 0;
     setSubtotal(sTotal);
     setShipping(ship);
@@ -180,18 +137,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
         (a, b) => new Date(a.created_at ?? 0).getTime() - new Date(b.created_at ?? 0).getTime()
       );
       const mappedItems: CartItem[] = ordered.map((lineItem: MedusaLineItem) => {
-        const known = knownProduct(lineItem.variant_id);
+        // Name, subtitle and photo always come from the website's own products: Medusa's wording differs
+        // between its replies and made the text flicker when the quantity changed.
+        const match = findVariant(catalog, lineItem.variant_id);
+        const known = match && cartFields(match.product, match.variant);
 
         return {
           id: lineItem.id,
           lineItemId: lineItem.id,
           variantId: lineItem.variant_id,
-          name: known?.name ?? lineItem.title ?? productContent.name,
-          price: Number(lineItem.unit_price) || known?.price || productContent.price,
+          name: known?.name ?? lineItem.product_title ?? lineItem.title,
+          price: Number(lineItem.unit_price) || known?.price || 0,
           originalPrice: known?.originalPrice ?? (Number(lineItem.unit_price) || 0),
           quantity: lineItem.quantity || 1,
-          image:
-            itemPhoto(lineItem),
+          image: itemPhoto(lineItem),
           subtitle: known?.subtitle ?? lineItem.subtitle ?? "",
         };
       });
@@ -205,8 +164,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const sTotal = Number(medusaCart.item_subtotal ?? medusaCart.subtotal) || 0;
     setSubtotal(sTotal);
 
-    const hasPack = (medusaCart.items ?? []).some((li: { variant_id?: string | null }) => !!li.variant_id && SAMBRANI_VARIANTS.includes(li.variant_id));
-    const shipCost = hasPack || sTotal >= storePolicy.freeShippingThreshold || sTotal === 0 ? 0 : storePolicy.shippingFee;
+    const shipCost = shipsFree(sTotal) || sTotal === 0 ? 0 : storePolicy.shippingFee;
     setShipping(shipCost);
 
     const disc = Number(medusaCart.discount_total) || 0;
@@ -220,7 +178,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const calcTotal = sTotal > 0 ? Math.max(0, sTotal + shipCost - disc) : 0;
     setTotal(calcTotal);
-  }, [saveLocalCache]);
+  }, [saveLocalCache, catalog, itemPhoto]);
 
   // The current cart's ID, creating a cart if there is none. It must not write the fetched cart to the
   // screen: callers have already shown the shopper's change, and the server's copy is still the old one.
@@ -382,22 +340,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     // 2. Medusa backend persistence
     await saveToMedusa(async (activeCartId) => {
-      let variantId = item.variantId;
-      // Only Sambrani items may fall back to a box variant; any other product without its own
-      // Medusa variant must not be charged as a Sambrani box.
-      if (!variantId && !item.id.startsWith("sambrani")) throw new Error(`No Medusa variant for ${item.id}`);
-      if (!variantId) {
-        if (item.quantity >= 4) {
-          variantId = VISTAARAM_VARIANTS.BOX_4;
-        } else if (item.quantity >= 2) {
-          variantId = VISTAARAM_VARIANTS.BOX_2;
-        } else {
-          variantId = VISTAARAM_VARIANTS.BOX_1;
-        }
-      }
-
+      if (!item.variantId) throw new Error(`No Medusa variant for ${item.id}`);
       const { cart } = await medusa.store.cart.createLineItem(activeCartId, {
-        variant_id: variantId,
+        variant_id: item.variantId,
         quantity: item.quantity,
       });
       return cart;
@@ -479,19 +424,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  // Add Bundle
-  const addBundle = async () => {
-    const singleBoxItem = items.find(
-      (i) => i.variantId === VISTAARAM_VARIANTS.BOX_1 || i.id === "sambrani-cup"
-    );
-    if (singleBoxItem) {
-      await removeItem(singleBoxItem.id);
-    }
-    await addItem({
-      id: "sambrani-cup-pack-2",
-      ...packCartFields(PACK_OPTIONS[1]),
-      quantity: 1,
-    });
+  const upgradePack = async (item: CartItem) => {
+    const match = findVariant(catalog, item.variantId);
+    const bigger = match?.product.variants[match.product.variants.indexOf(match.variant) + 1];
+    if (!match || !bigger) return;
+    await removeItem(item.id);
+    await addItem({ ...cartFields(match.product, bigger), quantity: 1 });
   };
 
   // Apply Coupon
@@ -586,7 +524,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         addItem,
         updateQuantity,
         removeItem,
-        addBundle,
+        upgradePack,
         subtotal,
         total,
         shipping,

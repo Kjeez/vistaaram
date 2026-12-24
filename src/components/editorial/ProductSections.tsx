@@ -2,23 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import ReviewSlider from "./ReviewSlider";
 import { comingSoonContent } from "@/data/content";
-import { googleReviews, howToUseSteps, insideContent, processSteps, sambraniDetails, ritualCards, socialProof } from "@/data/editorial";
+import { googleReviewsUrl } from "@/data/editorial";
+import { googleReviews, type CatalogProduct } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-server";
 import { Eyebrow, RuledItem, Title, containerClass, textLinkClass } from "./ui";
 
 const SECTION_PAD = "py-[clamp(72px,9vw,128px)]";
 
-const SAMBRANI_NAV = [
-  { href: "#details", label: "Details" },
-  { href: "#inside", label: "What's inside" },
-  { href: "#how", label: "How to use" },
-  { href: "#rituals", label: "Rituals" },
-  { href: "#process", label: "How it's made" },
-  { href: "#voices", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
-];
+type Page = CatalogProduct["page"];
 
 /** In-page section links; sticks under the main navbar. */
-export function ProductSubNav({ links = SAMBRANI_NAV }: { links?: { href: string; label: string }[] }) {
+export function ProductSubNav({ links }: { links: { href: string; label: string }[] }) {
   return (
     <nav aria-label="Product sections" className="sticky top-[64px] sm:top-[72px] z-30 bg-[#FAF6EE] border-y border-[#E6D9C2]">
       <div className={`${containerClass} flex gap-7 overflow-x-auto whitespace-nowrap text-[14px] font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
@@ -32,8 +26,8 @@ export function ProductSubNav({ links = SAMBRANI_NAV }: { links?: { href: string
   );
 }
 
-/** Product facts table. Defaults to the Sambrani ingredients and pack facts, as printed on the back of the box. */
-export function DetailsSection({ details = sambraniDetails }: { details?: { label: string; value: string }[] }) {
+/** Product facts table. */
+export function DetailsSection({ details }: { details: Page["details"] }) {
   return (
     <section id="details" className="scroll-mt-[130px]">
       <div className={`${containerClass} py-[clamp(56px,7vw,96px)]`}>
@@ -52,22 +46,16 @@ export function DetailsSection({ details = sambraniDetails }: { details?: { labe
   );
 }
 
-type InsideContent = { eyebrow: string; title: string[]; intro: string; items: { n: string; title: string; text?: string }[] };
-
-export function InsideSection({ content = insideContent }: { content?: InsideContent }) {
+export function InsideSection({ content }: { content: Page["about"] }) {
   return (
     <section id="inside" className="bg-[#FFFDF8] scroll-mt-[130px]">
       <div className={`${containerClass} ${SECTION_PAD}`}>
-        <Eyebrow>{content.eyebrow}</Eyebrow>
-        <Title size="xl" className="mt-3.5">
-          {content.title[0]}
-          <br />
-          {content.title[1]}
-        </Title>
+        {content.eyebrow && <Eyebrow>{content.eyebrow}</Eyebrow>}
+        <Title size="xl" className="mt-3.5 whitespace-pre-line">{content.title}</Title>
         <p className="text-[18px] leading-[1.65] text-[#4A3A34] mt-5 max-w-[560px]">{content.intro}</p>
         <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-9">
-          {content.items.map((it) => (
-            <RuledItem key={it.title} n={it.n} title={it.title} text={it.text} />
+          {content.items.map((it, i) => (
+            <RuledItem key={it.title} n={it.n ?? String(i + 1).padStart(2, "0")} title={it.title} text={it.text} />
           ))}
         </div>
       </div>
@@ -87,19 +75,11 @@ export function ArchImage({ src, alt, maxW = "max-w-[400px]", dark = false, prio
   );
 }
 
-export function HowToUseSection({
-  steps = howToUseSteps,
-  title = "Three steps to a fragrant puja",
-  image = { src: "/images/how-to-use-altar.jpg", alt: "Sambrani Hawan Cup smoking on a puja thali beside the Vistaaram box" },
-}: {
-  steps?: { title: string; text?: string }[];
-  title?: string;
-  image?: { src: string; alt: string };
-}) {
+export function HowToUseSection({ content: { title, image, imageAlt, steps } }: { content: Page["howToUse"] }) {
   return (
     <section id="how" className="bg-[#FAF6EE] scroll-mt-[130px]">
-      <div className={`${containerClass} ${SECTION_PAD} grid grid-cols-1 min-[860px]:grid-cols-2 gap-[clamp(48px,7vw,104px)] items-center`}>
-        <ArchImage src={image.src} alt={image.alt} />
+      <div className={`${containerClass} ${SECTION_PAD} grid grid-cols-1 ${image ? "min-[860px]:grid-cols-2" : ""} gap-[clamp(48px,7vw,104px)] items-center`}>
+        {image && <ArchImage src={image} alt={imageAlt} />}
         <div>
           <Eyebrow>How to use</Eyebrow>
           <Title className="mt-3.5">{title}</Title>
@@ -120,18 +100,18 @@ export function HowToUseSection({
   );
 }
 
-export function RitualsSection() {
+export function RitualsSection({ content }: { content: Page["rituals"] }) {
   return (
     <section id="rituals" className="bg-[#FFFDF8] border-t border-[#EFE5D3] scroll-mt-[130px]">
       <div className={`${containerClass} ${SECTION_PAD}`}>
         <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4">
-          <Title>For Every Ritual</Title>
+          <Title>{content.title}</Title>
           <p className="text-[16px] leading-relaxed text-[#4A3A34] max-w-[380px]">
-            Bring purity, positivity and divine energy into every moment of your life.
+            {content.intro}
           </p>
         </div>
         <div className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9">
-          {ritualCards.map((r) => (
+          {content.cards.map((r) => (
             <figure key={r.title}>
               <div className="relative aspect-[4/5] rounded-md overflow-hidden bg-[#EFE5D3]">
                 <Image src={r.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
@@ -148,17 +128,19 @@ export function RitualsSection() {
   );
 }
 
-export function ProcessSection() {
+export function ProcessSection({ content }: { content: Page["process"] }) {
   return (
-    <section id="process" className="bg-[#561520] scroll-mt-[130px] grid grid-cols-1 min-[960px]:grid-cols-2">
-      <div className="relative min-h-[clamp(320px,40vw,640px)] bg-[#3A0E15]">
-        <Image src="/images/process_step_4.jpg" alt="Hands filling a hawan cup" fill sizes="(max-width: 960px) 100vw, 50vw" className="object-cover" />
-      </div>
+    <section id="process" className={`bg-[#561520] scroll-mt-[130px] grid grid-cols-1 ${content.image ? "min-[960px]:grid-cols-2" : ""}`}>
+      {content.image && (
+        <div className="relative min-h-[clamp(320px,40vw,640px)] bg-[#3A0E15]">
+          <Image src={content.image} alt={content.imageAlt} fill sizes="(max-width: 960px) 100vw, 50vw" className="object-cover" />
+        </div>
+      )}
       <div className="px-[clamp(24px,6vw,88px)] py-[clamp(56px,7vw,104px)]">
-        <Eyebrow light>Devbhoomi to your home</Eyebrow>
-        <Title light className="mt-3.5 !text-[clamp(36px,4.2vw,54px)]">Our Process</Title>
+        {content.eyebrow && <Eyebrow light>{content.eyebrow}</Eyebrow>}
+        <Title light className="mt-3.5 !text-[clamp(36px,4.2vw,54px)]">{content.title}</Title>
         <ol className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-8 gap-y-6">
-          {processSteps.map((s, i) => (
+          {content.steps.map((s, i) => (
             <li key={s.title} className="border-t border-[#E2BE72]/35 pt-4">
               <span className="font-display italic text-[#E2BE72]">{String(i + 1).padStart(2, "0")}</span>
               <div className="font-display text-[19px] text-[#FAF1E4] mt-1">{s.title}</div>
@@ -185,10 +167,13 @@ function GoogleG() {
   );
 }
 
-export function VoicesSection({ id = "voices", title = "What Our Customers Say" }: { id?: string; title?: string } = {}) {
+/** Google rating and reviews of Vistaaram. */
+export async function VoicesSection({ id = "voices", title = "What Our Customers Say" }: { id?: string; title?: string } = {}) {
+  const google = googleReviews(await getCatalog());
+  if (!google?.reviews.length) return null;
   const stats = [
-    { value: socialProof.homes, label: "homes worldwide" },
-    { value: socialProof.rating, star: true, label: `from ${socialProof.googleReviewCount} Google reviews` },
+    ...(google.homes ? [{ value: google.homes, star: false, label: "homes worldwide" }] : []),
+    { value: google.rating, star: true, label: `from ${google.count} Google reviews` },
   ];
   return (
     <section id={id} className="bg-[#FAF6EE] scroll-mt-[130px]">
@@ -209,7 +194,7 @@ export function VoicesSection({ id = "voices", title = "What Our Customers Say" 
               </div>
             ))}
             <a
-              href={socialProof.googleReviewsUrl}
+              href={googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="self-center inline-flex items-center gap-2.5 rounded-full border border-[#D9C49A] bg-white px-5 py-2.5 text-[14px] font-medium text-[#2A1B18] hover:border-[#7A1F2B] transition-colors"
@@ -221,7 +206,7 @@ export function VoicesSection({ id = "voices", title = "What Our Customers Say" 
         </div>
         <div className="mt-10 md:mt-12">
         <ReviewSlider label="Google reviews of Vistaaram">
-          {googleReviews.map((r) => (
+          {google.reviews.map((r) => (
             <article key={r.name} className="bg-[#FFFDF8] border border-[#E6D9C2] rounded-[10px] p-[26px] flex flex-col">
               <div className="flex items-center justify-between">
                 <span className="text-[#E0A526] tracking-[2px] text-[15px]" aria-label="5 out of 5 stars">

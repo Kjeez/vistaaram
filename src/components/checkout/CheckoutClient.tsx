@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { itemPhoto, useCart } from "@/context/CartContext";
+import { useCart } from "@/context/CartContext";
+import { useItemPhoto } from "@/context/CatalogContext";
 import { trackItems } from "@/lib/analytics";
 import { useCustomer } from "@/context/CustomerContext";
 import { INDIA_REGION_ID } from "@/lib/medusa";
@@ -88,6 +89,7 @@ function addressFromCart(cart: Cart): CheckoutAddress | null {
 export default function CheckoutClient() {
   const router = useRouter();
   const { resetCart } = useCart();
+  const itemPhoto = useItemPhoto();
   const { customer } = useCustomer();
 
   const [cartId, setCartId] = useState<string | null>(null);

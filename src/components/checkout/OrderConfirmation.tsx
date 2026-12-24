@@ -1,6 +1,6 @@
 "use client";
 
-import { itemPhoto } from "@/context/CartContext";
+import { useItemPhoto } from "@/context/CatalogContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,6 +40,7 @@ function trackPurchase(order: Order) {
 }
 
 export default function OrderConfirmation({ orderId }: { orderId: string }) {
+  const itemPhoto = useItemPhoto();
   const [order, setOrder] = useState<Order | null>(null);
   const [failed, setFailed] = useState(false);
 

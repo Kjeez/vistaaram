@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   redirects: () => oldSiteRedirects,
   images: {
+    // Local development only: photos come from the Medusa running on this computer.
+    dangerouslyAllowLocalIP: /^https?:\/\/(localhost|127\.)/.test(process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ?? "http://localhost:9000"),
     remotePatterns: [
       {
         protocol: "http",
