@@ -59,8 +59,9 @@ export default async function shipmentCreatedHandler({
       extraText: tracking ? `Tracking number: ${tracking.tracking_number}` : undefined,
       order: order as unknown as EmailOrder,
       paymentLabel: isCod ? "Cash on Delivery" : "Paid online",
-      buttonLabel: hasTrackingLink ? "TRACK YOUR PARCEL" : "VIEW YOUR ORDER",
-      buttonUrl: hasTrackingLink ? tracking.tracking_url! : `${storefrontUrl()}/account/orders/${order.id}`,
+      buttonLabel: hasTrackingLink ? "TRACK YOUR PARCEL" : "TRACK YOUR ORDER",
+      buttonUrl: hasTrackingLink ? tracking.tracking_url! : `${storefrontUrl()}/track?order=${order.display_id}`,
+      customerHelp: true,
     }),
   })
 }

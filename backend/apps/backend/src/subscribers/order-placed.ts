@@ -57,6 +57,7 @@ export default async function orderPlacedHandler({ event: { data }, container }:
         paymentLabel,
         buttonLabel: "VIEW YOUR ORDER",
         buttonUrl: `${storefrontUrl()}/order/confirmed/${order.id}`,
+        customerHelp: true,
       }),
     })
   }

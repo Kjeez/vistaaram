@@ -15,9 +15,13 @@ const ORDER_FIELDS =
   "*payment_collections,*payment_collections.payment_sessions," +
   "+item_subtotal,+shipping_total,+discount_total,+total";
 
-/** Reports the sale once per order, so refreshing or reopening this page doesn't count it again. */
+/**
+ * Reports the sale once per order, so refreshing or reopening this page doesn't count it again.
+ * The confirmation email links here too, often opened on another device, so only a fresh order counts.
+ */
 function trackPurchase(order: Order) {
   if (!gaEnabled()) return;
+  if (Date.now() - new Date(order.created_at).getTime() > 30 * 60 * 1000) return;
   const key = `vistaaram_ga_purchase_${order.id}`;
   try {
     if (localStorage.getItem(key)) return;

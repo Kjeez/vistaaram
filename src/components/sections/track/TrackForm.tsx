@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { businessDetails, trackContent } from "@/data/content";
 
 const inputBase =
@@ -8,7 +9,9 @@ const inputBase =
 
 export default function TrackForm() {
   const { form, whatsappMessage } = trackContent;
-  const [order, setOrder] = useState("");
+  // Order emails link here with ?order=12, so the customer only adds a mobile number.
+  const linkedOrder = useSearchParams().get("order") ?? "";
+  const [order, setOrder] = useState(/^\d{1,10}$/.test(linkedOrder) ? linkedOrder : "");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<{ order?: string; phone?: string }>({});
 

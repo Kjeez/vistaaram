@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
@@ -41,7 +42,9 @@ export default function TrackPage() {
                     <p className="text-[13px] text-[#8E8783]">We reply on WhatsApp with the latest status.</p>
                   </div>
                 </div>
-                <TrackForm />
+                <Suspense>
+                  <TrackForm />
+                </Suspense>
               </div>
 
               {/* What happens next */}
