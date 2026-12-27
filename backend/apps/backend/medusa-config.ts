@@ -196,5 +196,6 @@ module.exports = defineConfig({
       : []),
     { resolve: "./src/modules/wishlist" },
     { resolve: "./src/modules/review" },
+    { resolve: "./src/modules/delivery" },
   ],
 })

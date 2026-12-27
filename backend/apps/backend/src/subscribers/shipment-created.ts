@@ -1,5 +1,6 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { keepTrackingId } from "../lib/delivery"
 import { EmailOrder, ORDER_EMAIL_FIELDS, renderOrderEmail, storeEmail, storefrontUrl } from "../lib/email"
 
 const COD_PROVIDER_ID = "pp_system_default"
@@ -14,6 +15,7 @@ export default async function shipmentCreatedHandler({
   event: { data },
   container,
 }: SubscriberArgs<ShipmentCreatedData>) {
+  await keepTrackingId(container, data.id)
   // The admin's "Send notification" checkbox maps to no_notification.
   if (data.no_notification) {
     return
