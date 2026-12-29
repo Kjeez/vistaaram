@@ -11,6 +11,19 @@ import Link from "next/link";
    ICONS
 ========================================================= */
 
+/** One of the short lines under the buttons. The star rating stands out as a gold badge. */
+function TrustText({ text }: { text: string }) {
+  const [, stars, rest] = text.match(/^(\d)★ (.+)$/) ?? [];
+  if (!stars) return <span>{text}</span>;
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B] bg-[#C9A24B]/20 px-2.5 py-1 font-bold text-[#7A1F2B]">
+      {stars}
+      <span className="text-[1.25em] leading-none text-[#B48635]">★</span>
+      {rest}
+    </span>
+  );
+}
+
 function PauseIcon({ paused }: { paused: boolean }) {
   if (paused) {
     return (
@@ -447,9 +460,11 @@ export default function HeroSlider() {
                 hero-content-block
                 text-[#B48635]
                 uppercase
-                tracking-[0.20em]
-                text-[13px]
-                lg:text-[14px]
+                tracking-[0.08em]
+                min-[1440px]:tracking-[0.20em]
+                text-balance
+                text-[12px]
+                min-[1440px]:text-[14px]
                 font-semibold
                 mb-[17px]
               "
@@ -468,9 +483,9 @@ export default function HeroSlider() {
                 text-[#751E29]
                 font-display
                 font-semibold
-                text-[52px]
-                lg:text-[58px]
-                xl:text-[62px]
+                text-[42px]
+                xl:text-[52px]
+                min-[1440px]:text-[62px]
                 leading-[0.98]
                 tracking-[-0.025em]
                 [word-spacing:0.12em]
@@ -599,12 +614,12 @@ export default function HeroSlider() {
             {slide.trust && (
               <p
                 key={`trust-${current}`}
-                className="hero-content-block flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-medium text-[#514A45]"
+                className="hero-content-block flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px] font-medium text-[#514A45]"
               >
                 {slide.trust.map((t, i) => (
-                  <span key={t} className="flex items-center gap-3">
+                  <span key={t} className="flex items-center gap-2 whitespace-nowrap">
                     {i > 0 && <span className="w-px h-[16px] bg-[#A79C91]/50" aria-hidden="true" />}
-                    <span>{t}</span>
+                    <TrustText text={t} />
                   </span>
                 ))}
               </p>
@@ -855,6 +870,7 @@ export default function HeroSlider() {
             text-[#B48635]
             uppercase
             tracking-[0.18em]
+            text-balance
             text-[11px]
             font-semibold
             mb-4
@@ -950,9 +966,9 @@ export default function HeroSlider() {
         </div>
 
         {slide.trust && (
-          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[#514A45]">
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#514A45]">
             {slide.trust.map((t) => (
-              <span key={t}>{t}</span>
+              <TrustText key={t} text={t} />
             ))}
           </p>
         )}

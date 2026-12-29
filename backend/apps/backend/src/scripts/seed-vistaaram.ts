@@ -264,7 +264,7 @@ export default async function seedVistaaram({ container }: ExecArgs) {
             title: "Natural Sambrani Hawan Cup",
             subtitle: "Sacred Fragrance for Your Daily Rituals",
             description:
-              "Handcrafted in Devbhoomi Uttarakhand using temple flowers, cow dung, and natural herbs. Each cup burns for 20-25 minutes, releasing a divine fragrance that purifies your home and elevates your spiritual practice. Completely free from charcoal, chemicals, and synthetic additives.",
+              "Handcrafted in Devbhoomi Uttarakhand using temple flowers, cow dung, and natural herbs. Each cup burns for 25–40 minutes, releasing a divine fragrance that purifies your home and elevates your spiritual practice. Completely free from charcoal, chemicals, and synthetic additives.",
             handle: "sambrani-cup",
             status: ProductStatus.PUBLISHED,
             shipping_profile_id: shippingProfile?.id,

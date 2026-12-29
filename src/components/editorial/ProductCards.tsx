@@ -4,7 +4,7 @@ import ProductCard from "./ProductCard";
 import { Eyebrow, Title, containerClass, textLinkClass } from "./ui";
 
 /** "Our Products": one simple card per product. Product pages leave themselves out with `exclude` (a handle). */
-export default async function ProductCards({ id = "products", title = "Sacred essentials", exclude }: { id?: string; title?: string; exclude?: string }) {
+export default async function ProductCards({ id = "products", title = "Sacred Essentials", exclude }: { id?: string; title?: string; exclude?: string }) {
   const products = (await getCatalog()).filter((p) => p.handle !== exclude);
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="bg-[#FAF6EE] scroll-mt-20">

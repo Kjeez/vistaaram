@@ -142,7 +142,7 @@ export const heroSlides: HeroSlide[] = [
     id: 1,
     image: "/images/hero-kedarnath-golden.jpg",
     phoneFocus: "14%",
-    label: "FROM THE LAND OF THE GODS TO YOUR HOME",
+    label: "FROM THE LAND OF GODS, TO YOUR HOME",
     headline: "Devotion from\nDevbhoomi",
     subheadline:
       "Inspired by the sacred traditions of Uttarakhand, Vistaaram brings the culture, values and spiritual heritage of Devbhoomi into everyday life through thoughtfully crafted devotional products.",
@@ -234,7 +234,7 @@ export const howToUseContent = {
     {
       step: 4,
       title: "Breathe & Pray",
-      description: "Let the divine fragrance fill your space for 20-25 minutes of sacred ambiance.",
+      description: "Let the divine fragrance fill your space for 25–40 minutes of sacred ambiance.",
       icon: "🙏",
     },
   ] as HowToUseStep[],
@@ -303,7 +303,7 @@ export const comparisonContent = {
     { feature: "Smoke Quality", vistaaram: "Clean, Light & Pleasant", others: "Heavy, Dark & Irritating" },
     { feature: "Health Impact", vistaaram: "Air-Purifying", others: "Potentially Harmful" },
     { feature: "Environmental", vistaaram: "100% Biodegradable", others: "Non-Biodegradable Residue" },
-    { feature: "Burn Time", vistaaram: "20-25 Minutes", others: "10-15 Minutes" },
+    { feature: "Burn Time", vistaaram: "25–40 Minutes", others: "10-15 Minutes" },
     { feature: "Origin", vistaaram: "Devbhoomi, Uttarakhand", others: "Mass Factory Production" },
   ] as ComparisonRow[],
 };
@@ -398,7 +398,7 @@ export const faqContent = {
   faqs: [
     {
       question: "How long does one cup burn?",
-      answer: "It produces gentle smoke and fragrance for approximately 30–40 minutes, while its soothing aroma can linger for another 2.5–4 hours.",
+      answer: "It produces gentle smoke and fragrance for approximately 25–40 minutes, while its soothing aroma can linger for another 2.5–4 hours.",
     },
     {
       question: "Is it safe around children and pets?",
